@@ -6,6 +6,7 @@
 <title>物理楓之谷｜教甄物理 RPG 冒險世界</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;800&family=Noto+Sans+TC:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<script src="./mentor.js"></script>
 <script src="./renderer.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
 <script id="mathJaxScript" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
@@ -42,33 +43,79 @@ button,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{d
 .ab{padding:5px 11px;border-radius:99px;border:1.5px solid #fff7;background:#0f172abf;color:#e2e8f0;font-size:11px;font-weight:800}.ab.on{background:#16a34a;border-color:#86efac;color:#fff}
 .chat{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,8px));width:min(330px,36vw);background:#0c1426b3;border:1px solid #fff4;border-radius:9px;padding:4px 8px;color:#f1f5f9;font-size:10.5px;line-height:1.35;z-index:14;max-height:50px;overflow:hidden}
 .chat div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat b{color:#fde047}
-.wh{position:fixed;right:max(10px,env(safe-area-inset-right,10px));bottom:max(10px,env(safe-area-inset-bottom,10px));width:200px;height:184px;z-index:15}
+.wh{position:fixed;right:max(10px,env(safe-area-inset-right,10px));bottom:max(10px,env(safe-area-inset-bottom,10px));width:204px;height:196px;z-index:15}
+.atk-hint{position:absolute;right:0;bottom:162px;max-width:min(280px,62vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 11px;border-radius:99px;background:#0c1426ea;border:1.5px solid #d4af37cc;color:#fef08a;font-size:11px;font-weight:700;box-shadow:0 4px 12px #0008;pointer-events:none;transition:opacity .18s,border-color .18s}
+.atk-hint.ready{border-color:#4ade80;color:#dcfce7;background:#0d261ee8}
 .sk{position:absolute;border-radius:50%;border:2px solid #fffb;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 12px #0006;user-select:none}
 .sk:active{transform:scale(.92)}.sk small{font-size:9px;margin-top:1px}
-.sk-a{right:4px;bottom:4px;width:80px;height:80px;background:radial-gradient(circle at 30% 28%,#fbbf24,#ea580c 68%,#9a3412);border-color:#fef08a;font-size:26px}.sk-a small{font-size:10.5px}
+.sk-a{right:4px;bottom:4px;width:80px;height:80px;background:radial-gradient(circle at 30% 28%,#fbbf24,#ea580c 68%,#9a3412);border-color:#fef08a;font-size:25px;transition:transform .12s,box-shadow .2s}.sk-a small{font-size:10.5px}
+.sk-a.ready{border-color:#86efac;box-shadow:0 0 0 4px #4ade8044,0 0 22px #f59e0b99;animation:atkPulse 1.4s ease-in-out infinite}
+.sk-a .hk{position:absolute;top:-4px;right:-4px;font:900 10px var(--mn);font-style:normal;background:#0f172a;color:#fde047;border:1.5px solid #fde047;border-radius:99px;width:20px;height:20px;display:grid;place-items:center;line-height:1}
+@keyframes atkPulse{0%,100%{box-shadow:0 0 0 3px #4ade8044,0 0 18px #f59e0b88}50%{box-shadow:0 0 0 7px #4ade8022,0 0 26px #fde047cc}}
 .sk-j{right:92px;bottom:6px;width:52px;height:52px;background:#0e7490d1;border-color:#67e8f9;font-size:18px}
 .sk-q{width:46px;height:46px;font-size:16px}
 .q1{right:6px;bottom:96px;background:#b45309db;border-color:#fde047}.q2{right:60px;bottom:106px;background:#991b1bdb;border-color:#fda4af}.q3{right:112px;bottom:88px;background:#4f46e5db;border-color:#c4b5fd}.q4{right:148px;bottom:44px;background:#0f766edb;border-color:#5eead4}
 .hc{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0c1426dc;border:2px solid #fbbf24;border-radius:14px;padding:16px 22px;color:#fff;text-align:center;z-index:25}
 .mbg{position:fixed;inset:0;z-index:60;background:#080e1aad;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:8px}
 .mc{width:100%;max-width:780px;max-height:92dvh;background:var(--bg);color:var(--ink);border:2px solid var(--gdb);border-radius:15px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px #0009}
-.mh{padding:10px 14px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}.mh h3{margin:0;font:700 15.5px var(--dp)}
+.mc.b-mc{max-width:min(1260px,96vw);height:min(88dvh,780px);max-height:92dvh}
+.mh{padding:10px 14px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}.mh h3{margin:0;font:700 15.5px var(--dp)}
 .mcl{background:#334155;color:#fff;border:1px solid #64748b;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:700}
-.mhp{display:flex;align-items:center;gap:8px;padding:6px 14px;background:#111827;color:#fde68a;font:700 11.5px var(--mn);border-bottom:1px solid #d4af3740}
-.mht{flex:1;height:8px;background:#0f172a;border-radius:99px;overflow:hidden}.mht i{display:block;height:100%;background:linear-gradient(90deg,#dc2626,#f59e0b);transition:width .25s}
-.vs{position:relative;height:132px;background:#0b1120 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 26px 6px;overflow:hidden;border-bottom:1px solid #d4af3766}
-.vs::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080d1a55,#080d1ac8 90%),radial-gradient(circle at 50% 60%,transparent 35%,#050812bb 100%);pointer-events:none}
-.vs-f{position:relative;z-index:2;height:112px;max-width:38%;object-fit:contain;filter:drop-shadow(0 6px 10px #000c);animation:vsIdle 2.6s ease-in-out infinite}
+.b-split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(310px,39%) 1fr;overflow:hidden}
+.b-stage{display:flex;flex-direction:column;min-height:0;background:#0b1120;border-right:1.5px solid #d4af3766}
+.b-quiz{min-height:0;overflow-y:auto;padding:13px 16px 20px;display:flex;flex-direction:column;gap:11px;line-height:1.66}
+.vs{position:relative;flex:1;min-height:220px;background:#0b1120 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;padding:22px 18px 14px;overflow:hidden}
+.vs::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080d1a38,#080d1aa8 92%),radial-gradient(circle at 50% 58%,transparent 34%,#050812bb 100%);pointer-events:none}
+.vs-f{position:relative;z-index:2;max-height:78%;max-width:44%;width:auto;height:auto;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 8px 14px #000d);animation:vsIdle 2.6s ease-in-out infinite}
 .vs-f.mob{animation-delay:-1.3s}
-.vs-c{position:relative;z-index:2;align-self:center;font:900 18px var(--dp);letter-spacing:2px;color:#fef08a;text-shadow:0 2px 12px #000,0 0 18px #f59e0b88;background:#0b1120aa;border:1px solid #d4af37aa;padding:4px 12px;border-radius:99px}
+.vs-c{position:relative;z-index:3;align-self:center;font:900 17px var(--dp);letter-spacing:2px;color:#fef08a;text-shadow:0 2px 12px #000,0 0 18px #f59e0b88;background:#0b1120bf;border:1.5px solid #d4af37bb;padding:4px 12px;border-radius:99px;flex-shrink:0}
+.vs-co{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;padding:4px 12px;border-radius:99px;background:#0f172ae8;border:1.5px solid #38bdf8;color:#e0f2fe;font:800 12px var(--fm);white-space:nowrap;box-shadow:0 4px 14px #000a;opacity:0;pointer-events:none;transition:opacity .2s}
+.vs-co.show{opacity:1;animation:coPop .3s ease}
+@keyframes coPop{0%{transform:translateX(-50%) scale(.82)}100%{transform:translateX(-50%) scale(1)}}
 .vs.hit .vs-f.mob{animation:vsHit .36s ease}
 .vs.lunge .vs-f.hero{animation:vsLunge .36s ease}
 .vs.ko .vs-f.mob{opacity:.28;filter:grayscale(1) blur(1px) drop-shadow(0 4px 8px #000);transform:scale(.9) translateY(8px);transition:all .45s}
 @keyframes vsIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes vsHit{0%,100%{transform:translateX(0);filter:drop-shadow(0 6px 10px #000c)}20%{transform:translateX(12px);filter:brightness(2.2) drop-shadow(0 0 18px #fde047)}55%{transform:translateX(-8px)}}
-@keyframes vsLunge{0%,100%{transform:translateX(0)}35%{transform:translateX(28px) scale(1.06)}}
-@media(max-width:720px){.vs{height:106px;padding:6px 14px 4px}.vs-f{height:90px}.vs-c{font-size:13px;padding:3px 9px}}
+@keyframes vsHit{0%,100%{transform:translateX(0);filter:drop-shadow(0 8px 14px #000d)}20%{transform:translateX(12px);filter:brightness(2.2) drop-shadow(0 0 18px #fde047)}55%{transform:translateX(-8px)}}
+@keyframes vsLunge{0%,100%{transform:translateX(0)}35%{transform:translateX(26px) scale(1.06)}}
+.b-stats{flex-shrink:0;padding:11px 13px;background:linear-gradient(180deg,#111827,#0b1120);border-top:1px solid #d4af3755;display:flex;flex-direction:column;gap:8px;color:#e2e8f0}
+.bsr{display:flex;align-items:center;gap:8px;font:700 11.5px var(--mn)}
+.bsr .lbl{min-width:66px;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bsr .lbl.mp{color:#7dd3fc}
+.mht{position:relative;flex:1;height:10px;background:#020617;border-radius:99px;overflow:hidden;border:1px solid #ffffff26}
+.mht i{display:block;height:100%;background:linear-gradient(90deg,#dc2626,#f59e0b);transition:width .25s}
+.mht.mp i{background:linear-gradient(90deg,#1d4ed8,#38bdf8)}
+.mht .notch{position:absolute;top:0;bottom:0;left:40%;width:2px;background:#fef08a99;pointer-events:none}
+.b-meta{font-size:11px;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between}
+.b-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.b-acts button{padding:7px 9px;border-radius:8px;font-size:12px;font-weight:800;border:1.5px solid transparent}
+.b-acts .b-ult{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#fde04788}
+.b-acts .b-pot{background:#0c4a6e;color:#e0f2fe;border-color:#38bdf888}
+.b-acts button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.bu:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
 .mb{padding:13px 15px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;line-height:1.66}
+.drill-card{background:var(--sf);border:1.5px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.drill-q{font-size:15px;font-weight:700;line-height:1.6;overflow-x:auto}
+.drill-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d-opt{display:flex;align-items:flex-start;gap:7px;text-align:left;padding:9px 11px;border-radius:9px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.45;transition:border-color .15s,background .15s}
+.d-opt:hover:not(:disabled){border-color:var(--ac);background:var(--acs)}
+.d-opt b{flex:0 0 20px;height:20px;border-radius:5px;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;font:800 11px var(--mn)}
+.d-opt.ok{border-color:var(--ok);background:var(--oks)}.d-opt.ok b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.d-opt.bad{border-color:var(--bd);background:var(--bds)}.d-opt.bad b{background:var(--bd);color:#fff;border-color:var(--bd)}
+.drill-exp{padding:10px 12px;border-radius:9px;border:1.5px solid var(--ok);background:var(--oks);font-size:13px;line-height:1.55}
+.drill-exp.bad{border-color:var(--bd);background:var(--bds)}
+@media(max-width:820px){
+  .mc.b-mc{height:94dvh;max-width:100%}
+  .b-split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .b-stage{border-right:0;border-bottom:1.5px solid #d4af3766}
+  .vs{flex:none;height:152px;min-height:152px;padding:10px 14px 8px}
+  .vs-f{max-height:128px;max-width:42%}
+  .vs-c{font-size:13px;padding:3px 9px}
+  .b-stats{padding:7px 10px;gap:5px}
+  .b-acts{grid-template-columns:1fr 1fr;gap:5px}
+  .b-acts button{padding:5px 7px;font-size:11px}
+  .b-quiz{padding:11px 12px 18px}
+  .drill-opts{grid-template-columns:1fr}
+}
 .qm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
 .tg{font:600 11px var(--mn);padding:2px 7px;border-radius:5px;background:var(--acs);color:var(--ac)}.tg.b{background:var(--gds);color:var(--gd)}.tg.n{background:var(--bds);color:var(--bd)}.tg.d{background:#dbeafe;color:#1d4ed8}
 :root[data-theme=dark] .tg.d{background:#1e3a5f;color:#93c5fd}
@@ -103,7 +150,7 @@ textarea.sd{width:100%;min-height:74px;padding:8px;border-radius:8px;border:1px 
 .to{background:#0f172af0;color:#fff;border:1.5px solid #fbbf24;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:700;text-align:center}
 .sws{display:flex;gap:4px}.sws i{width:14px;height:14px;border-radius:3px;display:inline-block}
 mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;margin:.4em 0!important}
-@media(max-width:720px){.chat{display:none}.jg{grid-template-columns:1fr}.joy{width:88px;height:88px}.knob{width:36px;height:36px;left:26px;top:26px}.wh{width:180px;height:168px}.sk-a{width:72px;height:72px;font-size:23px}.sk-j{right:82px;width:46px;height:46px}.sk-q{width:42px;height:42px;font-size:14px}.q1{right:4px;bottom:86px}.q2{right:52px;bottom:96px}.q3{right:98px;bottom:78px}.q4{right:132px;bottom:40px}.ib{width:36px;height:36px;font-size:13px}.ib small{font-size:7.5px}}
+@media(max-width:720px){.chat{display:none}.jg{grid-template-columns:1fr}.joy{width:88px;height:88px}.knob{width:36px;height:36px;left:26px;top:26px}.wh{width:180px;height:180px}.atk-hint{bottom:150px;font-size:10px;padding:4px 9px}.sk-a{width:72px;height:72px;font-size:22px}.sk-j{right:82px;width:46px;height:46px}.sk-q{width:42px;height:42px;font-size:14px}.q1{right:4px;bottom:86px}.q2{right:52px;bottom:96px}.q3{right:98px;bottom:78px}.q4{right:132px;bottom:40px}.ib{width:36px;height:36px;font-size:13px}.ib small{font-size:7.5px}}
 </style>
 </head>
 <body>
@@ -119,7 +166,7 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
           <div class="cs"><span id="hudStar">★0</span><span id="hudCp">CP 165</span><span id="hudMeso">🪙 200</span></div>
           <div class="brs">
             <div class="br">HP<div class="bt hp"><i style="width:100%"></i></div></div>
-            <div class="br">MP<div class="bt mp"><i style="width:100%"></i></div></div>
+            <div class="br">MP<div class="bt mp"><i id="hudMpFill" style="width:100%"></i></div><span id="hudMpText">100</span></div>
             <div class="br">XP<div class="bt xp"><i id="hudExpFill"></i></div><span id="hudExpText">0%</span></div>
           </div>
         </div>
@@ -140,41 +187,60 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
   <div class="bl"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><button class="ab" id="autoBtn" type="button">⚡ 自動戰鬥</button></div>
   <div class="chat" id="chatLog"><div><b>[系統]</b> 靠近怪物或直接點牠即可開戰！</div></div>
   <div class="wh">
-    <button class="sk sk-q q1" id="wDaily" type="button">⭐<small>今日</small></button>
-    <button class="sk sk-q q2" id="wBounty" type="button">🎯<small>懸賞</small></button>
-    <button class="sk sk-q q3" id="wShop" type="button">⚒️<small>商城</small></button>
-    <button class="sk sk-q q4" id="wMap" type="button">🗺️<small>換圖</small></button>
-    <button class="sk sk-j" id="btnJump" type="button">↗<small>跳</small></button>
-    <button class="sk sk-a" id="btnAtk" type="button">⚔️<small>攻擊</small></button>
+    <div class="atk-hint" id="atkHint">🧭 點攻擊自動尋怪（Enter / J）</div>
+    <button class="sk sk-q q1" id="wDaily" type="button" title="挑戰今日試煉">⭐<small>今日</small></button>
+    <button class="sk sk-q q2" id="wBounty" type="button" title="查看懸賞復仇清單">🎯<small>懸賞</small></button>
+    <button class="sk sk-q q3" id="wShop" type="button" title="物理商城／強化／魔力藥水">⚒️<small>商城</small></button>
+    <button class="sk sk-q q4" id="wMap" type="button" title="切換學校地圖">🗺️<small>換圖</small></button>
+    <button class="sk sk-j" id="btnJump" type="button" title="跳躍（W / ↑ / 空白鍵）">↗<small>跳</small></button>
+    <button class="sk sk-a" id="btnAtk" type="button" title="攻擊／互動（Enter / J / F）"><span id="atkIcon">⚔️</span><small id="atkTxt">攻擊</small><em class="hk" id="atkKey">J</em></button>
   </div>
 </div>
 <div class="mbg" id="battleBg" hidden>
-  <div class="mc">
+  <div class="mc b-mc">
     <div class="mh"><h3 id="bMonTitle">⚔️ 遭遇怪物</h3><div style="display:flex;gap:5px"><button class="mcl" id="themeBtn" type="button">🌙</button><button class="mcl" id="fleeBtn" type="button">🏃 撤退回地圖</button></div></div>
-    <div class="vs" id="vsStage"><img class="vs-f hero" id="vsHero" alt="主角"><span class="vs-c" id="vsTag">VS</span><img class="vs-f mob" id="vsMob" alt="魔物"></div>
-    <div class="mhp"><span id="bMonName">HP</span><div class="mht"><i id="bHpFill"></i></div><span id="bHpText">100/100</span></div>
-    <div class="mb">
-      <div class="qm"><span class="tg" id="qNo"></span><span class="tg" id="qUnit"></span><span class="tg b" id="qBossTag" hidden>👑 BOSS</span><span class="tg n" id="qBountyTag" hidden>🎯 懸賞2×</span><span class="tg d" id="qDailyTag" hidden>⭐ 今日</span><span id="qSrc"></span><span class="tp" id="qTimer">⏱️ 00:00</span></div>
-      <h2 class="qt" id="qTitle"></h2>
-      <figure class="qf" id="qFig" hidden><div class="fb"><img id="qImg" alt="原題截圖"></div><figcaption>點圖放大／左右滑動</figcaption></figure>
-      <details class="sw" id="stemWrap"><summary>文字版題目</summary><div class="st" id="qStem"></div></details>
-      <div class="ult" id="ultBar"><div><strong>紙上算好直接秒殺！</strong><small id="ultHint"></small></div><button class="bu" id="ultBtn" type="button">⚡ 施放大招</button></div>
-      <div class="pts" id="parts"></div>
-      <div class="ax" id="answerBox">
-        <div class="at" id="ansText" hidden></div><div style="font-size:12.5px;color:var(--mu)" id="ansHint"></div>
-        <div><button class="bu" id="showAnsBtn" type="button" disabled>揭曉答案並結算</button></div>
-        <div class="jg" id="judgeGrid" hidden>
-          <button class="jb s" id="judgeSolo" type="button"><strong>🔥 獨立解出</strong><span>爆擊高獎勵</span><b id="soloPreview"></b></button>
-          <button class="jb a" id="judgeAssist" type="button"><strong>⚔️ 看提示懂了</strong><span>正常擊殺</span><b id="assistPreview"></b></button>
-          <button class="jb e" id="judgeEscape" type="button"><strong>🎯 列入懸賞</strong><span>日後2×復仇</span><b id="escapePreview"></b></button>
+    <div class="b-split">
+      <div class="b-stage">
+        <div class="vs" id="vsStage">
+          <div class="vs-co" id="vsCallout"></div>
+          <img class="vs-f hero" id="vsHero" alt="主角">
+          <span class="vs-c" id="vsTag">VS</span>
+          <img class="vs-f mob" id="vsMob" alt="魔物">
         </div>
-        <div class="rx" id="resultBox" hidden><div id="resultText"></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="bn" id="resBackBtn" type="button">🗺️ 回地圖收楓幣</button><button class="bs" id="resNextBtn" type="button">⚔️ 連戰下一隻</button></div></div>
+        <div class="b-stats">
+          <div class="bsr"><span class="lbl" id="bMonName">HP</span><div class="mht"><i id="bHpFill"></i></div><span id="bHpText">100/100</span></div>
+          <div class="bsr"><span class="lbl mp">💧 魔力</span><div class="mht mp"><i id="bMpFill"></i><span class="notch" title="施放大招門檻 40 MP"></span></div><span id="bMpText">100/100</span></div>
+          <div class="b-meta"><span id="bHeroMeta">初心者 Lv.1</span><span>大招需 40 MP・展開步驟 +8 MP</span></div>
+          <div class="b-acts">
+            <button class="b-ult" id="bStageUlt" type="button">⚡ 大招 (-40 MP)</button>
+            <button class="b-pot" id="bStagePot" type="button">🧪 魔力藥水 (50幣)</button>
+          </div>
+        </div>
+      </div>
+      <div class="b-quiz">
+        <div class="qm"><span class="tg" id="qNo"></span><span class="tg" id="qUnit"></span><span class="tg b" id="qBossTag" hidden>👑 BOSS</span><span class="tg n" id="qBountyTag" hidden>🎯 懸賞2×</span><span class="tg d" id="qDailyTag" hidden>⭐ 今日</span><span class="tg" id="qMentorTag" hidden style="background:#fef3c7;color:#b45309">🎓 導師特訓</span><span id="qSrc"></span><span class="tp" id="qTimer">⏱️ 00:00</span></div>
+        <h2 class="qt" id="qTitle"></h2>
+        <figure class="qf" id="qFig" hidden><div class="fb"><img id="qImg" alt="原題截圖"></div><figcaption>點圖放大／左右滑動</figcaption></figure>
+        <details class="sw" id="stemWrap"><summary>文字版題目</summary><div class="st" id="qStem"></div></details>
+        <div class="ult" id="ultBar"><div><strong id="ultTitle">耗魔施放大招，直接秒殺看答案！</strong><small id="ultHint"></small></div><button class="bu" id="ultBtn" type="button">⚡ 施放大招 (-40 MP)</button></div>
+        <div class="pts" id="parts"></div>
+        <div class="ax" id="answerBox">
+          <div class="at" id="ansText" hidden></div><div style="font-size:12.5px;color:var(--mu)" id="ansHint"></div>
+          <div><button class="bu" id="showAnsBtn" type="button" disabled>揭曉答案並結算</button></div>
+          <div class="jg" id="judgeGrid" hidden>
+            <button class="jb s" id="judgeSolo" type="button"><strong>🔥 獨立解出</strong><span>爆擊高獎勵</span><b id="soloPreview"></b></button>
+            <button class="jb a" id="judgeAssist" type="button"><strong>⚔️ 看提示懂了</strong><span>正常擊殺</span><b id="assistPreview"></b></button>
+            <button class="jb e" id="judgeEscape" type="button"><strong>🎯 列入懸賞</strong><span>日後2×復仇</span><b id="escapePreview"></b></button>
+          </div>
+          <div class="rx" id="resultBox" hidden><div id="resultText"></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="bn" id="resBackBtn" type="button">🗺️ 回地圖收楓幣</button><button class="bs" id="resNextBtn" type="button">⚔️ 連戰下一隻</button></div></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 <div class="mbg" id="modalBackdrop" hidden><div class="mc"><div class="mh"><h3 id="modalTitle">選單</h3><button class="mcl" id="modalClose" type="button">✕ 關閉</button></div><div class="mb" id="modalBody"></div></div></div>
 <div class="ts" id="toastStack"></div>
+<script src="./mentor.js"></script>
 <script src="./renderer.js"></script>
 <script>
 (()=>{
@@ -203,9 +269,11 @@ const SFX={atk:()=>{tn(320,.08,"sawtooth",.05,0,140);tn(640,.06,"triangle",.04,.
 
 const MK="physDaily.v1",RK="physDaily.rpg.v1",TK="physDaily.rpg.theme",START=Date.UTC(2026,9,24);
 const twD=(o=0)=>new Date(Date.now()+8*36e5+o*864e5).toISOString().slice(0,10),TD=twD(0);
-let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,vs="zs",mS={done:{},open:{},ans:{}},aM=null,uT="star",tmr=null,autoOn=0,autoWait=0,inB=0,pFx=null;
-const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
-let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null};
+const MAX_MP=100,ULT_MP=40,STEP_MP=8,POT_COST=50;
+let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,vs="zs",mS={done:{},open:{},ans:{}},aM=null,uT="star",qT="daily",tmr=null,autoOn=0,autoWait=0,inB=0,pFx=null,lastHintKey="",coTmr=null;
+let drillPool=[],drillCur=null,drillPicked=-1,drillStreak=0;
+const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
+let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0};
 const svM=()=>{try{localStorage.setItem(MK,JSON.stringify(mS));}catch(e){}},svR=()=>{try{localStorage.setItem(RK,JSON.stringify(r));}catch(e){}};
 const rsD=()=>{if(!r.daily||r.daily.date!=TD)r.daily={date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0};};
 const logM=(t,m)=>{const b=$("chatLog"),d=document.createElement("div");d.innerHTML=`<b>[${esc(t)}]</b> ${esc(m)}`;b.appendChild(d);while(b.children.length>3)b.removeChild(b.firstChild);};
@@ -233,7 +301,28 @@ function spawnM(){
   mobs=pl.map((qi,k)=>({qi,q:Q[qi],mf:monFor(Q[qi],qi),x:sp[k][0],mn:Math.max(120,sp[k][0]-95),mx:Math.min(WW-140,sp[k][0]+95),yo:sp[k][1],dr:k%2?1:-1,spd:.38+(k%3)*.12,ph:k*1.3,al:1,bnt:!!r.bounties[qi],day:qi==TODAY}));
 }
 function nearT(){let bt=null,bd=115;for(const m of mobs){if(!m.al)continue;const d=Math.hypot(m.x-hr.x,gY()-m.yo-hr.y);if(d<bd){bd=d;bt={tp:"m",o:m};}}if(bt)return bt;for(const n of NP){if(Math.hypot(n[1]-hr.x,gY()-n[2]-hr.y)<96)return{tp:"n",o:n};}return null;}
-function inter(tg){if(!tg)return;if(tg.tp=="m")openB(tg.o.qi,tg.o.x,gY()-tg.o.yo);else{const a=tg.o[6];if(a=="job"){uT="job";openM("upgrade");}else if(a=="shop"){uT="star";openM("upgrade");}else openM(a);}}
+function inter(tg){if(!tg)return;if(tg.tp=="m")openB(tg.o.qi,tg.o.x,gY()-tg.o.yo);else{const a=tg.o[6];if(a=="job"){uT="job";openM("upgrade");}else if(a=="shop"){uT="star";openM("upgrade");}else if(a=="quest"){qT="practice";openM("quest");}else openM(a);}}
+function updAtkHint(){
+  if(inB||aM||!Q.length)return;
+  const tg=nearT();
+  let key="none",ic="⚔️",lb="尋怪",txt="🧭 點攻擊自動尋怪（Enter / J / F）",ready=0;
+  if(tg&&tg.tp=="m"){
+    const m=tg.o;key="m:"+m.qi;ic="⚔️";lb="開戰";txt=`⚔️ 攻擊：[${m.q.no}] ${m.mf.dn}（按 J / Enter）`;ready=1;
+  }else if(tg&&tg.tp=="n"){
+    const a=tg.o[6];key="n:"+a;ready=1;
+    if(a=="quest"){ic="💬";lb="練習";txt="💬 對話：試煉導師（快問練習賺錢＋回魔）";}
+    else if(a=="job"){ic="🧙";lb="轉職";txt="🧙 對話：轉職長老（一轉與職業切換）";}
+    else if(a=="shop"){ic="⚒️";lb="商城";txt="⚒️ 進入：物理商城（強化／藥水／造型）";}
+    else if(a=="bounty"){ic="🎯";lb="懸賞";txt="🎯 查看：懸賞清單（2× 復仇）";}
+    else if(a=="map"){ic="🗺️";lb="換圖";txt="🗺️ 傳送：切換學校地圖";}
+  }
+  if(key===lastHintKey)return;
+  lastHintKey=key;
+  $("atkIcon").textContent=ic;$("atkTxt").textContent=lb;
+  $("atkHint").textContent=txt;
+  $("atkHint").classList.toggle("ready",!!ready);
+  $("btnAtk").classList.toggle("ready",!!ready);
+}
 const doAtk=()=>{if(inB||aM)return;hr.aT=1;SFX.atk();const tg=nearT();if(tg)return inter(tg);const m=mobs.find(x=>x.al);if(m){hr.tg={tp:"m",o:m};logM("導航",`前往【${m.q.no}】${m.mf.dn}`);}else openM("map");};
 const doJmp=()=>{if(hr.g){hr.vy=-10.6;hr.g=0;SFX.jmp();}};
 const joy=$("joy"),kn=$("knob");
@@ -256,6 +345,7 @@ function upd(){
     if(hr.vy>=0)for(const p of PL){const y=gy-p[1];if(hr.x>=p[0]-8&&hr.x<=p[0]+p[2]+8&&py<=y+8&&hr.y>=y){hr.y=y;hr.vy=0;hr.g=1;}}
     if(hr.y>=gy){hr.y=gy;hr.vy=0;hr.g=1;}
     mobs.forEach(m=>{if(!m.al)return;m.x+=m.dr*m.spd;if(m.x<m.mn)m.dr=1;if(m.x>m.mx)m.dr=-1;});
+    updAtkHint();
   }
   const tc=Math.max(0,Math.min(WW-VW,hr.x-VW*.42));cam+=(tc-cam)*.11;if(VW>=WW)cam=(WW-VW)/2;
 }
@@ -272,7 +362,9 @@ function draw(){
 }
 const loop=()=>{T++;upd();draw();requestAnimationFrame(loop);};
 
-function addExp(a){const pl=r.level,pt=getJT(r.job,pl).t[1];r.exp+=a;let u=0;while(r.exp>=expNeed(r.level)){r.exp-=expNeed(r.level);r.level++;u++;}if(u){hr.lT=2.2;spP(hr.x,hr.y-30,"#fef08a",30,4.2);SFX.lv();const nt=getJT(r.job,r.level).t[1],mg=`Lv.${r.level}`+(r.job=="novice"&&pl<3&&r.level>=3?" 已可一轉！":nt!=pt?` 進階【${nt}】`:"");toast("🎉 升級 "+mg,3800);logM("升級",mg);}}
+function addMp(d){r.mp=Math.max(0,Math.min(MAX_MP,Math.round((Number.isFinite(r.mp)?r.mp:MAX_MP)+d)));svR();rHud();if(inB)syncBattleBars();}
+function usePotion(){if(r.mp>=MAX_MP)return toast("💧 魔力已滿，無需使用藥水！");if(r.mesos<POT_COST)return toast(`🪙 楓幣不足（需 ${POT_COST} 幣）！可找試煉導師練習賺錢。`);r.mesos-=POT_COST;r.mp=MAX_MP;svR();SFX.ok();toast("🧪 喝下魔力藥水！魔力回滿 100/100");if(inB){showCallout("🧪 魔力全滿 100/100！","#38bdf8");rBat();}rHud();if(aM)rMod();}
+function addExp(a){const pl=r.level,pt=getJT(r.job,pl).t[1];r.exp+=a;let u=0;while(r.exp>=expNeed(r.level)){r.exp-=expNeed(r.level);r.level++;u++;}if(u){r.mp=MAX_MP;hr.lT=2.2;spP(hr.x,hr.y-30,"#fef08a",30,4.2);SFX.lv();const nt=getJT(r.job,r.level).t[1],mg=`Lv.${r.level}（MP 已回滿！）`+(r.job=="novice"&&pl<3&&r.level>=3?" 已可一轉！":nt!=pt?` 進階【${nt}】`:"");toast("🎉 升級 "+mg,3800);logM("升級",mg);}}
 function chkSch(si){Object.keys(SETS).forEach(k=>{if(r.claimedSchools[k])return;const a=qIds(k);if(a.length&&a.every(i=>mS.done[i])){r.claimedSchools[k]=1;if(!r.equippedTitle)r.equippedTitle=SETS[k]+" 制霸";if(!si){r.mesos+=500;addExp(200);SFX.chest();toast(`🏅 制霸【${SETS[k]}】！+500幣 +200EXP`);logM("制霸",SETS[k]);}}});}
 function tchStr(){rsD();if(r.lastActiveDate==TD)return;if(!r.lastActiveDate)r.streak=1;else if(r.lastActiveDate==twD(-1))r.streak++;else if(r.lastActiveDate==twD(-2)&&r.shields>0){r.shields--;r.streak++;toast(`🛡️ 護盾保住連續 ${r.streak} 天！`);}else r.streak=1;r.lastActiveDate=TD;if(r.streak>r.bestStreak)r.bestStreak=r.streak;}
 function cRew(md){const q=Q[cur],bs=isBoss(q),bn=!!r.bounties[cur],dn=!!mS.done[cur]&&!bn,p=petO();if(md=="escape")return{e:12,m:15,l:"情報"};if(dn)return{e:md=="solo"?28:18,m:md=="solo"?35:20,l:"溫故"};let e=bs?120:80,m=bs?150:95;if(md=="solo"){const k=fg.ht==0?1.45:fg.ht<=2?1.25:1.1;e=Math.round(e*k);m=Math.round(m*k);}else{e=Math.round(e*.85);m=Math.round(m*.85);}if(bn){e*=2;m*=2;}return{e:Math.round(e*(1+p[5])),m:Math.round(m*(1+p[6])),l:bn?"2×懸賞":bs?"Boss":"標準"};}
@@ -281,6 +373,8 @@ function rHud(){
   const {t}=getJT(r.job,r.level),nd=expNeed(r.level),pc=Math.min(100,Math.round(r.exp/nd*100));
   if(window.RpgRenderer){const hp=$("hudPortrait");if(hp&&hp.getAttribute("src")!==RpgRenderer.getHeroSrc(r.job))hp.src=RpgRenderer.getHeroSrc(r.job);}
   $("hudLv").textContent=`Lv.${r.level}`;$("hudJob").textContent=t[1];$("hudStar").textContent=`★${r.starForce}`;$("hudCp").textContent=`CP ${cpOf(r).toLocaleString()}`;$("hudMeso").textContent=`🪙 ${r.mesos.toLocaleString()}`;
+  const mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
+  $("hudMpFill").style.width=Math.round(mp/MAX_MP*100)+"%";$("hudMpText").textContent=mp;
   $("hudExpFill").style.width=pc+"%";$("hudExpText").textContent=pc+"%";
   const a=qIds(vs);$("mapPill").textContent=`📍 ${SETS[vs]||vs}`;$("clearPill").textContent=`${a.filter(i=>mS.done[i]).length}/${a.length}`;$("streakPill").textContent=`🔥${r.streak}天 🛡️${r.shields}`;
   $("jobBanner").hidden=!(r.job=="novice"&&r.level>=3);
@@ -289,17 +383,37 @@ function rHud(){
   const ca=r.job=="novice"&&r.level>=3,cs=r.starForce<20&&r.mesos>=starInf(r.starForce).c;$("dotUpgrade").hidden=!(ca||cs);$("dotUpgrade").textContent=ca?"轉":"!";
   $("soundBtn").innerHTML=(sfx?"🔊":"🔇")+"<small>音效</small>";$("soundBtn").classList.toggle("on",!!sfx);
 }
-function openB(i,wx=hr.x+90,wy=hr.y){
+function openB(i,wx=hr.x+90,wy=hr.y,mentorBonus=0){
   cur=i;const q=Q[cur];vs=q.set;const mf=monFor(q,cur),mhp=isBoss(q)?150:100,sv=mS.open[cur]||0,st=(r.bounties[cur]||mS.done[cur]||sv>=5)?0:sv;
-  fg={qIdx:cur,os:st,ht:0,hp:Math.max(15,Math.round(mhp*(1-st*.16))),mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf};
+  fg={qIdx:cur,os:st,ht:0,hp:Math.max(15,Math.round(mhp*(1-st*.16))),mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf,mentorBonus:mentorBonus?1:0};
   inB=1;$("battleBg").hidden=0;if(tmr)clearInterval(tmr);
   tmr=setInterval(()=>{if(inB&&!fg.res){fg.sec++;$("qTimer").textContent=`⏱️ ${String(Math.floor(fg.sec/60)).padStart(2,"0")}:${String(fg.sec%60).padStart(2,"0")}`;}},1000);
-  $("qTimer").textContent="⏱️ 00:00";rBat();logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）`);
+  $("qTimer").textContent="⏱️ 00:00";rBat();logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）${mentorBonus?"［導師特訓］":""}`);
 }
-function fleeB(){inB=0;$("battleBg").hidden=1;if(tmr)clearInterval(tmr);if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;autoWait=95;}spawnM();rHud();}
+function fleeB(){inB=0;$("battleBg").hidden=1;if(tmr)clearInterval(tmr);if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;autoWait=95;}spawnM();rHud();lastHintKey="";updAtkHint();}
 const pulseVs=(...cs)=>{const v=$("vsStage");if(!v)return;v.classList.remove("hit","lunge");void v.offsetWidth;v.classList.add(...cs);};
+function showCallout(msg,color="#fde047"){const el=$("vsCallout");if(!el)return;el.textContent=msg;el.style.borderColor=color;el.style.color=color;el.classList.remove("show");void el.offsetWidth;el.classList.add("show");if(coTmr)clearTimeout(coTmr);coTmr=setTimeout(()=>el.classList.remove("show"),1350);}
+function syncBattleBars(){
+  const {t}=getJT(r.job,r.level),mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
+  $("bHpFill").style.width=Math.max(0,Math.round(fg.hp/fg.mhp*100))+"%";$("bHpText").textContent=`${fg.hp}/${fg.mhp}`;
+  $("bMpFill").style.width=Math.round(mp/MAX_MP*100)+"%";$("bMpText").textContent=`${mp}/${MAX_MP}`;
+  $("bHeroMeta").textContent=`${t[1]} Lv.${r.level} ★${r.starForce}｜🪙${r.mesos.toLocaleString()}`;
+  const canUlt=!fg.rev&&mp>=ULT_MP;
+  $("bStageUlt").disabled=!canUlt;
+  $("bStageUlt").textContent=fg.rev?"✓ 已揭曉答案":canUlt?`⚡ ${t[2]} (-${ULT_MP} MP)`:`💧 魔力不足 (${mp}/${ULT_MP})`;
+  $("bStagePot").disabled=mp>=MAX_MP||r.mesos<POT_COST;
+  $("bStagePot").textContent=mp>=MAX_MP?"🧪 魔力已滿":`🧪 藥水回滿 (${POT_COST}幣)`;
+}
+function castUlt(){
+  if(fg.rev)return;
+  if((Number.isFinite(r.mp)?r.mp:0)<ULT_MP){toast(`💧 魔力不足（${r.mp}/${ULT_MP} MP）！展開步驟、找試煉導師練習或喝藥水可回魔。`);showCallout(`💧 需 ${ULT_MP} MP（目前 ${r.mp}）`,"#f87171");return;}
+  const {t}=getJT(r.job,r.level);
+  r.mp=Math.max(0,r.mp-ULT_MP);fg.rev=1;fg.hp=1;mS.ans[cur]=true;svM();svR();
+  SFX.ult();logM("大招",`${t[2]}（-${ULT_MP} MP）`);showCallout(`⚡ ${t[2]} -${ULT_MP} MP！`,"#fde047");
+  rBat();rHud();pulseVs("hit","lunge");
+}
 function rBat(){
-  const q=Q[cur],{t}=getJT(r.job,r.level),mf=fg.m||monFor(q,cur);
+  const q=Q[cur],{t}=getJT(r.job,r.level),mf=fg.m||monFor(q,cur),mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
   if(window.RpgRenderer){
     const sIdx=Math.max(0,Object.keys(SETS).indexOf(vs)),bk=RpgRenderer.getBiomeKey(vs,sIdx);
     $("vsStage").style.backgroundImage=`url('${RpgRenderer.getBiomeSrc(bk)}')`;
@@ -308,21 +422,30 @@ function rBat(){
     $("vsStage").classList.toggle("ko",fg.res==="solo"||fg.res==="assist");
     $("vsTag").textContent=fg.res?(fg.res==="escape"?"逃脫":"VICTORY"):(mf.boss?"BOSS":"VS");
   }
-  $("bMonTitle").textContent=`⚔️ 遭遇 ${mf.dn}`;$("bMonName").textContent=`${q.no} HP`;$("bHpFill").style.width=Math.max(0,Math.round(fg.hp/fg.mhp*100))+"%";$("bHpText").textContent=`${fg.hp}/${fg.mhp}`;
-  $("qNo").textContent=q.no;$("qUnit").textContent=q.unit;$("qSrc").textContent=SETS[q.set];$("qBossTag").hidden=!isBoss(q);$("qBountyTag").hidden=!r.bounties[cur];$("qDailyTag").hidden=cur!=TODAY;
+  $("bMonTitle").textContent=`⚔️ 遭遇 ${mf.dn}`;$("bMonName").textContent=`${q.no} HP`;
+  syncBattleBars();
+  $("qNo").textContent=q.no;$("qUnit").textContent=q.unit;$("qSrc").textContent=SETS[q.set];$("qBossTag").hidden=!isBoss(q);$("qBountyTag").hidden=!r.bounties[cur];$("qDailyTag").hidden=cur!=TODAY;$("qMentorTag").hidden=!fg.mentorBonus;
   $("qTitle").textContent=q.title;$("qStem").innerHTML=q.stem;$("qFig").hidden=!q.img;if(q.img)$("qImg").src=q.img;else $("qImg").removeAttribute("src");$("qFig").classList.remove("zm");$("stemWrap").classList.toggle("pl",!q.img);$("stemWrap").open=!q.img;ty($("qStem"));
-  $("ultBar").hidden=!!fg.rev;if(!fg.rev){$("ultBtn").textContent=`⚡ ${t[2]}（揭曉答案）`;$("ultHint").textContent=`倍率：${fg.ht==0?"1.45×無傷":fg.ht<=2?"1.25×少提示":"1.1×"}`;}
+  $("ultBar").hidden=!!fg.rev;
+  if(!fg.rev){
+    const ok=mp>=ULT_MP;
+    $("ultTitle").textContent=ok?`耗費 ${ULT_MP} MP 施放大招秒殺！`:`💧 魔力不足（目前 ${mp}/${MAX_MP}，需 ${ULT_MP} MP）`;
+    $("ultBtn").disabled=!ok;
+    $("ultBtn").textContent=ok?`⚡ ${t[2]}（-${ULT_MP} MP）`:`💧 魔力不足（需 ${ULT_MP} MP）`;
+    $("ultHint").textContent=ok?`倍率：${fg.ht==0?"1.45×無傷":fg.ht<=2?"1.25×少提示":"1.1×"}｜目前魔力 ${mp}/${MAX_MP}`:`展開下方步驟每步 +${STEP_MP} MP、找試煉導師練習 +20 MP、或點左側喝藥水（${POT_COST} 幣）`;
+  }
   const bx=$("parts"),n=fg.os;bx.innerHTML="";
-  q.parts.forEach((h,i)=>{const sk=t[3][i]||LABELS[i][0],e=document.createElement("div");e.className="pt"+(i<n?" on":"");e.innerHTML=`<div class="nm">${i+1}</div><div class="pb"><div class="pr"><b>${esc(LABELS[i][0])}</b><span class="sc">⚔️${esc(sk)}</span></div><div class="pp">${esc(LABELS[i][1])}</div></div>`;const bd=e.querySelector(".pb");if(i<n){const c=document.createElement("div");c.className="pc";c.innerHTML=h;bd.appendChild(c);}else{const bt=document.createElement("button");bt.className="rv";bt.textContent=i==n?`發動「${sk}」展開第${i+1}步`:`先完成第${i}步`;bt.disabled=i!=n;bt.onclick=()=>{fg.os=i+1;mS.open[cur]=Math.max(mS.open[cur]||0,i+1);svM();fg.ht++;fg.hp=Math.max(10,Math.round(fg.mhp*(1-(i+1)*.16)));SFX.atk();rBat();pulseVs("hit","lunge");};bd.appendChild(bt);}bx.appendChild(e);});ty(bx);
-  if(!fg.rev){$("ansText").hidden=1;$("judgeGrid").hidden=1;$("resultBox").hidden=1;$("ansHint").hidden=0;$("showAnsBtn").hidden=0;$("ansHint").textContent=n>=5?"已破防！揭曉答案結算。":"展開5步，或點上方施放大招直接對答案。";$("showAnsBtn").disabled=n<5;}
-  else{$("ansText").hidden=0;$("ansText").innerHTML=q.ans;ty($("ansText"));$("ansHint").hidden=1;$("showAnsBtn").hidden=1;if(fg.res){$("judgeGrid").hidden=1;$("resultBox").hidden=0;$("resultBox").classList.toggle("es",fg.res=="escape");$("resultText").innerHTML=fg.sum;}else{$("resultBox").hidden=1;$("judgeGrid").hidden=0;const a=cRew("solo"),b=cRew("assist"),c=cRew("escape");$("soloPreview").textContent=`+${a.e}EXP +${a.m}幣 (${a.l})`;$("assistPreview").textContent=`+${b.e}EXP +${b.m}幣`;$("escapePreview").textContent=`+${c.e}EXP・2×懸賞`;}}
+  q.parts.forEach((h,i)=>{const sk=t[3][i]||LABELS[i][0],e=document.createElement("div");e.className="pt"+(i<n?" on":"");e.innerHTML=`<div class="nm">${i+1}</div><div class="pb"><div class="pr"><b>${esc(LABELS[i][0])}</b><span class="sc">⚔️${esc(sk)}</span></div><div class="pp">${esc(LABELS[i][1])}</div></div>`;const bd=e.querySelector(".pb");if(i<n){const c=document.createElement("div");c.className="pc";c.innerHTML=h;bd.appendChild(c);}else{const bt=document.createElement("button");bt.className="rv";bt.textContent=i==n?`發動「${sk}」展開第${i+1}步（+${STEP_MP} MP）`:`先完成第${i}步`;bt.disabled=i!=n;bt.onclick=()=>{fg.os=i+1;mS.open[cur]=Math.max(mS.open[cur]||0,i+1);svM();fg.ht++;fg.hp=Math.max(10,Math.round(fg.mhp*(1-(i+1)*.16)));addMp(STEP_MP);SFX.atk();showCallout(`⚔️ ${sk}（+${STEP_MP} MP）`,"#7dd3fc");rBat();rHud();pulseVs("hit","lunge");};bd.appendChild(bt);}bx.appendChild(e);});ty(bx);
+  if(!fg.rev){$("ansText").hidden=1;$("judgeGrid").hidden=1;$("resultBox").hidden=1;$("ansHint").hidden=0;$("showAnsBtn").hidden=0;$("ansHint").textContent=n>=5?"已破防！揭曉答案結算。":`展開 5 步（共 +${(5-n)*STEP_MP} MP），或消耗 ${ULT_MP} MP 施放大招直接對答案。`;$("showAnsBtn").disabled=n<5;}
+  else{$("ansText").hidden=0;$("ansText").innerHTML=q.ans;ty($("ansText"));$("ansHint").hidden=1;$("showAnsBtn").hidden=1;if(fg.res){$("judgeGrid").hidden=1;$("resultBox").hidden=0;$("resultBox").classList.toggle("es",fg.res=="escape");$("resultText").innerHTML=fg.sum;}else{$("resultBox").hidden=1;$("judgeGrid").hidden=0;const a=cRew("solo"),b=cRew("assist"),c=cRew("escape");$("soloPreview").textContent=`+${a.e}EXP +${a.m}幣 +25MP`;$("assistPreview").textContent=`+${b.e}EXP +${b.m}幣 +15MP`;$("escapePreview").textContent=`+${c.e}EXP +5MP・2×懸賞`;}}
 }
 function resF(md){
   if(fg.res)return;rsD();const {t}=getJT(r.job,r.level),rw=cRew(md),wb=!!r.bounties[cur];fg.res=md;
-  if(md=="escape"){r.bounties[cur]={at:TD};r.mesos+=rw.m;addExp(rw.e);fg.os=5;mS.open[cur]=5;mS.ans[cur]=true;svM();svR();SFX.esc();pFx={x:fg.wx,y:fg.wy,sk:"怪物逃進懸賞！",e:1};fg.sum=`<b>🎯 已列入懸賞清單！</b>+${rw.e}EXP +${rw.m}幣，日後復仇 2× 獎勵！`;logM("懸賞",Q[cur].no);rBat();return rHud();}
-  const sl=md=="solo";fg.os=5;fg.hp=0;mS.done[cur]=true;mS.open[cur]=5;mS.ans[cur]=true;svM();tchStr();r.mesos+=rw.m;r.totalKills++;if(sl){r.totalSoloKills++;r.soloSolved[cur]=1;r.daily.soloCount++;}r.daily.anyKills++;if(cur==TODAY)r.daily.dailySolved=1;if(wb){delete r.bounties[cur];r.daily.bountyKills++;}
-  if(sl)SFX.crit();setTimeout(SFX.kill,110);setTimeout(SFX.coin,220);pFx={x:fg.wx,y:fg.wy,sk:sl?`${t[2]}・爆擊！`:`${t[3][3]}・擊殺！`,d:mkD(sl,sl),c:sl?1:0,k:1};
-  addExp(rw.e);chkSch(0);svR();logM("勝利",`${SETS[Q[cur].set]} ${Q[cur].no} +${rw.e}EXP +${rw.m}幣`);fg.sum=`<b>${sl?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯2×懸賞！）":""}</b>+${rw.e}EXP +${rw.m}幣，已同步主站！`;if(clm()>0)toast("📜 每日任務可領獎！");rBat();rHud();
+  if(md=="escape"){r.bounties[cur]={at:TD};r.mesos+=rw.m;addMp(5);addExp(rw.e);fg.os=5;mS.open[cur]=5;mS.ans[cur]=true;svM();svR();SFX.esc();pFx={x:fg.wx,y:fg.wy,sk:"怪物逃進懸賞！",e:1};fg.sum=`<b>🎯 已列入懸賞清單！</b>+${rw.e}EXP +${rw.m}幣 +5MP，日後復仇 2× 獎勵！`;logM("懸賞",Q[cur].no);rBat();return rHud();}
+  const sl=md=="solo",mpGain=(sl?25:15)+(fg.mentorBonus?25:0),mbM=fg.mentorBonus?60:0;
+  fg.os=5;fg.hp=0;mS.done[cur]=true;mS.open[cur]=5;mS.ans[cur]=true;svM();tchStr();r.mesos+=rw.m+mbM;r.totalKills++;if(sl){r.totalSoloKills++;r.soloSolved[cur]=1;r.daily.soloCount++;}r.daily.anyKills++;if(cur==TODAY)r.daily.dailySolved=1;if(wb){delete r.bounties[cur];r.daily.bountyKills++;}
+  addMp(mpGain);if(sl)SFX.crit();setTimeout(SFX.kill,110);setTimeout(SFX.coin,220);pFx={x:fg.wx,y:fg.wy,sk:sl?`${t[2]}・爆擊！`:`${t[3][3]}・擊殺！`,d:mkD(sl,sl),c:sl?1:0,k:1};
+  addExp(rw.e);chkSch(0);svR();logM("勝利",`${SETS[Q[cur].set]} ${Q[cur].no} +${rw.e}EXP +${rw.m+mbM}幣 +${mpGain}MP`);fg.sum=`<b>${sl?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯2×懸賞！）":""}${fg.mentorBonus?"（🎓導師特訓 +60幣 +25MP！）":""}</b>+${rw.e}EXP +${rw.m+mbM}幣 +${mpGain}MP，已同步主站！`;showCallout(`🏆 勝利！+${rw.m+mbM}幣 +${mpGain}MP`,"#4ade80");if(clm()>0)toast("📜 每日任務可領獎！");rBat();rHud();
 }
 function nxtF(){if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;}const a=qIds(vs),p=a.indexOf(cur);for(let s=1;s<=a.length;s++){const c=a[(p+s)%a.length];if(!mS.done[c])return openB(c);}openB(a[(p+1)%a.length]);}
 
@@ -340,6 +463,7 @@ function rMod(){
     mt.textContent="⚒️ 物理商城・星力・造型・跟寵・轉職";const ts=document.createElement("div");ts.className="sts";[["star","⭐星力"],["skin","💥字型"],["pet","🐾跟寵"],["job","🧙轉職"]].forEach(([id,lb])=>{const b=document.createElement("button");b.className="sb"+(uT==id?" on":"");b.textContent=lb;b.onclick=()=>{uT=id;rMod();};ts.appendChild(b);});bd.appendChild(ts);
     if(uT=="star"){
       const st=r.starForce,inf=starInf(st),gd=r.starPity>=3,p=document.createElement("div");p.className="sp";p.innerHTML=`<div style="display:flex;justify-content:space-between"><b>武器星力 ★${st}/20</b><span style="color:#fde047">🪙 ${r.mesos.toLocaleString()}</span></div><div class="sr">${"★".repeat(st)+"☆".repeat(20-st)}</div><div style="font-size:12px;color:#cbd5e1">CP ${cpOf(r).toLocaleString()}｜連擊 ${Math.min(5,2+Math.floor(st/5))} 段｜🛡️不爆裝・3格必成</div><div style="font-size:11.5px;color:#fde68a">保底 ${Math.min(3,r.starPity)}/3 ${gd?"⚡下次必成!":""}</div><div class="pk"><i style="width:${Math.min(100,r.starPity/3*100)}%"></i></div>${st>=20?"<b style='color:#4ade80'>✨ 滿星 ★20！</b>":`<button class="bu" id="sb" ${r.mesos<inf.c?"disabled style='opacity:.5'":""}>⭐ 強化至 ★${st+1}（${inf.c}幣｜${gd?"100%":Math.round(inf.r*100)+"%"}）</button>`}`;bd.appendChild(p);const sb=p.querySelector("#sb");if(sb)sb.onclick=()=>{if(r.mesos<inf.c||r.starForce>=20)return;r.mesos-=inf.c;if(gd||Math.random()<inf.r){r.starForce++;r.starPity=0;SFX.ok();toast(`✨ 強化成功 ★${r.starForce}！`);}else{r.starPity++;SFX.fail();toast(`💫 未穩定（無損！保底${r.starPity}/3）`);}svR();rHud();rMod();};
+      const mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP))),pc=document.createElement("div");pc.className="ic";pc.innerHTML=`<h4><span>🧪 魔力藥水</span><span>💧 ${mp}/${MAX_MP} MP</span></h4><p>立即補滿魔力（100 MP），施放大招必備補給！</p><div><button class="ma p" id="buyPot" ${mp>=MAX_MP||r.mesos<POT_COST?"disabled":""}>${mp>=MAX_MP?"✓ 魔力已滿":`購買飲用（🪙 ${POT_COST} 幣）`}</button></div>`;bd.appendChild(pc);pc.querySelector("#buyPot").onclick=usePotion;
     }else if(uT=="skin"){
       const g=document.createElement("div");g.className="g2";SKINS.forEach(s=>{const ow=r.ownedSkins.includes(s[0]),eq=r.skin==s[0],c=document.createElement("div");c.className="ic"+(eq?" eq":"");c.innerHTML=`<h4><span>${s[1]}</span><span>${ow?(eq?"使用中":"擁有"):`🪙${s[2]}`}</span></h4><div class="sws">${s[8].map(x=>`<i style="background:${x}"></i>`).join("")}</div><button class="ma ${eq?"":"p"}" ${!ow&&r.mesos<s[2]?"disabled":""}>${eq?"✓使用中":ow?"切換":"購買"}</button>`;c.querySelector("button").onclick=()=>{if(eq)return;if(!ow){if(r.mesos<s[2])return;r.mesos-=s[2];r.ownedSkins.push(s[0]);SFX.coin();}r.skin=s[0];svR();rHud();rMod();};g.appendChild(c);});bd.appendChild(g);
     }else if(uT=="pet"){
@@ -348,10 +472,71 @@ function rMod(){
       const g=document.createElement("div");g.className="g2";["warrior","mage","archer","thief"].forEach(id=>{const j=JOBS[id],isC=r.job==id,cs=r.job=="novice"?0:400,lk=r.level<3,c=document.createElement("div");c.className="ic"+(isC?" eq":"");c.innerHTML=`<h4><span>${j.b} ${j.n}</span><span>${j.dm}</span></h4><p>${j.t.map(x=>x[1]).join("→")}</p><button class="ma ${isC?"":"p"}" ${lk||isC||r.mesos<cs?"disabled":""}>${isC?"✓目前職業":lk?"需Lv.3":cs?`轉職(${cs}幣)`:"🌟免費一轉"}</button>`;c.querySelector("button").onclick=()=>{if(lk||isC||r.mesos<cs)return;r.mesos-=cs;r.job=id;svR();hr.lT=2;SFX.lv();toast(`🌟 轉職【${getJT(id,r.level).t[1]}】！`);rHud();rMod();};g.appendChild(c);});bd.appendChild(g);
     }
   }else if(aM=="quest"){
-    rsD();const d=r.daily,hb=Object.keys(r.bounties).length>0;mt.textContent=`📜 每日任務（${TD}）`;
-    bd.innerHTML=`<div class="ic"><h4><span>🔥連續${r.streak}天(最佳${r.bestStreak})</span><span>🛡️護盾 ${r.shields}/3</span></h4><p>總討伐 ${r.totalKills}｜爆擊 ${r.totalSoloKills}</p></div>`;
-    [["q1","今日必練","完成今日試煉",!!d.dailySolved,!!d.q1,120,200],["q2","獨力破敵",`獨立解出2題(${Math.min(2,d.soloCount)}/2)`,d.soloCount>=2,!!d.q2,150,280],["q3",hb?"懸賞復仇":"精進三連",hb?`復仇1隻(${Math.min(1,d.bountyKills)}/1)`:`完成3題(${Math.min(3,d.anyKills)}/3)`,hb?d.bountyKills>=1:d.anyKills>=3,!!d.q3,130,250]].forEach(q=>{const rw=document.createElement("div");rw.className="qr"+(q[3]?" ok":"");rw.innerHTML=`<div><b>${q[1]}</b><div style="font-size:11.5px;color:var(--mu)">${q[2]}｜+${q[5]}EXP +${q[6]}幣</div></div><button class="ma ${q[3]&&!q[4]?"p":""}" ${!q[3]||q[4]?"disabled":""}>${q[4]?"✓已領":q[3]?"🎁領獎":"進行中"}</button>`;rw.querySelector("button").onclick=()=>{if(!q[3]||q[4])return;d[q[0]]=1;r.mesos+=q[6];addExp(q[5]);SFX.coin();svR();rHud();rMod();};bd.appendChild(rw);});
-    const ac=d.q1&&d.q2&&d.q3,ch=document.createElement("div");ch.className="ch";ch.innerHTML=`<div><b>🎁 黃金寶箱</b><div style="font-size:11.5px;color:var(--mu)">+250EXP +500幣 +🛡️護盾1</div></div><button class="bu" ${!ac||d.chest?"disabled style='opacity:.5'":""}>${d.chest?"✓已開":ac?"✨開箱!":"未完成"}</button>`;ch.querySelector("button").onclick=()=>{if(!ac||d.chest)return;d.chest=1;r.mesos+=500;if(r.shields<3)r.shields++;addExp(250);SFX.chest();svR();rHud();rMod();toast("🎁 開啟黃金寶箱！");};bd.appendChild(ch);
+    rsD();const d=r.daily,hb=Object.keys(r.bounties).length>0;mt.textContent=qT=="practice"?"🎓 試煉導師・練習賺錢與回魔":`📜 每日任務（${TD}）`;
+    const ts=document.createElement("div");ts.className="sts";[["practice","🎓 導師練習賺錢"],["daily","📜 每日任務"]].forEach(([id,lb])=>{const b=document.createElement("button");b.className="sb"+(qT==id?" on":"");b.textContent=lb;b.onclick=()=>{qT=id;rMod();};ts.appendChild(b);});bd.appendChild(ts);
+    if(qT=="practice"){
+      const list=window.MENTOR_DRILLS||[];
+      const mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
+      const bar=document.createElement("div");bar.className="ic";bar.innerHTML=`<h4><span>🪙 ${r.mesos.toLocaleString()}｜💧 MP ${mp}/${MAX_MP}</span><span>🔥 連對 ${drillStreak}｜累計 ${r.mentorSolved||0} 題</span></h4><p>答對 <b>+45 幣</b>（連對每次 +10，最高 +50 加成）、<b>+20 MP</b>、<b>+15 EXP</b>；答錯也有 +5 幣 +5 MP 鼓勵獎！</p>`;bd.appendChild(bar);
+      if(list.length){
+        if(!drillCur){
+          if(!drillPool.length)drillPool=list.map((_,i)=>i).sort(()=>Math.random()-.5);
+          drillCur=list[drillPool.pop()];drillPicked=-1;
+        }
+        const dc=document.createElement("div");dc.className="drill-card";
+        const qh=document.createElement("div");qh.innerHTML=`<span class="tg">${esc(drillCur.u)}</span>`;
+        const qt=document.createElement("div");qt.className="drill-q";qt.innerHTML=drillCur.q;
+        dc.appendChild(qh);dc.appendChild(qt);
+        const og=document.createElement("div");og.className="drill-opts";
+        ["A","B","C","D"].forEach((lt,idx)=>{
+          const bt=document.createElement("button");bt.type="button";bt.className="d-opt";
+          if(drillPicked!=-1){if(idx==drillCur.a)bt.classList.add("ok");else if(idx==drillPicked)bt.classList.add("bad");bt.disabled=true;}
+          bt.innerHTML=`<b>${lt}</b><span>${drillCur.o[idx]}</span>`;
+          bt.onclick=()=>{
+            if(drillPicked!=-1)return;
+            drillPicked=idx;
+            if(idx==drillCur.a){
+              drillStreak++;const bonus=Math.min(50,(drillStreak-1)*10),coin=45+bonus;
+              r.mesos+=coin;r.mentorSolved=(r.mentorSolved||0)+1;addMp(20);addExp(15);svR();
+              SFX.ok();setTimeout(SFX.coin,100);
+              toast(`✅ 答對！+${coin} 幣 +20 MP +15 EXP`+(bonus?`（連對+${bonus}！）`:""));
+              logM("練習",`答對 +${coin}幣 +20MP（連對${drillStreak}）`);
+            }else{
+              drillStreak=0;r.mesos+=5;addMp(5);svR();SFX.fail();
+              toast("💡 再接再厲！+5 幣 +5 MP，看看解析吧");
+            }
+            rHud();rMod();
+          };
+          og.appendChild(bt);
+        });
+        dc.appendChild(og);
+        if(drillPicked!=-1){
+          const ok=drillPicked==drillCur.a;
+          const ex=document.createElement("div");ex.className="drill-exp"+(ok?"":" bad");
+          ex.innerHTML=`<b>${ok?"🎉 回答正確！":"❌ 正確答案是 "+["A","B","C","D"][drillCur.a]}</b><div>${drillCur.e}</div>`;
+          dc.appendChild(ex);
+          const nx=document.createElement("button");nx.type="button";nx.className="bu";nx.textContent="下一題繼續賺錢 ➡️";
+          nx.onclick=()=>{drillCur=null;drillPicked=-1;rMod();};
+          dc.appendChild(nx);
+        }
+        bd.appendChild(dc);
+        ty(dc);
+      }
+      const sp=document.createElement("div");sp.className="ch";
+      sp.innerHTML=`<div><b>🎯 題庫實戰特訓</b><div style="font-size:11.5px;color:var(--mu)">由導師隨機挑一題未解教甄真題，通關額外 +60 🪙 楓幣 +25 MP！</div></div><button class="bu" id="sparBtn">⚔️ 開始實戰</button>`;
+      sp.querySelector("#sparBtn").onclick=()=>{
+        const un=Q.map((_,i)=>i).filter(i=>!mS.done[i]);
+        const pool=un.length?un:Q.map((_,i)=>i);
+        if(!pool.length)return;
+        const qi=pool[Math.floor(Math.random()*pool.length)];
+        closeM();openB(qi,hr.x+90,hr.y,1);
+      };
+      bd.appendChild(sp);
+    }else{
+      bd.innerHTML=`<div class="ic"><h4><span>🔥連續${r.streak}天(最佳${r.bestStreak})</span><span>🛡️護盾 ${r.shields}/3</span></h4><p>總討伐 ${r.totalKills}｜爆擊 ${r.totalSoloKills}｜導師練習 ${r.mentorSolved||0}</p></div>`;
+      [["q1","今日必練","完成今日試煉",!!d.dailySolved,!!d.q1,120,200],["q2","獨力破敵",`獨立解出2題(${Math.min(2,d.soloCount)}/2)`,d.soloCount>=2,!!d.q2,150,280],["q3",hb?"懸賞復仇":"精進三連",hb?`復仇1隻(${Math.min(1,d.bountyKills)}/1)`:`完成3題(${Math.min(3,d.anyKills)}/3)`,hb?d.bountyKills>=1:d.anyKills>=3,!!d.q3,130,250]].forEach(q=>{const rw=document.createElement("div");rw.className="qr"+(q[3]?" ok":"");rw.innerHTML=`<div><b>${q[1]}</b><div style="font-size:11.5px;color:var(--mu)">${q[2]}｜+${q[5]}EXP +${q[6]}幣</div></div><button class="ma ${q[3]&&!q[4]?"p":""}" ${!q[3]||q[4]?"disabled":""}>${q[4]?"✓已領":q[3]?"🎁領獎":"進行中"}</button>`;rw.querySelector("button").onclick=()=>{if(!q[3]||q[4])return;d[q[0]]=1;r.mesos+=q[6];addExp(q[5]);SFX.coin();svR();rHud();rMod();};bd.appendChild(rw);});
+      const ac=d.q1&&d.q2&&d.q3,ch=document.createElement("div");ch.className="ch";ch.innerHTML=`<div><b>🎁 黃金寶箱</b><div style="font-size:11.5px;color:var(--mu)">+250EXP +500幣 +🛡️護盾1</div></div><button class="bu" ${!ac||d.chest?"disabled style='opacity:.5'":""}>${d.chest?"✓已開":ac?"✨開箱!":"未完成"}</button>`;ch.querySelector("button").onclick=()=>{if(!ac||d.chest)return;d.chest=1;r.mesos+=500;if(r.shields<3)r.shields++;addExp(250);SFX.chest();svR();rHud();rMod();toast("🎁 開啟黃金寶箱！");};bd.appendChild(ch);
+    }
   }else if(aM=="save"){
     mt.textContent="💾 跨裝置存檔碼";const ec=btoa(unescape(encodeURIComponent(JSON.stringify({main:mS,rpg:r})))),c=document.createElement("div");c.className="ic";c.innerHTML=`<h4>1. 匯出存檔碼</h4><textarea class="sd" readonly>${ec}</textarea><button class="ma p" id="cpb">📋 複製</button><h4>2. 匯入存檔碼</h4><textarea class="sd" id="ipc" placeholder="貼上存檔碼..."></textarea><button class="ma p" id="apb">📥 還原</button>`;bd.appendChild(c);
     c.querySelector("#cpb").onclick=()=>{navigator.clipboard?.writeText(ec).catch(()=>{});toast("📋 已複製！");};
@@ -366,14 +551,15 @@ $("soundBtn").onclick=()=>{sfx=!sfx;if(sfx)SFX.coin();rHud();};
 $("autoBtn").onclick=()=>{autoOn=!autoOn;autoWait=0;$("autoBtn").classList.toggle("on",!!autoOn);$("autoBtn").textContent=autoOn?"⚡ 自動中":"⚡ 自動戰鬥";if(autoOn)toast("⚡ 自動尋怪開戰！");};
 $("btnAtk").onclick=doAtk;$("btnJump").onclick=doJmp;
 $("wDaily").onclick=()=>openB(TODAY);$("wBounty").onclick=()=>openM("bounty");$("wShop").onclick=()=>{uT="star";openM("upgrade");};$("wMap").onclick=()=>openM("map");
-$("navMap").onclick=()=>openM("map");$("navBounty").onclick=()=>openM("bounty");$("navUpgrade").onclick=()=>openM("upgrade");$("navQuest").onclick=()=>openM("quest");$("navSave").onclick=()=>openM("save");
+$("navMap").onclick=()=>openM("map");$("navBounty").onclick=()=>openM("bounty");$("navUpgrade").onclick=()=>openM("upgrade");$("navQuest").onclick=()=>{qT="daily";openM("quest");};$("navSave").onclick=()=>openM("save");
 $("jobBanner").onclick=()=>{uT="job";openM("upgrade");};$("fleeBtn").onclick=fleeB;$("resBackBtn").onclick=fleeB;$("resNextBtn").onclick=nxtF;$("qImg").onclick=()=>$("qFig").classList.toggle("zm");
-$("ultBtn").onclick=()=>{const {t}=getJT(r.job,r.level);fg.rev=1;fg.hp=1;mS.ans[cur]=true;svM();SFX.ult();logM("大招",t[2]);rBat();pulseVs("hit","lunge");};
+$("ultBtn").onclick=castUlt;$("bStageUlt").onclick=castUlt;$("bStagePot").onclick=usePotion;
 $("showAnsBtn").onclick=()=>{fg.rev=1;mS.ans[cur]=true;svM();rBat();};
 $("judgeSolo").onclick=()=>resF("solo");$("judgeAssist").onclick=()=>resF("assist");$("judgeEscape").onclick=()=>resF("escape");
 $("modalClose").onclick=closeM;$("modalBackdrop").onclick=e=>{if(e.target==$("modalBackdrop"))closeM();};
 try{const s=JSON.parse(localStorage.getItem(MK)||"null");if(s)["done","open","ans"].forEach(k=>{if(s[k]&&typeof s[k]=="object")mS[k]=s[k];});}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(RK)||"null");if(s)r={...defR(),...s};}catch(e){}
+if(!Number.isFinite(r.mp))r.mp=MAX_MP;r.mp=Math.max(0,Math.min(MAX_MP,Math.round(r.mp)));
 rsD();loop();
 (async()=>{
   try{
