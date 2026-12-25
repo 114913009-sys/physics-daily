@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>物理楓之谷｜教甄物理 RPG 冒險版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script id="mathJaxScript" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#eef2f5;--paper:#fff;--soft:#f6f9fb;--ink:#16242c;--muted:#586974;--line:#d6e0e6;--accent:#0f6a70;--accent-s:#dff1f2;--gold:#d97706;--gold-b:#f59e0b;--gold-s:#fef3c7;--bad:#dc2626;--bad-s:#fee2e2;--ok:#15803d;--ok-s:#dcfce7;--disp:"Noto Serif TC",serif;--body:"Noto Sans TC",-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme="dark"]{--bg:#0c131a;--paper:#15202b;--soft:#1b2836;--ink:#e5eef3;--muted:#93a7b5;--line:#283a4a;--accent:#4fd1c5;--accent-s:#16353a;--gold:#fbbf24;--gold-b:#fcd34d;--gold-s:#332711;--bad:#f87171;--bad-s:#3a191c;--ok:#4ade80;--ok-s:#143321;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 var(--body);padding-bottom:112px}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{display:none!important}
+.topbar{background:#0f172a;color:#e2e8f0;border-bottom:2px solid #2b3c5e;position:sticky;top:0;z-index:30}
+.topbar-in,.wrap{max-width:860px;margin:0 auto;padding:8px 14px}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.badge{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px}
+.btitle{font:800 16px var(--disp);color:#fff;white-space:nowrap}
+.mpill{font-size:12px;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35);padding:2px 8px;border-radius:999px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #334566;background:#1a263d;color:#e2e8f0;text-decoration:none}
+.pbtn:hover{background:#263859;border-color:#fbbf24}.pbtn.streak{border-color:#f59e0b;color:#fde68a;background:rgba(245,158,11,.15)}.pbtn.on{border-color:#4ade80;color:#bbf7d0;background:rgba(34,197,94,.18)}
+.wrap{padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:2px solid #2b3c5e;box-shadow:0 8px 24px rgba(15,23,42,.18);background:#0f172a}
+#battleCanvas{display:block;width:100%;height:205px}
+.sbl{position:absolute;left:10px;bottom:8px;pointer-events:none}.stag{font-size:11px;font-weight:700;color:#fff;background:rgba(15,23,42,.74);border:1px solid rgba(255,255,255,.22);padding:2px 8px;border-radius:999px}
+.str{position:absolute;right:10px;top:10px}.smbtn{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(251,191,36,.65);background:rgba(15,23,42,.82);color:#fde68a}
+.smbtn:hover{background:#f59e0b;color:#0f172a}
+.jban{background:linear-gradient(90deg,#78350f,#b45309,#d97706);color:#fffbeb;border:1px solid #fbbf24;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jban button{background:#fffbeb;color:#92400e;border:0;padding:6px 14px;border-radius:8px;font-weight:800;font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.scard{padding:10px 12px;gap:8px}.shead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.mact{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}.mact.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-width:46px;height:35px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font:600 12px var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:2px;position:relative}
+.chip.done{color:var(--ok);border-color:var(--ok);background:var(--ok-s)}.chip.bounty{color:var(--bad);border-color:var(--bad);background:var(--bad-s)}.chip.boss::before{content:"👑";font-size:10px}
+.chip.today::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--gold-b)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.tag{font:600 12px var(--mono);padding:2px 8px;border-radius:5px;background:var(--accent-s);color:var(--accent)}.tag.boss{background:var(--gold-s);color:var(--gold)}.tag.bnt{background:var(--bad-s);color:var(--bad)}.tag.day{background:#dbeafe;color:#1d4ed8}
+:root[data-theme="dark"] .tag.day{background:#1e3a5f;color:#93c5fd}
+.tpill{margin-left:auto;font:500 12px var(--mono);color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+.card h2{font:800 clamp(20px,3vw,24px)/1.38 var(--disp);margin:0}
+.qfig{margin:0;display:flex;flex-direction:column;gap:6px}.figbox{overflow-x:auto;border-radius:8px}
+.qfig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:zoom-in}.qfig.zoom img{width:920px;max-width:none;cursor:zoom-out}
+.qfig figcaption{font-size:12px;color:var(--muted)}.stem{margin:0;overflow-x:auto}.stem p,.pcont p{margin:0 0 .6em}.stem p:last-child,.pcont p:last-child{margin-bottom:0}
+.stemwrap summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent)}.stemwrap[open] summary{margin-bottom:8px}.stemwrap.plain summary{display:none}
+.ult{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(245,158,11,.13),rgba(234,88,12,.08));border:1px dashed var(--gold-b)}
+.ult small{display:block;color:var(--muted);font-size:12px}
+.bult{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:0;padding:9px 16px;border-radius:10px;font-weight:800;font-size:14px;box-shadow:0 3px 10px rgba(234,88,12,.28)}
+.chead{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.cbar{flex:1;height:7px;background:var(--line);border-radius:4px;overflow:hidden}.cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold-b));width:0;transition:width .25s}
+.parts{display:flex;flex-direction:column;gap:10px}
+.part{display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}.part.open{border-color:var(--accent)}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:800 15px var(--mono);border:2px solid var(--line);color:var(--muted);background:var(--soft)}.part.open .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.pbody{min-width:0}.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.plabel{font-weight:700;font-size:16px}.schip{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-s);color:var(--accent)}
+.pprompt{font-size:13px;color:var(--muted);margin-top:2px}.pcont{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);overflow-x:auto}
+.rev{margin-top:10px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:700;border:1px dashed var(--accent);background:var(--accent-s);color:var(--accent)}.rev:hover:not([disabled]){background:var(--accent);color:#fff}.rev[disabled]{opacity:.45;cursor:not-allowed;background:transparent;border-color:var(--line);color:var(--muted)}
+.abox{border:2px solid var(--gold-b)}.aeye{font:700 12px var(--mono);letter-spacing:.08em;color:var(--gold)}.atext{font-size:17px;padding:12px 14px;background:var(--gold-s);border-radius:10px;overflow-x:auto}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);text-align:left}
+.jbtn strong{font-size:15px}.jbtn span{font-size:12px;color:var(--muted)}.jbtn .rpre{font:700 11.5px var(--mono);margin-top:3px}
+.jbtn.solo{border-color:#f59e0b;background:var(--gold-s)}.jbtn.solo .rpre{color:var(--gold)}.jbtn.assist{border-color:var(--accent);background:var(--accent-s)}.jbtn.assist .rpre{color:var(--accent)}.jbtn.bounty{border-color:var(--bad);background:var(--bad-s)}.jbtn.bounty .rpre{color:var(--bad)}
+.rbox{padding:14px 16px;border-radius:12px;background:var(--ok-s);border:1px solid var(--ok);display:flex;flex-direction:column;gap:8px}.rbox.esc{background:var(--bad-s);border-color:var(--bad)}
+.bnext{background:var(--ok);color:#fff;border:0;padding:9px 18px;border-radius:9px;font-weight:800;font-size:14px}.bsec{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:9px;font-weight:600;font-size:13px}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(180deg,#1b2842,#0f172a);border-top:2px solid #f59e0b;color:#f8fafc;box-shadow:0 -6px 24px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom,0px)}
+.hud-in{max-width:920px;margin:0 auto;padding:8px 12px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lv{background:linear-gradient(135deg,#facc15,#ea580c);color:#1e1b4b;font:900 13px var(--mono);padding:2px 8px;border-radius:6px}
+.jname{font-weight:800;font-size:14px}.cpt{font:500 12px var(--mono);color:#7dd3fc}.meso{font:700 12.5px var(--mono);color:#fde047}.st{font:700 12px var(--mono);color:#f59e0b}
+.ewrap{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);color:#cbd5e1;margin-top:4px}.etrack{flex:1;height:9px;background:#0b1120;border:1px solid #334566;border-radius:999px;overflow:hidden;min-width:90px}.efill{height:100%;background:linear-gradient(90deg,#84cc16,#facc15);width:0;transition:width .35s}
+.hnav{display:flex;gap:6px}.hbtn{position:relative;display:flex;flex-direction:column;align-items:center;min-width:54px;padding:5px 8px;border-radius:10px;border:1px solid #334566;background:#1e293b;color:#e2e8f0;font-size:11px;font-weight:700;gap:2px}
+.hbtn:hover{border-color:#fbbf24}.hbtn .ico{font-size:16px;line-height:1}.hbtn .dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:1.5px solid #0f172a}
+.mbg{position:fixed;inset:0;z-index:60;background:rgba(10,15,28,.68);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.mcard{width:100%;max-width:780px;max-height:85vh;background:var(--paper);color:var(--ink);border:2px solid var(--gold-b);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:14px 18px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between}.mhead h3{margin:0;font:700 17px var(--disp)}
+.mclose{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:4px 10px;font-weight:700}
+.mbody{padding:16px 18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap}.stab{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:13px;font-weight:700}.stab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.icard{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}.icard.eq{border:2px solid var(--gold-b);background:var(--gold-s)}.icard h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:6px}.icard p{margin:0;font-size:12.5px;color:var(--muted)}
+.mprog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.mprog i{display:block;height:100%;background:var(--ok)}
+.spanel{background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border-radius:14px;padding:16px;border:1px solid #f59e0b;display:flex;flex-direction:column;gap:10px}
+.srow{font-size:16px;letter-spacing:2px;color:#fbbf24;word-break:break-all}.ptrack{height:8px;background:#334566;border-radius:4px;overflow:hidden}.ptrack i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#fbbf24)}
+.qrow,.brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.qrow.done{border-color:var(--ok);background:var(--ok-s)}.brow{border-color:var(--bad);background:var(--bad-s)}
+.chest{padding:14px;border-radius:12px;border:2px solid var(--gold-b);background:var(--gold-s);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+textarea.scode{width:100%;min-height:82px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:12px var(--mono)}
+.tstack{position:fixed;top:56px;right:14px;z-index:80;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:min(360px,calc(100vw - 28px))}
+.toast{background:rgba(15,23,42,.95);color:#fff;border:1.5px solid #fbbf24;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+mjx-container{max-width:100%}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;margin:.5em 0!important}
+@media(max-width:680px){#battleCanvas{height:175px}.jgrid{grid-template-columns:1fr}.hud-in{grid-template-columns:1fr;gap:6px;padding:7px 10px}.hnav{justify-content:space-between}.hbtn{flex:1;min-width:0;padding:5px 4px}body{padding-bottom:148px}.mpill{max-width:140px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="badge">RPG</span><span class="btitle">物理楓之谷</span><span class="mpill" id="mapPill">🗺️ 載入中...</span></div>
+  <div class="tctrl">
+    <span class="pbtn streak" id="streakPill">🔥 0 天｜🛡️ 1</span>
+    <button class="pbtn" id="soundBtn" type="button">🔇 靜音</button>
+    <button class="pbtn" id="themeBtn" type="button">🌙 暗色</button>
+    <a class="pbtn" href="../index.html">📓 筆記本原版</a>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="stage"><canvas id="battleCanvas"></canvas><div class="sbl"><span class="stag" id="stageBiomeTag">魔法森林</span></div><div class="str"><button class="smbtn" id="stageMapBtn" type="button">🗺️ 切換學校地圖</button></div></section>
+  <section class="jban" id="jobBanner" hidden><div><strong>🌟 等級達成 Lv.3！可進行【一轉轉職】！</strong> 選擇力學劍士／電磁魔導／光波弓手／量子夜使者！</div><button id="jobBannerBtn" type="button">立即轉職 ➔</button></section>
+  <div class="card" id="loadingCard" style="text-align:center"><h3>⚔️ 正在傳送至物理大陸、載入最新教甄題庫...</h3></div>
+  <div id="appContent" hidden style="display:flex;flex-direction:column;gap:14px">
+    <section class="card scard">
+      <div class="shead"><strong id="stripTitle">載入中</strong><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="mact" id="backTodayBtn" type="button" hidden>⭐ 今日每日一題</button><button class="mact pri" id="nextMonsterBtn" type="button">下一隻未擊倒怪 ➔</button></div></div>
+      <nav class="strip" id="strip"></nav>
+    </section>
+    <section class="card">
+      <div class="qmeta"><span class="tag" id="qNo"></span><span class="tag" id="qUnit"></span><span class="tag boss" id="qBossTag" hidden>👑 BOSS</span><span class="tag bnt" id="qBountyTag" hidden>🎯 懸賞 2×</span><span class="tag day" id="qDailyTag" hidden>⭐ 今日試煉</span><span id="qSrc"></span><span class="tpill" id="qTimer">⏱️ 00:00</span></div>
+      <h2 id="qTitle"></h2>
+      <figure class="qfig" id="qFig" hidden><div class="figbox"><img id="qImg" alt="原題截圖"></div><figcaption>原題截圖・點圖可放大，放大後可左右滑動</figcaption></figure>
+      <details class="stemwrap" id="stemWrap"><summary>文字版題目</summary><div class="stem" id="qStem"></div></details>
+      <div class="ult" id="ultBar"><div><strong>想在紙上直接挑戰這題？</strong><small id="ultHint"></small></div><button class="bult" id="ultBtn" type="button">⚡ 直接放大招揭曉答案</button></div>
+    </section>
+    <div class="chead"><span>⚔️ 技能連擊破防</span><div class="cbar"><i id="comboBar"></i></div><span id="comboText">0 / 5 連擊</span></div>
+    <section class="parts" id="parts"></section>
+    <section class="card abox" id="answerBox">
+      <div class="aeye">🏆 戰鬥結算與解答</div>
+      <div class="atext" id="ansText" hidden></div>
+      <div style="font-size:13.5px;color:var(--muted)" id="ansHint"></div>
+      <div><button class="bult" id="showAnsBtn" type="button" disabled>揭曉答案並結算</button></div>
+      <div class="jgrid" id="judgeGrid" hidden>
+        <button class="jbtn solo" id="judgeSolo" type="button"><strong>🔥 獨立解出（爆擊！）</strong><span>靠自己或幾乎沒看提示解出</span><span class="rpre" id="soloPreview"></span></button>
+        <button class="jbtn assist" id="judgeAssist" type="button"><strong>⚔️ 看提示懂了（擊殺）</strong><span>搭配拆解步驟理解了觀念</span><span class="rpre" id="assistPreview"></span></button>
+        <button class="jbtn bounty" id="judgeEscape" type="button"><strong>🎯 還不熟・列入懸賞</strong><span>記進錯題復仇清單（2× 獎勵）</span><span class="rpre" id="escapePreview"></span></button>
+      </div>
+      <div class="rbox" id="resultBox" hidden>
+        <div id="resultText" style="display:flex;flex-direction:column;gap:4px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bnext" id="resultNextBtn" type="button">➡️ 挑戰下一隻怪物</button><button class="bsec" id="resultReplayBtn" type="button">🔁 再重練一次</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="hud"><div class="hud-in">
+  <div>
+    <div class="hrow"><span class="lv" id="hudLv">Lv.1</span><span class="jname" id="hudJob">物理初心者</span><span class="st" id="hudStar">★0</span><span class="cpt" id="hudCp">CP 165</span><span class="meso" id="hudMeso">🪙 200</span></div>
+    <div class="ewrap"><span>EXP</span><div class="etrack"><div class="efill" id="hudExpFill"></div></div><span id="hudExpText">0/92 (0%)</span></div>
+  </div>
+  <nav class="hnav">
+    <button class="hbtn" id="navMap" type="button"><span class="ico">🗺️</span><span>地圖</span></button>
+    <button class="hbtn" id="navBounty" type="button"><span class="ico">🎯</span><span>懸賞</span><span class="dot" id="dotBounty" hidden>0</span></button>
+    <button class="hbtn" id="navUpgrade" type="button"><span class="ico">⚒️</span><span>強化</span><span class="dot" id="dotUpgrade" hidden>!</span></button>
+    <button class="hbtn" id="navQuest" type="button"><span class="ico">📜</span><span>任務</span><span class="dot" id="dotQuest" hidden>0</span></button>
+    <button class="hbtn" id="navSave" type="button"><span class="ico">💾</span><span>存檔</span></button>
+  </nav>
+</div></footer>
+<div class="mbg" id="modalBackdrop" hidden><div class="mcard"><div class="mhead"><h3 id="modalTitle">視窗</h3><button class="mclose" id="modalClose" type="button">✕ 關閉</button></div><div class="mbody" id="modalBody"></div></div></div>
+<div class="tstack" id="toastStack"></div>
+<script>
+(() => {
+const JOBS = {
+  novice:{id:"novice",name:"物理初心者",domain:"全領域基礎",color:"#3b82f6",accent:"#93c5fd",weapon:"chalk",badge:"🌱",desc:"達 Lv.3 即可進行一轉，自由選擇四大學門！",tiers:[{minLv:1,title:"物理初心者",ult:"粉筆全力一擊",skills:["題幹掃描","觀念鎖定","公式吟唱","推導連斬","破綻看穿"]}]},
+  warrior:{id:"warrior",name:"力學劍士",domain:"力學・剛體・振動",color:"#e04f3e",accent:"#fca5a5",weapon:"sword",badge:"⚔️",desc:"以牛頓定律與分析力學為刃，專破受力分析與守恆大題。",tiers:[
+    {minLv:3,title:"力學劍士",ult:"牛頓萬有引力斬",skills:["自由體斬","動量突刺","功與能重擊","角動量旋風","慣性防破"]},
+    {minLv:10,title:"拉格朗日聖騎士",ult:"最小作用量聖光斬",skills:["廣義座標斬","簡諧共鳴刺","拉格朗日連擊","力矩斷空","極值檢驗"]},
+    {minLv:22,title:"哈密頓英雄",ult:"相空間裂界終焉斬",skills:["守恆流斬","剛體轉動破","哈密頓重劍","微擾解析斬","邊界鎖定"]},
+    {minLv:40,title:"愛因斯坦劍神",ult:"時空曲率無雙斬",skills:["等價原理斬","測地線突刺","張量連環破","洛倫茲聖劍","奇點審判"]},
+    {minLv:65,title:"大統一傳說劍聖",ult:"宇宙常數創世一刀",skills:["對稱破缺斬","諾特守恆擊","力學極意連斬","超重力斬空","真理收束"]}
+  ]},
+  mage:{id:"mage",name:"電磁魔導",domain:"靜電・電路・電磁感應",color:"#2563eb",accent:"#7dd3fc",weapon:"staff",badge:"⚡",desc:"掌控電場、磁通量與馬克士威方程組的元素術師。",tiers:[
+    {minLv:3,title:"電磁魔導",ult:"法拉第天雷降臨",skills:["高斯感應","電位衝擊波","克希荷夫雷鍊","勞倫茲磁爆","冷次反制"]},
+    {minLv:10,title:"麥克斯韋大法師",ult:"位移電流星界雷暴",skills:["散度雷光","旋度磁環","電磁波詠唱","感應渦電流","邊界條件封"]},
+    {minLv:22,title:"勞倫茲元素師",ult:"坡印亭能流超新星",skills:["電偶極閃雷","介電極化陣","RLC共振轟擊","四維勢能場","輻射阻尼破"]},
+    {minLv:40,title:"法拉第大魔導",ult:"絕對磁通量滅世雷",skills:["超導邁斯納","磁單極幻影","電磁張量陣","相對論磁爆","場論終極解"]},
+    {minLv:65,title:"規範場星界法神",ult:"量子電動力學天罰",skills:["規範不變咒","阿哈羅諾夫束","真空極化雷","重整化星光","光電統一陣"]}
+  ]},
+  archer:{id:"archer",name:"光波弓手",domain:"光學・波動・干涉・熱學",color:"#0d9488",accent:"#5eead4",weapon:"bow",badge:"🏹",desc:"精準計算折射路徑、相位差與熵變的遠程狙擊手。",tiers:[
+    {minLv:3,title:"光波弓手",ult:"雙狹縫彩虹箭雨",skills:["司乃耳狙擊","駐波連矢","薄膜干涉箭","卡諾熱流矢","焦點追蹤"]},
+    {minLv:10,title:"惠更斯神射手",ult:"波前包絡貫穿射擊",skills:["費馬極速矢","都卜勒頻移箭","繞射光柵雨","偏振濾光箭","絕熱膨脹破"]},
+    {minLv:22,title:"費馬破風使者",ult:"同調雷射極光連射",skills:["傅立葉光譜箭","瑞利解析狙","布拉格反射矢","波茲曼散射","相位相消封"]},
+    {minLv:40,title:"菲涅耳箭神",ult:"星辰光譜全頻齊射",skills:["全反射貫穿","馬赫曾德連矢","黑體輻射箭","熵增極限射","光程差鎖喉"]},
+    {minLv:65,title:"雷射光譜聖弓",ult:"重力透鏡超距光矢",skills:["引力紅移狙","引力波共振箭","量子纏結矢","時間晶體射","光錐穿界"]}
+  ]},
+  thief:{id:"thief",name:"量子夜使者",domain:"近代物理・量子・相對論",color:"#7c3aed",accent:"#d8b4fe",weapon:"claw",badge:"🌙",desc:"穿梭於波粒二象性與機率雲之間的暗影爆擊奇才。",tiers:[
+    {minLv:3,title:"量子夜使者",ult:"薛丁格疊加暗殺陣",skills:["光電瞬影","康普頓飛鏢","德布羅意分身","能階躍遷斬","衰變連鎖"]},
+    {minLv:10,title:"海森堡暗影者",ult:"測不準幻影九連擊",skills:["穿隧效應閃","波函數坍縮","泡利排斥鏢","自旋翻轉斬","零點能突襲"]},
+    {minLv:22,title:"薛丁格夜使者",ult:"費曼路徑積分亂舞",skills:["質能轉換爆","雙生子時差閃","狄拉克海潛行","超精細分裂","反物質暗襲"]},
+    {minLv:40,title:"狄拉克幻影俠盜",ult:"量子糾纏瞬殺千影",skills:["貝爾不等式破","量子退相干","夸克禁閉鏢","希格斯品質斬","真空漲落閃"]},
+    {minLv:65,title:"量子場論影帝",ult:"普朗克尺度絕對零擊",skills:["弦論振動刃","霍金輻射鏢","全息投影陣","暗能量瞬步","終極波包滅"]}
+  ]}
+};
+const SKINS = [
+  {id:"classic",name:"經典楓葉橘",cost:0,desc:"最純粹的楓之谷橘金跳字＋炙熱爆擊紅字。",nf:"#ff9d1c",ns:"#7c2d12",cf:"#ffef5a",cs:"#b91c1c",tag:"CRIT!",sw:["#ff9d1c","#ff4d2e"]},
+  {id:"prism",name:"牛頓稜鏡光譜",cost:600,desc:"七彩光譜色散跳字。",nf:"#38bdf8",ns:"#1e3a8a",cf:"#f472b6",cs:"#581c87",tag:"PRISM!",rb:1,sw:["#ef4444","#facc15","#22c55e","#38bdf8","#a855f7"]},
+  {id:"plasma",name:"法拉第電漿藍",cost:1200,desc:"高壓電弧般的耀眼青白電漿字。",nf:"#67e8f9",ns:"#0c4a6e",cf:"#e0f2fe",cs:"#0284c7",tag:"ZAP!",sw:["#67e8f9","#0284c7"]},
+  {id:"laser",name:"雙狹縫雷射紅",cost:2000,desc:"高同調性紅寶石雷射字體。",nf:"#fb7185",ns:"#881337",cf:"#fef08a",cs:"#be123c",tag:"LASER!",sw:["#fb7185","#be123c"]},
+  {id:"quantum",name:"薛丁格霓虹紫",cost:3200,desc:"紫青雙色疊加態霓虹光暈。",nf:"#d8b4fe",ns:"#4c1d95",cf:"#5eead4",cs:"#5b21b6",tag:"SUPER!",sw:["#c084fc","#2dd4bf"]},
+  {id:"blackhole",name:"事件視界黑金",cost:5000,desc:"傳說級吸積盤黑金重力波字型。",nf:"#fcd34d",ns:"#18181b",cf:"#fffbeb",cs:"#d97706",tag:"SINGULARITY!",sw:["#18181b","#f59e0b","#fef3c7"]}
+];
+const PETS = [
+  {id:"slime",name:"虎克彈簧史萊姆",cost:0,ico:"🟢",bt:"楓幣 +5%",eb:0,mb:.05,cb:0,desc:"依簡諧運動彈跳的綠色史萊姆。"},
+  {id:"apple",name:"牛頓浮空蘋果",cost:800,ico:"🍎",bt:"EXP +6%",eb:.06,mb:0,cb:0,desc:"拒絕落地的反重力紅蘋果。"},
+  {id:"cat",name:"薛丁格的貓",cost:1500,ico:"🐱",bt:"爆傷 +18%・EXP +5%",eb:.05,mb:0,cb:.18,desc:"半透明疊加態閃爍黑貓。"},
+  {id:"demon",name:"麥克斯韋小妖",cost:2400,ico:"😈",bt:"楓幣 +15%",eb:0,mb:.15,cb:.05,desc:"把高價值楓幣分揀進你口袋的小惡魔。"},
+  {id:"owl",name:"普朗克量子貓頭鷹",cost:3600,ico:"🦉",bt:"EXP +14%",eb:.14,mb:.05,cb:.08,desc:"閃爍離散能階星光的智慧貓頭鷹。"},
+  {id:"dragon",name:"黑洞星塵幼龍",cost:6000,ico:"🐉",bt:"EXP +15%・楓幣 +15%・爆傷 +25%",eb:.15,mb:.15,cb:.25,desc:"身旁環繞吸積盤的傳說幼龍。"}
+];
+const BIOMES = [
+  {name:"魔法森林・力學樹海",st:"#4ea8de",sb:"#b8e7f5",hf:"#6ab38a",hn:"#3c8d64",gt:"#57b95e",gs:"#7c5338",pc:"rgba(255,255,210,.75)",dk:0},
+  {name:"天空之城・光學雲塔",st:"#5b8def",sb:"#dbeafe",hf:"#c7d9f8",hn:"#9ebbf2",gt:"#e2e8f0",gs:"#64748b",pc:"rgba(255,255,255,.85)",dk:0},
+  {name:"冰原雪域・絕對零度",st:"#1e3a5f",sb:"#7dd3fc",hf:"#bae6fd",hn:"#7cb9e8",gt:"#f0f9ff",gs:"#476c8a",pc:"rgba(255,255,255,.9)",dk:1},
+  {name:"熔岩祭壇・高能電漿",st:"#3b0a1a",sb:"#9a3412",hf:"#6c1d24",hn:"#451319",gt:"#ea580c",gs:"#291518",pc:"rgba(253,186,116,.85)",dk:1},
+  {name:"時間神殿・相對論星界",st:"#17143a",sb:"#4c1d95",hf:"#3b2369",hn:"#26164a",gt:"#a78bfa",gs:"#1e1b4b",pc:"rgba(233,213,255,.9)",dk:1},
+  {name:"終焉要塞・聯招殿堂",st:"#0f172a",sb:"#334155",hf:"#1e293b",hn:"#0f172a",gt:"#f59e0b",gs:"#1e1b2e",pc:"rgba(251,191,36,.85)",dk:1}
+];
+const MONS = [
+  {id:"slime",name:"波動綠水靈",c:"#22c55e",e:"#052e16",a:"#bbf7d0"},
+  {id:"mushroom",name:"動量橘菇菇",c:"#f97316",e:"#431407",a:"#fed7aa"},
+  {id:"ghost",name:"電場小幽靈",c:"#38bdf8",e:"#0c4a6e",a:"#e0f2fe"},
+  {id:"golem",name:"剛體磁力魔像",c:"#94a3b8",e:"#facc15",a:"#cbd5e1"},
+  {id:"eye",name:"量子獨眼魔",c:"#a855f7",e:"#fef08a",a:"#e9d5ff"},
+  {id:"boss",name:"教甄炎魔大王",c:"#dc2626",e:"#fef08a",a:"#fbbf24"}
+];
+const expToNext = lv => Math.round(70 + lv*22 + Math.pow(lv,1.55)*14);
+const starInfo = s => ({cost:Math.round(120+s*95+Math.pow(s,1.75)*35),rate:Math.max(.2,Math.round((s<5?.95-s*.04:s<10?.72-(s-5)*.05:s<15?.48-(s-10)*.04:.30-(s-15)*.025)*100)/100)});
+const isBossQ = q => !!(q&&q.no&&/^(計算|證明|非選|申論|論述|論計|計算證明|計算問答|綜合|教學|命題)/.test(q.no));
+const biomeFor = (k,i) => k==="nat"||k==="nt"?BIOMES[5]:["ck","tf","tcf","tn1","tn3"].includes(k)?BIOMES[4]:BIOMES[(i||0)%BIOMES.length];
+const monFor = (q,i) => {
+  if(isBossQ(q)) return {...MONS[5],isBoss:1,dn:`【BOSS】${(q.unit||"物理").slice(0,9)}魔王`};
+  const u=q.unit||"";
+  let b=MONS[i%5];
+  if(/電|磁|路|感應|庫侖/.test(u))b=MONS[2];else if(/量子|原子|核|相對|近代|光電/.test(u))b=MONS[4];else if(/剛體|轉動|力矩|靜力|重心|簡諧|萬有/.test(u))b=MONS[3];else if(/波|光|折射|反射|干涉|繞射|聲/.test(u))b=MONS[0];else if(/力|動量|拋體|碰撞|摩擦|功|能/.test(u))b=MONS[1];
+  return {...b,isBoss:0,dn:`${(u||"物理").slice(0,8)}・${b.name}`};
+};
+const getJobTier = (jid,lv) => {const j=JOBS[jid]||JOBS.novice;let t=j.tiers[0];for(const x of j.tiers)if(lv>=x.minLv)t=x;return{job:j,tier:t};};
+const calcCP = r => Math.round((100+r.level*65)*(1+r.starForce*.18+Math.pow(r.starForce,1.35)*.04)*(r.job==="novice"?1:1.25)+Object.keys(r.claimedSchools||{}).length*180+({dragon:450,owl:240,demon:180,cat:120,apple:70,slime:30}[r.pet]||30));
+
+let actx=null,sfxOn=false;
+const tone=(f,d,tp="triangle",v=.075,dl=0,to=null)=>{if(!sfxOn)return;if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A();}if(!actx)return;if(actx.state==="suspended")actx.resume().catch(()=>{});const n=actx.currentTime+dl,o=actx.createOscillator(),g=actx.createGain();o.type=tp;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(Math.max(40,to),n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02);};
+const SFX={
+  atk:()=>{tone(320,.09,"sawtooth",.05,0,140);tone(640,.07,"triangle",.05,.03,280);},
+  ult:()=>{tone(220,.14,"sawtooth",.055,0,520);tone(440,.15,"square",.04,.08,880);tone(880,.18,"triangle",.07,.16,220);},
+  crit:()=>{tone(523,.09,"square",.05,0);tone(784,.1,"square",.05,.06);tone(1046,.18,"triangle",.08,.12);},
+  kill:()=>{tone(660,.08,"sine",.06,0);tone(988,.1,"sine",.06,.07);tone(1318,.16,"triangle",.07,.14);},
+  coin:()=>{tone(1174,.07,"sine",.05,0);tone(1568,.13,"sine",.05,.06);},
+  esc:()=>{tone(420,.16,"triangle",.05,0,170);tone(260,.15,"sine",.04,.1,130);},
+  lv:()=>{[523,659,784,1046,784,1046,1318].forEach((n,i)=>tone(n,i===6?.4:.13,"triangle",.08,[0,.08,.16,.25,.37,.45,.54][i]));},
+  ok:()=>{[587,880,1174,1760].forEach((n,i)=>tone(n,.14,"sine",.065,i*.08));},
+  fail:()=>{tone(330,.14,"sawtooth",.045,0,220);tone(220,.2,"triangle",.05,.12,145);},
+  chest:()=>{[523,659,784,1046,1568].forEach((n,i)=>tone(n,.17,"triangle",.07,i*.07));}
+};
+
+const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S={biome:BIOMES[0],job:JOBS.novice,star:0,pet:"slime",badge:"",skin:SKINS[0],mon:null,hp:100,mhp:100,alive:1,bnt:0,dash:0,atkT:0,hurtT:0,escT:0,lvT:0,shake:0,ban:"",banT:0,dmgs:[],pts:[],coins:[],amb:[]};
+let cv,cx,W=760,H=205,T=0;
+for(let i=0;i<20;i++)S.amb.push({x:Math.random(),y:Math.random()*.72,r:1.4+Math.random()*2.2,vx:(Math.random()-.5)*.0004,vy:-.0002-Math.random()*.0004,p:Math.random()*6.28});
+function spP(x,y,c,n,sp=3.2){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(.4+Math.random()*.9)*sp;S.pts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:2+Math.random()*3,c,l:1,d:.026+Math.random()*.02});}}
+function triggerAtk({sk,dmgs,crit,ult,kill,esc}){
+  const mx=W*.74,my=H*.6;S.atkT=1;S.dash=ult?1:.45;S.ban=sk||"";S.banT=1.3;
+  if(esc){S.escT=1;spP(mx,my,"#cbd5e1",16,2.5);return;}
+  S.hurtT=1;if(crit||ult)S.shake=ult?7:4.5;
+  spP(mx,my-12,crit?"#fde047":S.job.color,ult?26:15,ult?4.6:3.2);
+  (dmgs||[999]).forEach((v,i)=>S.dmgs.push({v,x:mx+(Math.random()-.5)*34,y:my-36-i*23,vy:-.95,crit:!!crit,dl:i*4,l:1.35,i}));
+  if(kill){S.alive=0;spP(mx,my,"#fbbf24",24,4.2);for(let i=0;i<(crit?8:5);i++)S.coins.push({x:mx+(Math.random()-.5)*26,y:my-10,vx:(Math.random()-.5)*3.6,vy:-3-Math.random()*2.6,l:1.5,p:Math.random()*6.28});}
+}
+function mountStage(el){
+  cv=el;cx=cv.getContext("2d");
+  if(cx&&!cx.roundRect)cx.roundRect=function(x,y,w,h,r){const rr=Math.min(r||0,w/2,h/2);this.moveTo(x+rr,y);this.arcTo(x+w,y,x+w,y+h,rr);this.arcTo(x+w,y+h,x,y+h,rr);this.arcTo(x,y+h,x,y,rr);this.arcTo(x,y,x+w,y,rr);this.closePath();return this;};
+  const rs=()=>{const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=Math.max(320,Math.round(r.width||720));H=Math.max(175,Math.round(r.height||205));cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
+  rs();window.addEventListener("resize",rs);
+  const loop=()=>{
+    T++;S.dash=Math.max(0,S.dash-.055);S.atkT=Math.max(0,S.atkT-.05);S.hurtT=Math.max(0,S.hurtT-.055);S.escT=Math.max(0,S.escT-.03);S.lvT=Math.max(0,S.lvT-.018);S.banT=Math.max(0,S.banT-.018);S.shake=Math.max(0,S.shake-.45);
+    cx.save();if(S.shake>0&&!RM)cx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
+    const b=S.biome,gy=H*.77,g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.st);g.addColorStop(1,b.sb);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    if(b.dk){cx.fillStyle="rgba(255,255,255,.65)";for(let i=0;i<22;i++){cx.globalAlpha=.25+.55*(.5+.5*Math.sin(T*.04+i));cx.fillRect(((i*97)%100)/100*W,((i*53)%52)/100*H,2,2);}cx.globalAlpha=1;}
+    else{cx.fillStyle="rgba(255,255,255,.55)";for(let i=0;i<4;i++){const x=((i*220+T*.18)%(W+140))-70,y=28+(i%2)*22;cx.beginPath();cx.arc(x,y,16,0,6.28);cx.arc(x+16,y-5,20,0,6.28);cx.arc(x+34,y,15,0,6.28);cx.fill();}}
+    [b.hf,b.hn].forEach((c,k)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W+40;x+=35)cx.lineTo(x,H*(k?.72:.62)+Math.sin(x*(k?.012:.008)+k)*14);cx.lineTo(W,H);cx.fill();});
+    cx.fillStyle=b.gs;cx.fillRect(0,gy,W,H-gy);cx.fillStyle=b.gt;cx.fillRect(0,gy,W,10);for(let x=0;x<W;x+=18){cx.beginPath();cx.arc(x+9,gy+10,6,0,3.14);cx.fill();}
+    cx.fillStyle=b.pc;S.amb.forEach(p=>{if(!RM){p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+.78)%.78;}cx.globalAlpha=.35+.4*Math.sin(T*.05+p.p);cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,6.28);cx.fill();});cx.globalAlpha=1;
+    const hx0=W*.24,px=hx0-42,py=gy-(RM?0:Math.abs(Math.sin(T*.11))*8);
+    cx.fillStyle="rgba(0,0,0,.2)";cx.beginPath();cx.ellipse(px,gy+2,9,3,0,0,6.28);cx.fill();
+    cx.save();
+    if(S.pet==="slime"){cx.fillStyle="#4ade80";cx.beginPath();cx.ellipse(px,py-8,10,8,0,0,6.28);cx.fill();cx.fillStyle="#052e16";cx.fillRect(px-4,py-10,2,3);cx.fillRect(px+2,py-10,2,3);}
+    else if(S.pet==="apple"){const fy=gy-20+Math.sin(T*.08)*5;cx.fillStyle="#ef4444";cx.beginPath();cx.arc(px,fy,9,0,6.28);cx.fill();cx.fillStyle="#22c55e";cx.beginPath();cx.ellipse(px+3,fy-10,4,2,-.4,0,6.28);cx.fill();}
+    else if(S.pet==="cat"){cx.globalAlpha=.65+.35*Math.sin(T*.14);cx.fillStyle="#312e81";cx.beginPath();cx.arc(px,py-10,9,0,6.28);cx.fill();cx.fillStyle="#5eead4";cx.fillRect(px-4,py-12,2.5,2.5);cx.fillRect(px+2,py-12,2.5,2.5);}
+    else if(S.pet==="demon"){const fy=gy-18+Math.sin(T*.1)*5;cx.fillStyle="#db2777";cx.beginPath();cx.arc(px,fy,9,0,6.28);cx.fill();cx.fillStyle="#fef08a";cx.fillRect(px-4,fy-2,2.4,2.4);cx.fillRect(px+2,fy-2,2.4,2.4);}
+    else if(S.pet==="owl"){const fy=gy-22+Math.sin(T*.09)*5;cx.fillStyle="#6366f1";cx.beginPath();cx.ellipse(px,fy,9,11,0,0,6.28);cx.fill();cx.fillStyle="#fef08a";cx.beginPath();cx.arc(px-3.5,fy-2,2.5,0,6.28);cx.arc(px+3.5,fy-2,2.5,0,6.28);cx.fill();}
+    else{const fy=gy-24+Math.sin(T*.08)*5;cx.strokeStyle="#fbbf24";cx.lineWidth=2;cx.beginPath();cx.ellipse(px,fy,15,4,-.25,0,6.28);cx.stroke();cx.fillStyle="#18181b";cx.beginPath();cx.arc(px,fy,9,0,6.28);cx.fill();cx.fillStyle="#fde047";cx.fillRect(px-3.5,fy-2,2.4,2.4);cx.fillRect(px+2,fy-2,2.4,2.4);}
+    cx.restore();
+    const j=S.job,hx=hx0+S.dash*W*.28,hy=gy-(RM?0:Math.abs(Math.sin(T*.075))*4);
+    if(S.star>0){cx.save();cx.globalAlpha=.25+Math.min(.45,S.star*.025);cx.strokeStyle=S.star>=15?"#f59e0b":S.star>=10?"#c084fc":S.star>=5?"#38bdf8":"#4ade80";cx.lineWidth=2.5;cx.beginPath();cx.ellipse(hx,gy+2,23+S.star*.5,7,0,0,6.28);cx.stroke();cx.restore();}
+    cx.fillStyle="rgba(0,0,0,.25)";cx.beginPath();cx.ellipse(hx,gy+2,15,4.5,0,0,6.28);cx.fill();
+    if(j.id!=="novice"){cx.fillStyle=j.color;cx.beginPath();cx.moveTo(hx-6,hy-26);cx.lineTo(hx-21-Math.sin(T*.12)*3,hy-5);cx.lineTo(hx-4,hy-8);cx.fill();}
+    cx.fillStyle="#1e293b";cx.beginPath();cx.roundRect(hx-9,hy-24,18,18,5);cx.fill();cx.fillStyle=j.color;cx.fillRect(hx-9,hy-22,18,10);
+    cx.fillStyle="#334155";cx.fillRect(hx-7,hy-7,5,7);cx.fillRect(hx+2,hy-7,5,7);
+    cx.fillStyle="#fde4c8";cx.beginPath();cx.arc(hx,hy-36,15,0,6.28);cx.fill();cx.strokeStyle="#3b2314";cx.lineWidth=1.5;cx.stroke();
+    cx.fillStyle="#2b1d14";cx.beginPath();cx.arc(hx-1,hy-40,15,3.3,6.35);cx.fill();cx.fillStyle=j.color;cx.fillRect(hx-14,hy-46,28,5);
+    if(j.id==="mage"){cx.beginPath();cx.moveTo(hx-14,hy-46);cx.lineTo(hx-2,hy-64);cx.lineTo(hx+12,hy-46);cx.fill();}
+    cx.fillStyle="#0f172a";cx.fillRect(hx+2,hy-37,3.2,5);cx.fillRect(hx+9,hy-37,3.2,5);cx.fillStyle="#fff";cx.fillRect(hx+3,hy-36.5,1.2,1.8);cx.fillRect(hx+10,hy-36.5,1.2,1.8);
+    cx.save();cx.translate(hx+11,hy-18);cx.rotate(-.4+(S.atkT>0?Math.sin(S.atkT*3.14)*1.1:0));cx.fillStyle=S.star>=10?"#fde047":j.accent;cx.fillRect(0,-22,4.5,22);cx.restore();
+    if(S.atkT>.2){cx.save();cx.globalAlpha=S.atkT;cx.strokeStyle=j.accent;cx.lineWidth=4;cx.beginPath();cx.moveTo(hx+20,hy-24);cx.quadraticCurveTo((hx+W*.74)/2,hy-50,W*.72,gy-24);cx.stroke();cx.restore();}
+    if(S.badge){cx.save();cx.font="700 10.5px 'Noto Sans TC',sans-serif";const lb=`🏅 ${S.badge}`,tw=cx.measureText(lb).width+14;cx.fillStyle="rgba(15,23,42,.8)";cx.strokeStyle="#fbbf24";cx.lineWidth=1.2;cx.beginPath();cx.roundRect(hx-tw/2,hy-80,tw,18,9);cx.fill();cx.stroke();cx.fillStyle="#fef08a";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(lb,hx,hy-70.5);cx.restore();}
+    if(S.lvT>0){cx.save();const a=Math.min(1,S.lvT),pg=cx.createLinearGradient(hx-42,0,hx+42,0);pg.addColorStop(0,"rgba(253,224,71,0)");pg.addColorStop(.5,`rgba(253,224,71,${.55*a})`);pg.addColorStop(1,"rgba(253,224,71,0)");cx.fillStyle=pg;cx.fillRect(hx-42,0,84,gy+4);cx.font="900 22px 'IBM Plex Mono',sans-serif";cx.textAlign="center";cx.lineWidth=4;cx.strokeStyle="#92400e";cx.fillStyle="#fef08a";const ly=hy-72-(2-S.lvT)*14;cx.strokeText("LEVEL UP!",hx,ly);cx.fillText("LEVEL UP!",hx,ly);cx.restore();}
+    const m=S.mon,mx0=W*.74;
+    if(m){
+      if(!S.alive){cx.save();cx.font="700 13px 'Noto Sans TC',sans-serif";cx.fillStyle="rgba(255,255,255,.92)";cx.textAlign="center";cx.fillText("✨ 已擊倒！選擇下一題繼續冒險",mx0,gy-26);cx.restore();}
+      else{
+        const mx=mx0+(S.hurtT>0?Math.sin(S.hurtT*30)*6:0)+S.escT*95,my=gy-(RM?0:Math.sin(T*.065)*4),sc=m.isBoss?1.3:1;
+        cx.save();if(S.escT>0)cx.globalAlpha=Math.max(0,1-S.escT);
+        cx.fillStyle="rgba(0,0,0,.28)";cx.beginPath();cx.ellipse(mx,gy+2,22*sc,5.5,0,0,6.28);cx.fill();
+        if(m.isBoss||S.bnt){cx.strokeStyle=S.bnt?"#fb7185":"#fbbf24";cx.lineWidth=2.2;cx.beginPath();cx.ellipse(mx,gy+2,28*sc,8,0,0,6.28);cx.stroke();}
+        cx.translate(mx,my);cx.scale(sc,sc);
+        if(m.id==="mushroom"){cx.fillStyle="#fef3c7";cx.beginPath();cx.roundRect(-13,-18,26,18,8);cx.fill();cx.fillStyle=m.c;cx.beginPath();cx.ellipse(0,-20,22,14,0,3.14,6.28);cx.fill();}
+        else if(m.id==="ghost"){cx.fillStyle=m.c;cx.beginPath();cx.arc(0,-24,17,3.14,0);cx.lineTo(17,-6);cx.lineTo(0,-10);cx.lineTo(-17,-6);cx.fill();}
+        else if(m.id==="golem"){cx.fillStyle=m.c;cx.beginPath();cx.roundRect(-19,-36,38,34,6);cx.fill();}
+        else if(m.id==="eye"){cx.fillStyle=m.c;cx.beginPath();cx.arc(0,-22,18,0,6.28);cx.fill();cx.fillStyle="#fff";cx.beginPath();cx.arc(-3,-22,8,0,6.28);cx.fill();cx.fillStyle="#1e1b4b";cx.beginPath();cx.arc(-5,-22,4,0,6.28);cx.fill();}
+        else if(m.id==="boss"){cx.strokeStyle="#f59e0b";cx.lineWidth=4;[-1,1].forEach(d=>{cx.beginPath();cx.moveTo(d*14,-22);cx.lineTo(d*28,-30+Math.sin(T*.1+d)*4);cx.stroke();});cx.fillStyle=m.c;cx.beginPath();cx.roundRect(-18,-38,36,36,10);cx.fill();cx.fillStyle="#fbbf24";cx.beginPath();cx.moveTo(-12,-38);cx.lineTo(-8,-49);cx.lineTo(0,-42);cx.lineTo(8,-49);cx.lineTo(12,-38);cx.fill();}
+        else{cx.fillStyle=m.c;cx.beginPath();cx.ellipse(0,-15,20,15,0,0,6.28);cx.fill();}
+        if(S.hurtT>.35){cx.fillStyle="rgba(255,255,255,.55)";cx.beginPath();cx.arc(0,-20,22,0,6.28);cx.fill();}
+        if(m.id!=="eye"){cx.fillStyle=m.e;cx.fillRect(-9,-22,4,5);cx.fillRect(2,-22,4,5);}
+        cx.restore();
+        const bw=m.isBoss?146:116,bx=mx-bw/2,by=my-(m.isBoss?84:60),hr=Math.max(0,Math.min(1,S.hp/Math.max(1,S.mhp)));
+        cx.save();cx.font="700 11px 'Noto Sans TC',sans-serif";cx.textAlign="center";cx.lineWidth=3;cx.strokeStyle="rgba(15,23,42,.85)";const lb=(S.bnt?"🎯 懸賞・":"")+m.dn;cx.strokeText(lb,mx,by-6);cx.fillStyle=S.bnt?"#fda4af":m.isBoss?"#fde047":"#fff";cx.fillText(lb,mx,by-6);
+        cx.fillStyle="rgba(15,23,42,.82)";cx.beginPath();cx.roundRect(bx,by,bw,9,4.5);cx.fill();cx.fillStyle=hr>.5?"#22c55e":hr>.25?"#f59e0b":"#ef4444";if(hr>0){cx.beginPath();cx.roundRect(bx+1.5,by+1.5,(bw-3)*hr,6,3);cx.fill();}cx.restore();
+      }
+    }
+    for(let i=S.pts.length-1;i>=0;i--){const p=S.pts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l-=p.d;if(p.l<=0){S.pts.splice(i,1);continue;}cx.save();cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();cx.restore();}
+    for(let i=S.coins.length-1;i>=0;i--){const c=S.coins[i];c.x+=c.vx;c.y+=c.vy;c.vy+=.22;if(c.y>gy-4){c.y=gy-4;c.vy*=-.45;c.vx*=.8;}c.l-=.018;if(c.l<=0){S.coins.splice(i,1);continue;}cx.save();cx.globalAlpha=Math.min(1,c.l);cx.fillStyle="#facc15";cx.strokeStyle="#b45309";cx.lineWidth=1.4;cx.beginPath();cx.ellipse(c.x,c.y,5.5*Math.max(.3,Math.abs(Math.cos(T*.2+c.p))),5.5,0,0,6.28);cx.fill();cx.stroke();cx.restore();}
+    const sk=S.skin,rb=["#ef4444","#f97316","#facc15","#22c55e","#38bdf8","#a855f7"];
+    for(let i=S.dmgs.length-1;i>=0;i--){const d=S.dmgs[i];if(d.dl>0){d.dl--;continue;}d.y+=d.vy;d.vy*=.96;d.l-=.02;if(d.l<=0){S.dmgs.splice(i,1);continue;}cx.save();cx.globalAlpha=Math.min(1,d.l*1.4);const sz=d.crit?30:20;cx.font=`900 ${sz}px 'IBM Plex Mono',sans-serif`;cx.textAlign="center";cx.lineWidth=d.crit?5:4;cx.strokeStyle=d.crit?sk.cs:sk.ns;cx.fillStyle=sk.rb?rb[(d.i+Math.floor(T/6))%6]:(d.crit?sk.cf:sk.nf);const txt=d.v.toLocaleString();cx.strokeText(txt,d.x,d.y);cx.fillText(txt,d.x,d.y);if(d.crit&&d.i===0){cx.font="900 11px 'IBM Plex Mono',sans-serif";cx.lineWidth=3;cx.strokeText(sk.tag,d.x,d.y-sz*.78);cx.fillStyle="#fef08a";cx.fillText(sk.tag,d.x,d.y-sz*.78);}cx.restore();}
+    if(S.banT>0&&S.ban){cx.save();cx.globalAlpha=Math.min(1,S.banT*1.4);cx.font="800 13px 'Noto Sans TC',sans-serif";const tx=`✦ ${S.ban} ✦`,tw=cx.measureText(tx).width+22;cx.fillStyle="rgba(15,23,42,.75)";cx.strokeStyle=S.job.accent;cx.lineWidth=1.5;cx.beginPath();cx.roundRect(W/2-tw/2,12,tw,24,12);cx.fill();cx.stroke();cx.fillStyle="#fff";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(tx,W/2,24.5);cx.restore();}
+    cx.restore();requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+const MKEY="physDaily.v1",RKEY="physDaily.rpg.v1",TKEY="physDaily.rpg.theme",START=Date.UTC(2026,9,24);
+const $=id=>document.getElementById(id),esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const twDate=(off=0)=>new Date(Date.now()+8*3600000+off*86400000).toISOString().slice(0,10);
+const TODAY_STR=twDate(0);
+let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,viewSet="zs",mState={done:{},open:{},ans:{}},tmr=null,actModal=null,upTab="star";
+const defRpg=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TODAY_STR,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
+let rpg=defRpg(),fight={openSteps:0,hints:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0};
+const saveM=()=>{try{localStorage.setItem(MKEY,JSON.stringify(mState));}catch(e){}};
+const saveR=()=>{try{localStorage.setItem(RKEY,JSON.stringify(rpg));}catch(e){}};
+const resetDaily=()=>{if(!rpg.daily||rpg.daily.date!==TODAY_STR)rpg.daily={date:TODAY_STR,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0};};
+let mq=Promise.resolve();
+const typeset=el=>{const m=window.MathJax;if(!m||!m.startup||!m.startup.promise||!el)return;mq=mq.then(()=>m.startup.promise).then(()=>{if(!el.hidden)return m.typesetPromise([el]);}).catch(()=>{});};
+$("mathJaxScript").addEventListener("load",()=>{typeset($("qStem"));typeset($("parts"));typeset($("ansText"));});
+const toast=(msg,ms=3200)=>{const el=document.createElement("div");el.className="toast";el.textContent=msg;$("toastStack").appendChild(el);setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .25s";setTimeout(()=>el.remove(),260);},ms);};
+const qIdxs=set=>{const a=[];Q.forEach((q,i)=>{if(q.set===set)a.push(i);});if(a.every(i=>Number.isInteger(Q[i].paperOrder)))a.sort((x,y)=>Q[x].paperOrder-Q[y].paperOrder);return a;};
+const getPet=()=>PETS.find(p=>p.id===rpg.pet)||PETS[0];
+const getSkin=()=>SKINS.find(s=>s.id===rpg.skin)||SKINS[0];
+function addExp(amt){
+  const plv=rpg.level,pt=getJobTier(rpg.job,plv).tier.title;rpg.exp+=amt;let up=0;
+  while(rpg.exp>=expToNext(rpg.level)){rpg.exp-=expToNext(rpg.level);rpg.level++;up++;}
+  if(up){S.lvT=2;spP(W*.24,H*.6,"#fef08a",30,4.2);SFX.lv();const nt=getJobTier(rpg.job,rpg.level).tier.title;toast(`🎉 LEVEL UP！升至 Lv.${rpg.level}！`+(rpg.job==="novice"&&plv<3&&rpg.level>=3?" 已解鎖【一轉轉職】！":nt!==pt?` 進階稱號【${nt}】！`:""),4200);}
+}
+function checkSchools(silent){
+  Object.keys(SETS).forEach(k=>{if(rpg.claimedSchools[k])return;const a=qIdxs(k);if(a.length&&a.every(i=>mState.done[i])){rpg.claimedSchools[k]=1;if(!rpg.equippedTitle)rpg.equippedTitle=SETS[k]+" 制霸";if(!silent){rpg.mesos+=500;addExp(200);SFX.chest();toast(`🏅 制霸【${SETS[k]}】！解鎖頭頂稱號＋500 楓幣＋200 EXP！`,4500);}}});
+}
+function touchStreak(){
+  resetDaily();if(rpg.lastActiveDate===TODAY_STR)return;
+  if(!rpg.lastActiveDate)rpg.streak=1;
+  else if(rpg.lastActiveDate===twDate(-1))rpg.streak++;
+  else if(rpg.lastActiveDate===twDate(-2)&&rpg.shields>0){rpg.shields--;rpg.streak++;toast(`🛡️ 消耗 1 面防斷簽護盾，保住連續 ${rpg.streak} 天！`,4000);}
+  else rpg.streak=1;
+  rpg.lastActiveDate=TODAY_STR;if(rpg.streak>rpg.bestStreak)rpg.bestStreak=rpg.streak;
+}
+function calcRew(mode){
+  const q=Q[cur],boss=isBossQ(q),bnt=!!rpg.bounties[cur],done=!!mState.done[cur]&&!bnt,pet=getPet();
+  if(mode==="escape")return{exp:12,mesos:15,lb:"情報收集"};
+  if(done)return{exp:mode==="solo"?28:18,mesos:mode==="solo"?35:20,lb:"溫故知新"};
+  let e=boss?120:80,m=boss?150:95;
+  if(mode==="solo"){const mul=fight.hints===0?1.45:fight.hints<=2?1.25:1.1;e=Math.round(e*mul);m=Math.round(m*mul);}else{e=Math.round(e*.85);m=Math.round(m*.85);}
+  if(bnt){e*=2;m*=2;}
+  return{exp:Math.round(e*(1+pet.eb)),mesos:Math.round(m*(1+pet.mb)),lb:bnt?"2× 懸賞復仇":boss?"Boss 獎勵":"標準獎勵"};
+}
+const mkDmgs=(crit,ult)=>{const cp=calcCP(rpg),p=getPet(),n=Math.min(5,2+Math.floor(rpg.starForce/5)+(ult?1:0)),arr=[];for(let i=0;i<n;i++)arr.push(Math.round(cp*4.2*(crit?1.85+p.cb:1)*(ult?1.35:.72)*(.88+Math.random()*.24)));return arr;};
+const claimable=()=>{resetDaily();const d=rpg.daily,hb=Object.keys(rpg.bounties).length>0;return(d.dailySolved&&!d.q1?1:0)+(d.soloCount>=2&&!d.q2?1:0)+((hb?d.bountyKills>=1:d.anyKills>=3)&&!d.q3?1:0)+(d.q1&&d.q2&&d.q3&&!d.chest?1:0);};
+
+function syncStage(){
+  const q=Q[cur];if(!q)return;
+  const si=Object.keys(SETS).indexOf(q.set),b=biomeFor(q.set,si),{job}=getJobTier(rpg.job,rpg.level);
+  Object.assign(S,{biome:b,job,star:rpg.starForce,pet:rpg.pet,badge:rpg.equippedTitle,skin:getSkin(),mon:monFor(q,cur),hp:fight.hp,mhp:fight.mhp,alive:fight.res!=="solo"&&fight.res!=="assist",bnt:!!rpg.bounties[cur]});
+  $("stageBiomeTag").textContent=b.name;$("mapPill").textContent=`🗺️ ${SETS[q.set]||q.set}`;
+}
+function selectQ(idx,fresh=false){
+  cur=idx;const q=Q[cur];viewSet=q.set;
+  const mhp=isBossQ(q)?150:100,sv=mState.open[cur]||0,st=(fresh||rpg.bounties[cur]||mState.done[cur]||sv>=5)?0:sv;
+  fight={openSteps:st,hints:0,hp:Math.max(15,Math.round(mhp*(1-st*.16))),mhp,rev:0,res:null,sum:"",sec:0};
+  if(tmr)clearInterval(tmr);
+  tmr=setInterval(()=>{if(!fight.res){fight.sec++;$("qTimer").textContent=`⏱️ ${String(Math.floor(fight.sec/60)).padStart(2,"0")}:${String(fight.sec%60).padStart(2,"0")}`;}},1000);
+  $("qTimer").textContent="⏱️ 00:00";syncStage();renderAll();
+}
+function renderAll(){
+  $("streakPill").textContent=`🔥 ${rpg.streak} 天｜🛡️ ${rpg.shields}`;
+  $("soundBtn").textContent=sfxOn?"🔊 音效開":"🔇 靜音";$("soundBtn").classList.toggle("on",sfxOn);
+  $("jobBanner").hidden=!(rpg.job==="novice"&&rpg.level>=3);
+  const idxs=qIdxs(viewSet),dc=idxs.filter(i=>mState.done[i]).length;
+  $("stripTitle").textContent=`${SETS[viewSet]||viewSet}（已擊倒 ${dc} / ${idxs.length}）`;$("backTodayBtn").hidden=cur===TODAY;
+  const stEl=$("strip");stEl.innerHTML="";
+  idxs.forEach(i=>{
+    const q=Q[i],b=document.createElement("button"),bn=!!rpg.bounties[i],dn=!!mState.done[i];
+    b.className="chip"+(bn?" bounty":dn?" done":"")+(isBossQ(q)?" boss":"")+(i===TODAY?" today":"")+(i===cur?" active":"");
+    b.textContent=(bn?"🎯":dn?"✓":"")+q.no.replace(/填充 |計算 |非選 |單選 |複選 /g,m=>m[0]).replace("第 ","").replace(" 題","");
+    b.title=`${q.no}：${q.title}`;b.onclick=()=>selectQ(i);stEl.appendChild(b);
+  });
+  const act=stEl.querySelector(".active");if(act)act.scrollIntoView({block:"nearest",inline:"center"});
+  const q=Q[cur],{tier}=getJobTier(rpg.job,rpg.level);
+  $("qNo").textContent=q.no;$("qUnit").textContent=q.unit;$("qSrc").textContent=`${SETS[q.set]} 教甄`;
+  $("qBossTag").hidden=!isBossQ(q);$("qBountyTag").hidden=!rpg.bounties[cur];$("qDailyTag").hidden=cur!==TODAY;
+  $("qTitle").textContent=q.title;$("qStem").innerHTML=q.stem;
+  $("qFig").hidden=!q.img;if(q.img)$("qImg").src=q.img;else $("qImg").removeAttribute("src");$("qFig").classList.remove("zoom");
+  $("stemWrap").classList.toggle("plain",!q.img);$("stemWrap").open=!q.img;typeset($("qStem"));
+  $("ultBar").hidden=!!fight.rev;
+  if(!fight.rev){$("ultBtn").textContent=`⚡ 施放「${tier.ult}」直接揭曉答案`;$("ultHint").textContent=`算好就能直接放大招對答案（獨立解出倍率：${fight.hints===0?"1.45× 無傷":fight.hints<=2?"1.25× 少提示":"1.1×"}）。`;}
+  const box=$("parts"),n=fight.openSteps;box.innerHTML="";
+  q.parts.forEach((html,i)=>{
+    const sk=tier.skills[i]||LABELS[i][0],el=document.createElement("div");el.className="part"+(i<n?" open":"");
+    el.innerHTML=`<div class="num">${i+1}</div><div class="pbody"><div class="prow"><span class="plabel">${esc(LABELS[i][0])}</span><span class="schip">⚔️ ${esc(sk)}</span></div><div class="pprompt">${esc(LABELS[i][1])}</div></div>`;
+    const bd=el.querySelector(".pbody");
+    if(i<n){const c=document.createElement("div");c.className="pcont";c.innerHTML=html;bd.appendChild(c);}
+    else{const bt=document.createElement("button");bt.className="rev";bt.textContent=i===n?`發動「${sk}」・展開第 ${i+1} 步`:`先完成第 ${i} 步`;bt.disabled=i!==n;bt.onclick=()=>{fight.openSteps=i+1;mState.open[cur]=Math.max(mState.open[cur]||0,i+1);saveM();fight.hints++;fight.hp=Math.max(10,Math.round(fight.mhp*(1-(i+1)*.16)));S.hp=fight.hp;triggerAtk({sk,dmgs:mkDmgs(0,0)});SFX.atk();renderAll();};bd.appendChild(bt);}
+    box.appendChild(el);
+  });
+  typeset(box);$("comboBar").style.width=(n*20)+"%";$("comboText").textContent=`${n} / 5 連擊`;
+  if(!fight.rev){$("ansText").hidden=1;$("judgeGrid").hidden=1;$("resultBox").hidden=1;$("ansHint").hidden=0;$("showAnsBtn").hidden=0;$("ansHint").textContent=n>=5?"五段連擊已破防！揭曉答案並進行結算。":"逐步展開 5 段拆解，或直接點上方「⚡ 施放大招」跳過提示！";$("showAnsBtn").disabled=n<5;}
+  else{$("ansText").hidden=0;$("ansText").innerHTML=q.ans;typeset($("ansText"));$("ansHint").hidden=1;$("showAnsBtn").hidden=1;
+    if(fight.res){$("judgeGrid").hidden=1;$("resultBox").hidden=0;$("resultBox").classList.toggle("esc",fight.res==="escape");$("resultText").innerHTML=fight.sum;}
+    else{$("resultBox").hidden=1;$("judgeGrid").hidden=0;const a=calcRew("solo"),b=calcRew("assist"),c=calcRew("escape");$("soloPreview").textContent=`+${a.exp} EXP · +${a.mesos} 楓幣（${a.lb}）`;$("assistPreview").textContent=`+${b.exp} EXP · +${b.mesos} 楓幣（${b.lb}）`;$("escapePreview").textContent=`+${c.exp} EXP · 2× 懸賞復仇清單`;}
+  }
+  const nd=expToNext(rpg.level),pc=Math.min(100,Math.round(rpg.exp/nd*100));
+  $("hudLv").textContent=`Lv.${rpg.level}`;$("hudJob").textContent=tier.title;$("hudStar").textContent=`★${rpg.starForce}`;$("hudCp").textContent=`CP ${calcCP(rpg).toLocaleString()}`;$("hudMeso").textContent=`🪙 ${rpg.mesos.toLocaleString()}`;$("hudExpFill").style.width=pc+"%";$("hudExpText").textContent=`${rpg.exp}/${nd} (${pc}%)`;
+  const bc=Object.keys(rpg.bounties).length;$("dotBounty").hidden=!bc;$("dotBounty").textContent=bc;
+  const qc=claimable();$("dotQuest").hidden=!qc;$("dotQuest").textContent=qc;
+  const ca=rpg.job==="novice"&&rpg.level>=3,cs=rpg.starForce<20&&rpg.mesos>=starInfo(rpg.starForce).cost;$("dotUpgrade").hidden=!(ca||cs);$("dotUpgrade").textContent=ca?"轉":"!";
+}
+function resolveFight(mode){
+  if(fight.res)return;resetDaily();const {tier}=getJobTier(rpg.job,rpg.level),rw=calcRew(mode),wb=!!rpg.bounties[cur];fight.res=mode;
+  if(mode==="escape"){
+    rpg.bounties[cur]={at:TODAY_STR};rpg.mesos+=rw.mesos;addExp(rw.exp);triggerAtk({sk:"怪物逃脫！",esc:1});SFX.esc();
+    fight.openSteps=5;mState.open[cur]=5;mState.ans[cur]=true;saveM();saveR();
+    fight.sum=`<strong>🎯 怪物逃進懸賞清單！</strong><span>獲得 +${rw.exp} EXP、+${rw.mesos} 楓幣。改天從「🎯 懸賞」回來復仇可得 <b>2 倍獎勵</b>！</span>`;renderAll();return;
+  }
+  const solo=mode==="solo";fight.openSteps=5;mState.done[cur]=true;mState.open[cur]=5;mState.ans[cur]=true;saveM();
+  touchStreak();rpg.mesos+=rw.mesos;rpg.totalKills++;if(solo){rpg.totalSoloKills++;rpg.soloSolved[cur]=1;rpg.daily.soloCount++;}
+  rpg.daily.anyKills++;if(cur===TODAY)rpg.daily.dailySolved=1;if(wb){delete rpg.bounties[cur];rpg.daily.bountyKills++;}
+  fight.hp=0;S.hp=0;S.alive=0;S.bnt=0;
+  triggerAtk({sk:solo?`${tier.ult}・爆擊擊殺！`:`${tier.skills[3]}・擊殺！`,dmgs:mkDmgs(solo,solo),crit:solo,ult:solo,kill:1});
+  if(solo)SFX.crit();setTimeout(SFX.kill,120);setTimeout(SFX.coin,250);
+  addExp(rw.exp);checkSchools(0);saveR();
+  fight.sum=`<strong>${solo?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯 懸賞 2× 達陣！）":""}</strong><span>獲得 <b>+${rw.exp} EXP</b>、<b>+${rw.mesos} 楓幣</b>，已同步標記主站完成！</span>`;
+  if(claimable()>0)toast("📜 有每日任務獎勵可領取！點底部「📜 任務」。");
+  syncStage();renderAll();
+}
+function nextUnsolved(){const a=qIdxs(viewSet),p=a.indexOf(cur);for(let s=1;s<=a.length;s++){const c=a[(p+s)%a.length];if(!mState.done[c]){selectQ(c);return;}}selectQ(a[(p+1)%a.length]);}
+
+function openModal(tp){actModal=tp;$("modalBackdrop").hidden=0;renderModal();}
+const closeModal=()=>{actModal=null;$("modalBackdrop").hidden=1;};
+function renderModal(){
+  if(!actModal)return;const mt=$("modalTitle"),bd=$("modalBody");bd.innerHTML="";
+  if(actModal==="map"){
+    mt.textContent=`🗺️ 世界地圖（${Object.keys(SETS).length} 校・${Q.length} 題）`;
+    const g=document.createElement("div");g.className="g2";
+    Object.keys(SETS).forEach((k,i)=>{
+      const a=qIdxs(k),dn=a.filter(x=>mState.done[x]).length,pc=a.length?Math.round(dn/a.length*100):0,cl=!!rpg.claimedSchools[k],tt=SETS[k]+" 制霸",eq=rpg.equippedTitle===tt;
+      const c=document.createElement("div");c.className="icard"+(cl?" eq":"");
+      c.innerHTML=`<h4><span>${esc(SETS[k])}</span><span style="font-size:12px;color:var(--muted)">${dn}/${a.length}</span></h4><p>${esc(biomeFor(k,i).name)}</p><div class="mprog"><i style="width:${pc}%"></i></div><div style="display:flex;gap:6px;margin-top:4px"><button class="mact pri" data-g="1">${k===viewSet?"目前地圖":"傳送練功"}</button>${cl?`<button class="mact" data-t="1">${eq?"🏅 配戴中":"戴稱號"}</button>`:""}</div>`;
+      c.querySelector("[data-g]").onclick=()=>{viewSet=k;const u=a.find(x=>!mState.done[x]);selectQ(u!==undefined?u:a[0]);closeModal();};
+      const tb=c.querySelector("[data-t]");if(tb)tb.onclick=()=>{rpg.equippedTitle=eq?"":tt;saveR();syncStage();renderModal();toast(rpg.equippedTitle?`🏅 已配戴【${rpg.equippedTitle}】`:"已卸下稱號");};
+      g.appendChild(c);
+    });bd.appendChild(g);
+  }else if(actModal==="bounty"){
+    const ks=Object.keys(rpg.bounties).map(Number).filter(i=>Q[i]);mt.textContent=`🎯 懸賞清單（${ks.length} 隻）`;
+    if(!ks.length){bd.innerHTML=`<div class="icard"><h4>目前沒有待復仇的怪物！</h4><p>作答後點「🎯 還不熟・列入懸賞」就會收錄於此，日後打贏可得 2 倍獎勵。</p></div>`;return;}
+    ks.forEach(i=>{const q=Q[i],r=document.createElement("div");r.className="brow";r.innerHTML=`<div><strong>🎯 ${esc(SETS[q.set])}・${esc(q.no)}｜${esc(q.title)}</strong><div style="font-size:12px;color:var(--muted)">${esc(q.unit)}｜擊敗可得 2× 獎勵</div></div><button class="mact pri">⚔️ 復仇</button>`;r.querySelector("button").onclick=()=>{selectQ(i,true);closeModal();};bd.appendChild(r);});
+  }else if(actModal==="upgrade"){
+    mt.textContent="⚒️ 星力強化・傷害字型・跟寵・職業";
+    const ts=document.createElement("div");ts.className="stabs";
+    [["star","⭐ 星力"],["skin","💥 字型"],["pet","🐾 跟寵"],["job","🧙 職業"]].forEach(([id,lb])=>{const b=document.createElement("button");b.className="stab"+(upTab===id?" on":"");b.textContent=lb;b.onclick=()=>{upTab=id;renderModal();};ts.appendChild(b);});bd.appendChild(ts);
+    if(upTab==="star"){
+      const st=rpg.starForce,inf=starInfo(st),g=rpg.starPity>=3,p=document.createElement("div");p.className="spanel";
+      p.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>武器星力（★${st}/★20）</strong><span class="meso">🪙 ${rpg.mesos.toLocaleString()}</span></div><div class="srow">${"★".repeat(st)+"☆".repeat(20-st)}</div><div style="font-size:13px;color:#cbd5e1">CP ${calcCP(rpg).toLocaleString()}｜連擊 ${Math.min(5,2+Math.floor(st/5))} 段｜🛡️ 絕不爆裝、滿 3 格必成</div><div style="font-size:12px;color:#fde68a">保底能量：${Math.min(3,rpg.starPity)}/3 ${g?"（⚡下次必成！）":""}</div><div class="ptrack"><i style="width:${Math.min(100,rpg.starPity/3*100)}%"></i></div>${st>=20?"<b style='color:#4ade80'>✨ 已達傳說滿星 ★20！</b>":`<button class="bult" id="sb" ${rpg.mesos<inf.cost?"disabled style='opacity:.5'":""}>⭐ 強化至 ★${st+1}（${inf.cost.toLocaleString()} 楓幣｜${g?"100% 保底":Math.round(inf.rate*100)+"%"}）</button>`}`;
+      bd.appendChild(p);const sb=p.querySelector("#sb");if(sb)sb.onclick=()=>{if(rpg.mesos<inf.cost||rpg.starForce>=20)return;rpg.mesos-=inf.cost;if(g||Math.random()<inf.rate){rpg.starForce++;rpg.starPity=0;SFX.ok();toast(`✨ 強化成功！武器躍升 ★${rpg.starForce}！`);}else{rpg.starPity++;SFX.fail();toast(`💫 星力未穩定（無損！保底 ${rpg.starPity}/3）`);}saveR();syncStage();renderAll();renderModal();};
+    }else if(upTab==="skin"){
+      const g=document.createElement("div");g.className="g2";SKINS.forEach(s=>{const ow=rpg.ownedSkins.includes(s.id),eq=rpg.skin===s.id,c=document.createElement("div");c.className="icard"+(eq?" eq":"");c.innerHTML=`<h4><span>${esc(s.name)}</span><span style="font-size:12px;color:var(--gold)">${ow?(eq?"使用中":"已擁有"):`🪙 ${s.cost}`}</span></h4><div style="display:flex;gap:4px">${s.sw.map(x=>`<span style="width:15px;height:15px;border-radius:4px;background:${x}"></span>`).join("")}</div><p>${esc(s.desc)}</p><button class="mact ${eq?"":"pri"}" ${!ow&&rpg.mesos<s.cost?"disabled style='opacity:.5'":""}>${eq?"✓ 裝備中":ow?"切換":"購買"}</button>`;c.querySelector("button").onclick=()=>{if(eq)return;if(!ow){if(rpg.mesos<s.cost)return;rpg.mesos-=s.cost;rpg.ownedSkins.push(s.id);SFX.coin();}rpg.skin=s.id;saveR();syncStage();renderAll();renderModal();};g.appendChild(c);});bd.appendChild(g);
+    }else if(upTab==="pet"){
+      const g=document.createElement("div");g.className="g2";PETS.forEach(p=>{const ow=rpg.ownedPets.includes(p.id),eq=rpg.pet===p.id,c=document.createElement("div");c.className="icard"+(eq?" eq":"");c.innerHTML=`<h4><span>${p.ico} ${esc(p.name)}</span><span style="font-size:12px;color:var(--gold)">${ow?(eq?"陪伴中":"已擁有"):`🪙 ${p.cost}`}</span></h4><div style="font-size:12px;font-weight:700;color:var(--accent)">${esc(p.bt)}</div><p>${esc(p.desc)}</p><button class="mact ${eq?"":"pri"}" ${!ow&&rpg.mesos<p.cost?"disabled style='opacity:.5'":""}>${eq?"✓ 出戰中":ow?"帶出戰":"領養"}</button>`;c.querySelector("button").onclick=()=>{if(eq)return;if(!ow){if(rpg.mesos<p.cost)return;rpg.mesos-=p.cost;rpg.ownedPets.push(p.id);SFX.chest();}rpg.pet=p.id;saveR();syncStage();renderAll();renderModal();};g.appendChild(c);});bd.appendChild(g);
+    }else{
+      const g=document.createElement("div");g.className="g2";["warrior","mage","archer","thief"].forEach(id=>{const j=JOBS[id],isC=rpg.job===id,cost=rpg.job==="novice"?0:400,lk=rpg.level<3,c=document.createElement("div");c.className="icard"+(isC?" eq":"");c.innerHTML=`<h4><span>${j.badge} ${esc(j.name)}</span><span style="font-size:11px;color:var(--muted)">${esc(j.domain)}</span></h4><p>${esc(j.desc)}</p><p style="font-size:11.5px">${j.tiers.map(t=>t.title).join(" → ")}</p><button class="mact ${isC?"":"pri"}" ${lk||isC||rpg.mesos<cost?"disabled style='opacity:.5'":""}>${isC?"✓ 目前職業":lk?"需 Lv.3 解鎖":cost===0?"🌟 免費一轉！":`轉職 (${cost} 楓幣)`}</button>`;c.querySelector("button").onclick=()=>{if(lk||isC||rpg.mesos<cost)return;rpg.mesos-=cost;rpg.job=id;saveR();S.lvT=2;SFX.lv();toast(`🌟 轉職成功！【${getJobTier(rpg.job,rpg.level).tier.title}】！`);syncStage();renderAll();renderModal();};g.appendChild(c);});bd.appendChild(g);
+    }
+  }else if(actModal==="quest"){
+    resetDaily();const d=rpg.daily,hb=Object.keys(rpg.bounties).length>0;mt.textContent=`📜 每日任務（${TODAY_STR}）`;
+    bd.innerHTML=`<div class="icard"><h4><span>🔥 連續 ${rpg.streak} 天（最佳 ${rpg.bestStreak} 天）</span><span>🛡️ 護盾 ${rpg.shields}/3</span></h4><p>生涯討伐 ${rpg.totalKills} 題｜獨立爆擊 ${rpg.totalSoloKills} 題</p></div>`;
+    [{k:"q1",t:"今日必練試煉",d:"完成今日每日一題",ok:!!d.dailySolved,cl:!!d.q1,e:120,m:200},{k:"q2",t:"獨力破敵",d:`今日獨立解出 2 題（${Math.min(2,d.soloCount)}/2）`,ok:d.soloCount>=2,cl:!!d.q2,e:150,m:280},{k:"q3",t:hb?"懸賞復仇者":"精進三連擊",d:hb?`擊敗 1 隻懸賞怪（${Math.min(1,d.bountyKills)}/1）`:`今日完成 3 題（${Math.min(3,d.anyKills)}/3）`,ok:hb?d.bountyKills>=1:d.anyKills>=3,cl:!!d.q3,e:130,m:250}].forEach(q=>{
+      const r=document.createElement("div");r.className="qrow"+(q.ok?" done":"");r.innerHTML=`<div><strong>${q.t}</strong><div style="font-size:12px;color:var(--muted)">${q.d}｜+${q.e} EXP・+${q.m} 楓幣</div></div><button class="mact ${q.ok&&!q.cl?"pri":""}" ${!q.ok||q.cl?"disabled style='opacity:.5'":""}>${q.cl?"✓ 已領":q.ok?"🎁 領獎":"進行中"}</button>`;
+      r.querySelector("button").onclick=()=>{if(!q.ok||q.cl)return;d[q.k]=1;rpg.mesos+=q.m;addExp(q.e);SFX.coin();saveR();renderAll();renderModal();};bd.appendChild(r);
+    });
+    const ac=d.q1&&d.q2&&d.q3,ch=document.createElement("div");ch.className="chest";ch.innerHTML=`<div><strong>🎁 每日黃金寶箱</strong><div style="font-size:12px;color:var(--muted)">+250 EXP・+500 楓幣・🛡️ 防斷簽護盾 +1</div></div><button class="bult" ${!ac||d.chest?"disabled style='opacity:.5'":""}>${d.chest?"✓ 已開啟":ac?"✨ 開箱！":"尚差任務"}</button>`;
+    ch.querySelector("button").onclick=()=>{if(!ac||d.chest)return;d.chest=1;rpg.mesos+=500;if(rpg.shields<3)rpg.shields++;addExp(250);SFX.chest();saveR();renderAll();renderModal();toast("🎁 開啟每日黃金寶箱！");};bd.appendChild(ch);
+  }else if(actModal==="save"){
+    mt.textContent="💾 跨裝置存檔碼";const enc=btoa(unescape(encodeURIComponent(JSON.stringify({main:mState,rpg}))));
+    const c=document.createElement("div");c.className="icard";c.innerHTML=`<h4>1. 匯出存檔碼</h4><textarea class="scode" id="ec" readonly>${enc}</textarea><button class="mact pri" id="cpb">📋 複製存檔碼</button><h4>2. 匯入存檔碼</h4><textarea class="scode" id="ic" placeholder="貼上存檔碼..."></textarea><button class="mact pri" id="apb">📥 還原存檔</button>`;
+    bd.appendChild(c);c.querySelector("#cpb").onclick=()=>{navigator.clipboard?.writeText(enc).catch(()=>{});toast("📋 已複製存檔碼！");};
+    c.querySelector("#apb").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(c.querySelector("#ic").value.trim()))));if(!d.rpg||!d.main)throw 0;["done","open","ans"].forEach(k=>{if(d.main[k])mState[k]=d.main[k];});rpg={...defRpg(),...d.rpg};resetDaily();saveM();saveR();syncStage();renderAll();closeModal();toast("✅ 存檔已還原！");}catch(e){toast("⚠️ 存檔碼格式錯誤");}};
+  }
+}
+
+const svT=localStorage.getItem(TKEY),isDk=svT?svT==="dark":(window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+document.documentElement.setAttribute("data-theme",isDk?"dark":"light");$("themeBtn").textContent=isDk?"☀️ 亮色":"🌙 暗色";
+$("themeBtn").onclick=()=>{const nx=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);localStorage.setItem(TKEY,nx);$("themeBtn").textContent=nx==="dark"?"☀️ 亮色":"🌙 暗色";};
+$("soundBtn").onclick=()=>{sfxOn=!sfxOn;if(sfxOn)SFX.coin();renderAll();};
+$("qImg").onclick=()=>$("qFig").classList.toggle("zoom");
+$("backTodayBtn").onclick=()=>selectQ(TODAY);$("nextMonsterBtn").onclick=nextUnsolved;
+$("ultBtn").onclick=()=>{const {tier}=getJobTier(rpg.job,rpg.level);fight.rev=1;fight.hp=1;mState.ans[cur]=true;saveM();S.hp=1;triggerAtk({sk:tier.ult,dmgs:mkDmgs(1,1),crit:1,ult:1});SFX.ult();renderAll();$("answerBox").scrollIntoView({behavior:"smooth",block:"nearest"});};
+$("showAnsBtn").onclick=()=>{fight.rev=1;mState.ans[cur]=true;saveM();renderAll();};
+$("judgeSolo").onclick=()=>resolveFight("solo");$("judgeAssist").onclick=()=>resolveFight("assist");$("judgeEscape").onclick=()=>resolveFight("escape");
+$("resultNextBtn").onclick=nextUnsolved;$("resultReplayBtn").onclick=()=>selectQ(cur,true);
+$("jobBannerBtn").onclick=()=>{upTab="job";openModal("upgrade");};$("stageMapBtn").onclick=()=>openModal("map");
+$("navMap").onclick=()=>openModal("map");$("navBounty").onclick=()=>openModal("bounty");$("navUpgrade").onclick=()=>openModal("upgrade");$("navQuest").onclick=()=>openModal("quest");$("navSave").onclick=()=>openModal("save");
+$("modalClose").onclick=closeModal;$("modalBackdrop").onclick=e=>{if(e.target===$("modalBackdrop"))closeModal();};
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&actModal)closeModal();});
+try{const s=JSON.parse(localStorage.getItem(MKEY)||"null");if(s)["done","open","ans"].forEach(k=>{if(s[k]&&typeof s[k]==="object")mState[k]=s[k];});}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(RKEY)||"null");if(s)rpg={...defRpg(),...s};}catch(e){}
+resetDaily();mountStage($("battleCanvas"));
+(async()=>{
+  try{
+    const r=await fetch("../index.html",{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);
+    const h=await r.text(),s=h.indexOf("const LABELS = ["),e=h.indexOf("/* ---------- state ---------- */",s);
+    const p=new Function(h.slice(s,e!==-1?e:h.indexOf('const STORE = "',s))+"\nreturn {LABELS,Q,SETS};")();
+    LABELS=p.LABELS;Q=p.Q;SETS=p.SETS;Q.forEach(q=>{if(q.img&&!/^(\.\.|http|\/)/.test(q.img))q.img="../"+q.img;});
+    const sch=Q.findIndex(q=>q.dailyDate===TODAY_STR);
+    if(sch!==-1)TODAY=sch;else{const nw=new Date(Date.now()+8*3600000),d=Math.floor((Date.UTC(nw.getUTCFullYear(),nw.getUTCMonth(),nw.getUTCDate())-START)/86400000);TODAY=((d%Q.length)+Q.length)%Q.length;}
+    if(!rpg.migrated){rpg.migrated=1;const dk=Object.keys(mState.done).filter(k=>mState.done[k]).length;if(dk){rpg.mesos+=dk*90;rpg.totalKills+=dk;addExp(dk*75);checkSchools(1);toast(`🎁 補發主站 ${dk} 題進度：+${dk*75} EXP、+${dk*90} 楓幣！`,5000);}saveR();}
+    $("loadingCard").hidden=1;$("appContent").hidden=0;selectQ(TODAY);
+  }catch(err){$("loadingCard").innerHTML=`<h3>⚠️ 無法載入主站題庫</h3><p style="color:var(--muted)">${esc(err.message)}</p>`;}
+})();
+})();
+</script>
+</body>
+</html>

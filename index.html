@@ -139,6 +139,8 @@ footer { font-size: 12px; color: var(--muted); }
 mjx-container { max-width: 100%; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; margin: .5em 0 !important; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+.rpg-link { display: inline-flex; align-items: center; gap: 5px; align-self: center; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25); transition: transform .12s; }
+.rpg-link:hover { transform: translateY(-1px); }
 </style>
 
 <div class="wrap">
@@ -148,6 +150,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; margin: .5
       <h1>教甄物理每日一題</h1>
     </div>
     <div class="stats">
+      <a class="rpg-link" href="./rpg/">⚔️ 冒險模式</a>
       <div class="stat"><b id="statDone">0</b><span>已完成</span></div>
       <div class="stat"><b id="statTotal">—</b><span>題庫</span></div>
     </div>
