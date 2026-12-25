@@ -121,6 +121,7 @@
   };
   const MOB_FILES = ["wave", "mech", "em", "golem", "quantum", "boss"];
   const PET_IDS = ["slime", "apple", "cat", "demon", "owl", "dragon"];
+  const AVATAR_IDS = [0, 1, 2, 3, 4, 5, 6, 7];
 
   const imgs = {};
   const loaded = {};
@@ -158,6 +159,13 @@
     return `./assets/hero_${HERO_IDS.includes(jobId) ? jobId : "novice"}.webp`;
   }
 
+  function getAvatarSrc(r) {
+    if (r && Number.isInteger(r.avatar) && r.avatar >= 0 && r.avatar <= 7) {
+      return `./assets/avatar_${r.avatar}.webp`;
+    }
+    return getHeroSrc(r ? r.job : "novice");
+  }
+
   function getMobFileKey(monId) {
     return MOB_MAP[monId] || "wave";
   }
@@ -180,6 +188,7 @@
     const initBk = BIOME_META[initialBiomeKey] ? initialBiomeKey : "meadow";
     tasks.push([`bg_${initBk}`, `./assets/bg_${initBk}.webp`]);
     HERO_IDS.forEach((id) => tasks.push([`hero_${id}`, `./assets/hero_${id}.webp`]));
+    AVATAR_IDS.forEach((id) => tasks.push([`avatar_${id}`, `./assets/avatar_${id}.webp`]));
     NPC_IDS.forEach((id) => tasks.push([`npc_${id}`, `./assets/npc_${id}.webp`]));
     MOB_FILES.forEach((id) => tasks.push([`mob_${id}`, `./assets/mob_${id}.webp`]));
     PET_IDS.forEach((id) => tasks.push([`pet_${id}`, `./assets/pet_${id}.webp`]));
@@ -673,54 +682,33 @@
   function drawMobPhysicsAura(ctx, mobFileKey, x, midY, sc, T) {
     ctx.save();
     if (mobFileKey === "em") {
-      // Crackling cyan Faraday lightning arcs hugging silhouette
-      ctx.strokeStyle = "#67e8f9";
-      ctx.shadowColor = "#06b6d4";
-      ctx.shadowBlur = 10;
-      ctx.lineWidth = 1.8;
-      for (let i = 0; i < 2; i++) {
-        if ((Math.floor(T / 3) + i * 7) % 3 === 0) continue;
-        const a0 = T * 0.08 + i * 3.14;
+      // Soft cyan sparkles floating gently around Stone Spirit
+      for (let i = 0; i < 3; i++) {
+        const ang = T * 0.04 + i * 2.09;
+        const px = x + Math.cos(ang) * 44 * sc;
+        const py = midY + Math.sin(ang) * 28 * sc;
+        ctx.globalAlpha = 0.45 + 0.35 * Math.sin(T * 0.1 + i);
+        ctx.fillStyle = "#7dd3fc";
         ctx.beginPath();
-        for (let s = 0; s <= 4; s++) {
-          const ang = a0 + s * 0.45;
-          const r = (28 + (hash(T * 0.5 + s * 11 + i) - 0.5) * 14) * sc;
-          const px = x + Math.cos(ang) * r;
-          const py = midY + Math.sin(ang) * r * 1.15;
-          if (s === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
+        ctx.arc(px, py, 3.2, 0, 6.28);
+        ctx.fill();
       }
-    } else if (mobFileKey === "golem") {
-      // Subtle magnetized golden field ellipse
-      ctx.strokeStyle = "rgba(251,191,36,0.48)";
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([7, 5]);
-      ctx.beginPath();
-      ctx.ellipse(x, midY, 44 * sc, 16 * sc, Math.sin(T * 0.03) * 0.14, 0, 6.28);
-      ctx.stroke();
-      ctx.setLineDash([]);
     } else if (mobFileKey === "quantum") {
-      // Counter-rotating astral probability orbitals
-      ctx.strokeStyle = "rgba(216,180,254,0.62)";
-      ctx.lineWidth = 1.5;
+      // Delicate orbiting stardust rings around Pink Bean
+      ctx.strokeStyle = "rgba(216,180,254,0.45)";
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.ellipse(x, midY, 42 * sc, 13 * sc, T * 0.025, 0, 6.28);
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(250,204,21,0.55)";
-      ctx.beginPath();
-      ctx.ellipse(x, midY, 42 * sc, 13 * sc, -T * 0.03 + 1.1, 0, 6.28);
+      ctx.ellipse(x, midY, 46 * sc, 13 * sc, Math.sin(T * 0.025) * 0.25, 0, 6.28);
       ctx.stroke();
     } else if (mobFileKey === "boss") {
-      // Infernal molten aura ring
-      const bg = ctx.createRadialGradient(x, midY + 12, 12, x, midY + 12, 76 * sc);
-      bg.addColorStop(0, "rgba(249,115,22,0.24)");
-      bg.addColorStop(0.6, "rgba(220,38,38,0.12)");
+      // Royal golden-magenta aura behind King Pink Bean
+      const bg = ctx.createRadialGradient(x, midY + 6, 12, x, midY + 6, 78 * sc);
+      bg.addColorStop(0, "rgba(253,224,71,0.28)");
+      bg.addColorStop(0.55, "rgba(217,70,239,0.16)");
       bg.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = bg;
       ctx.beginPath();
-      ctx.arc(x, midY + 12, 76 * sc, 0, 6.28);
+      ctx.arc(x, midY + 6, 78 * sc, 0, 6.28);
       ctx.fill();
     }
     ctx.restore();
@@ -1019,13 +1007,13 @@
 
       if (n[0] === "job") {
         drawContactShadow(ctx, n[1], ny, 24, 6, 0, bm.shadowTint);
-        drawGroundedSprite(ctx, imgs.npc_elder, n[1], ny + 2, 102, 1, 1, { sy: breath });
-        drawQuestBadge(ctx, n[5], n[1], ny - 118 + bobBadge, "#1d4ed8", "#93c5fd");
+        drawGroundedSprite(ctx, imgs.npc_elder, n[1], ny + 2, 86, 1, -1, { sy: breath });
+        drawQuestBadge(ctx, n[5], n[1], ny - 102 + bobBadge, "#1d4ed8", "#93c5fd");
         drawNameplate(ctx, n[3], n[1], ny + 14, "rgba(147,197,253,0.7)", "#e0f2fe");
       } else if (n[0] === "quest") {
         drawContactShadow(ctx, n[1], ny, 24, 6, 0, bm.shadowTint);
-        drawGroundedSprite(ctx, imgs.npc_mentor, n[1], ny + 2, 102, 1, 1, { sy: breath });
-        drawQuestBadge(ctx, n[5], n[1], ny - 118 + bobBadge, "#0f766e", "#5eead4");
+        drawGroundedSprite(ctx, imgs.npc_mentor, n[1], ny + 2, 86, 1, -1, { sy: breath });
+        drawQuestBadge(ctx, n[5], n[1], ny - 102 + bobBadge, "#0f766e", "#5eead4");
         drawNameplate(ctx, n[3], n[1], ny + 14, "rgba(94,234,212,0.7)", "#ccfbf1");
       } else if (n[0] === "bounty") {
         drawQuestBadge(ctx, n[5], n[1], ny - 126 + bobBadge, "#b91c1c", "#fda4af");
@@ -1036,16 +1024,17 @@
       }
     });
 
-    // 7. Realistic Patrolling Monsters (natively facing LEFT)
+    // 7. Classic MapleStory Patrolling Monsters (natively facing LEFT)
     mobs.forEach((mb) => {
       if (!mb.al) return;
       const m = mb.mf;
       const mobFileKey = getMobFileKey(m.m[0]);
       const img = imgs[`mob_${mobFileKey}`];
-      const sc = m.boss ? 1.0 : 1.0;
-      const targetH = m.boss ? 148 : mobFileKey === "quantum" ? 84 : 96;
-      const isHover = mobFileKey === "wave" || mobFileKey === "em" || mobFileKey === "quantum" || m.boss;
-      const hoverY = isHover ? 12 + Math.sin(T * 0.08 + mb.ph) * 6 : Math.abs(Math.sin(T * 0.14 + mb.ph)) * 3.5;
+      const sc = m.boss ? 1.1 : 1.0;
+      const targetH = m.boss ? 124 : mobFileKey === "wave" ? 74 : mobFileKey === "em" ? 84 : 80;
+      const hoverY = m.boss
+        ? 8 + Math.sin(T * 0.08 + mb.ph) * 6
+        : Math.abs(Math.sin(T * 0.1 + mb.ph)) * 6;
       const groundY = gy - mb.yo;
 
       // Ground highlight ring for special mobs (Daily / Bounty / Boss)
@@ -1054,21 +1043,22 @@
         ctx.strokeStyle = mb.bnt ? "rgba(251,113,133,0.85)" : mb.day ? "rgba(253,224,71,0.88)" : "rgba(251,146,60,0.8)";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.ellipse(mb.x, groundY + 3, (m.boss ? 48 : 32), (m.boss ? 11 : 8), 0, 0, 6.28);
+        ctx.ellipse(mb.x, groundY + 3, (m.boss ? 48 : 34), (m.boss ? 11 : 8), 0, 0, 6.28);
         ctx.stroke();
         ctx.restore();
       }
 
-      drawContactShadow(ctx, mb.x, groundY, m.boss ? 44 : 28, m.boss ? 9 : 6, hoverY, bm.shadowTint);
+      drawContactShadow(ctx, mb.x, groundY, m.boss ? 44 : 30, m.boss ? 9 : 6.5, hoverY, bm.shadowTint);
 
       // Physics aura behind/around creature
       drawMobPhysicsAura(ctx, mobFileKey, mb.x, groundY - hoverY - targetH * 0.5, sc, T);
 
-      const tilt = isHover ? Math.sin(T * 0.05 + mb.ph) * 0.04 : mb.dr * 0.03;
+      const sq = m.boss ? 1 + Math.sin(T * 0.08 + mb.ph) * 0.025 : 1 + Math.sin(T * 0.2 + mb.ph) * 0.03;
       drawGroundedSprite(ctx, img, mb.x, groundY + 2, targetH, mb.dr, -1, {
         bob: hoverY,
-        rot: tilt,
-        sy: 1 + Math.sin(T * 0.07 + mb.ph) * 0.02,
+        rot: m.boss ? Math.sin(T * 0.05 + mb.ph) * 0.04 : 0,
+        sy: sq,
+        sx: 1 / Math.sqrt(sq),
       });
 
       const lb = `${mb.bnt ? "🎯" : mb.day ? "⭐" : ""}[${mb.q.no.replace(" ", "")}] ${m.dn}`;
@@ -1082,10 +1072,11 @@
       );
     });
 
-    // 8. Companion Pet Familiar (natively facing RIGHT)
+    // 8. Companion Pet Familiar (natively facing LEFT for Maple monsters, RIGHT for pet_apple)
     const petImg = imgs[`pet_${r.pet}`] || imgs.pet_slime;
     const px = hr.x - hr.dr * 48;
-    const pHover = 16 + Math.sin(T * 0.1 + 0.5) * 6;
+    const pHover = 10 + Math.abs(Math.sin(T * 0.1 + 0.5)) * 7;
+    const petNativeDir = r.pet === "apple" ? 1 : -1;
     drawContactShadow(ctx, px, hr.y, 16, 4.5, pHover + (gy - hr.y > 0 ? 10 : 0), bm.shadowTint);
     if (r.pet === "dragon") {
       ctx.save();
@@ -1096,17 +1087,18 @@
       ctx.stroke();
       ctx.restore();
     }
-    drawGroundedSprite(ctx, petImg, px, hr.y, 48, hr.dr, 1, {
+    drawGroundedSprite(ctx, petImg, px, hr.y, 44, hr.dr, petNativeDir, {
       bob: pHover,
-      alpha: r.pet === "cat" ? 0.72 + 0.25 * Math.sin(T * 0.12) : 1,
-      rot: Math.sin(T * 0.07) * 0.05,
+      alpha: r.pet === "cat" ? 0.86 + 0.14 * Math.sin(T * 0.12) : 1,
+      rot: Math.sin(T * 0.07) * 0.04,
     });
 
-    // 9. Hero (natively facing RIGHT)
-    const heroImg = imgs[`hero_${jobInfo.j.id}`] || imgs.hero_novice;
+    // 9. Hero (MapleStory academy avatars natively face front-LEFT -> nativeDir = -1)
+    const customAv = Number.isInteger(r.avatar) && r.avatar >= 0 && r.avatar <= 7 ? imgs[`avatar_${r.avatar}`] : null;
+    const heroImg = customAv || imgs[`hero_${jobInfo.j.id}`] || imgs.hero_novice;
     const isMoving = Math.abs(hr.vx) > 0.2 && hr.g;
     const hx = hr.x + (hr.aT > 0 ? Math.sin(hr.aT * Math.PI) * 14 * hr.dr : 0);
-    const walkBob = isMoving ? Math.abs(Math.sin(T * 0.28)) * 5 : 0;
+    const walkBob = isMoving ? Math.abs(Math.sin(T * 0.28)) * 6 : 0;
     const breathSy = isMoving ? 1 : 1 + Math.sin(T * 0.065) * 0.015;
     const heroTilt = isMoving ? hr.dr * 0.045 : hr.aT > 0 ? hr.dr * 0.08 * hr.aT : 0;
 
@@ -1127,8 +1119,8 @@
       ctx.restore();
     }
 
-    drawContactShadow(ctx, hx, gy - (hr.y > gy ? 0 : Math.min(gy - hr.y, 0)), 26, 6.5, Math.max(0, gy - hr.y), bm.shadowTint);
-    drawGroundedSprite(ctx, heroImg, hx, hr.y + 2, 108, hr.dr, 1, {
+    drawContactShadow(ctx, hx, gy - (hr.y > gy ? 0 : Math.min(gy - hr.y, 0)), 24, 6, Math.max(0, gy - hr.y), bm.shadowTint);
+    drawGroundedSprite(ctx, heroImg, hx, hr.y + 2, 88, hr.dr, -1, {
       bob: walkBob,
       sy: breathSy * (hr.g ? 1 : 1.03),
       sx: hr.g ? 1 : 0.97,
@@ -1140,7 +1132,7 @@
 
     // Equipped title ribbon above hero
     if (r.equippedTitle) {
-      drawNameplate(ctx, `🏅 ${r.equippedTitle}`, hx, hr.y - 126, "#d4af37", "#fef08a", "rgba(15,20,36,0.88)");
+      drawNameplate(ctx, `🏅 ${r.equippedTitle}`, hx, hr.y - 108, "#d4af37", "#fef08a", "rgba(15,20,36,0.88)");
     }
 
     // LEVEL UP! golden pillar of light
@@ -1251,6 +1243,7 @@
     getBiomeKey,
     getBiomeSrc,
     getHeroSrc,
+    getAvatarSrc,
     getMonsterSrc,
     getMobFileKey,
     draw,

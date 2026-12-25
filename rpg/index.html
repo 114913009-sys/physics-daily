@@ -66,15 +66,22 @@ button,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{d
 .b-quiz{min-height:0;overflow-y:auto;padding:13px 16px 20px;display:flex;flex-direction:column;gap:11px;line-height:1.66}
 .vs{position:relative;flex:1;min-height:220px;background:#0b1120 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;padding:22px 18px 14px;overflow:hidden}
 .vs::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080d1a38,#080d1aa8 92%),radial-gradient(circle at 50% 58%,transparent 34%,#050812bb 100%);pointer-events:none}
-.vs-f{position:relative;z-index:2;max-height:78%;max-width:44%;width:auto;height:auto;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 8px 14px #000d);animation:vsIdle 2.6s ease-in-out infinite}
-.vs-f.mob{animation-delay:-1.3s}
+.vs-slot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;max-height:78%;max-width:44%;animation:vsIdle 2.6s ease-in-out infinite}
+.vs-slot.mob{animation-delay:-1.3s}
+.vs-f{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 8px 14px #000d);display:block}
+.vs-f.hero{transform:scaleX(-1)}
 .vs-c{position:relative;z-index:3;align-self:center;font:900 17px var(--dp);letter-spacing:2px;color:#fef08a;text-shadow:0 2px 12px #000,0 0 18px #f59e0b88;background:#0b1120bf;border:1.5px solid #d4af37bb;padding:4px 12px;border-radius:99px;flex-shrink:0}
 .vs-co{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;padding:4px 12px;border-radius:99px;background:#0f172ae8;border:1.5px solid #38bdf8;color:#e0f2fe;font:800 12px var(--fm);white-space:nowrap;box-shadow:0 4px 14px #000a;opacity:0;pointer-events:none;transition:opacity .2s}
 .vs-co.show{opacity:1;animation:coPop .3s ease}
 @keyframes coPop{0%{transform:translateX(-50%) scale(.82)}100%{transform:translateX(-50%) scale(1)}}
-.vs.hit .vs-f.mob{animation:vsHit .36s ease}
-.vs.lunge .vs-f.hero{animation:vsLunge .36s ease}
-.vs.ko .vs-f.mob{opacity:.28;filter:grayscale(1) blur(1px) drop-shadow(0 4px 8px #000);transform:scale(.9) translateY(8px);transition:all .45s}
+.vs.hit .vs-slot.mob{animation:vsHit .36s ease}
+.vs.lunge .vs-slot.hero{animation:vsLunge .36s ease}
+.vs.ko .vs-slot.mob{opacity:.28;filter:grayscale(1) blur(1px) drop-shadow(0 4px 8px #000);transform:scale(.9) translateY(8px);transition:all .45s}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.av-card{background:var(--sf);border:1.5px solid var(--ln);border-radius:11px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center}
+.av-card.eq{border:2px solid var(--gdb);background:var(--gds)}
+.av-card img{height:82px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 6px #0004)}
+.av-card b{font-size:12px}
 @keyframes vsIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes vsHit{0%,100%{transform:translateX(0);filter:drop-shadow(0 8px 14px #000d)}20%{transform:translateX(12px);filter:brightness(2.2) drop-shadow(0 0 18px #fde047)}55%{transform:translateX(-8px)}}
 @keyframes vsLunge{0%,100%{transform:translateX(0)}35%{transform:translateX(26px) scale(1.06)}}
@@ -108,7 +115,7 @@ button,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{d
   .b-split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .b-stage{border-right:0;border-bottom:1.5px solid #d4af3766}
   .vs{flex:none;height:152px;min-height:152px;padding:10px 14px 8px}
-  .vs-f{max-height:128px;max-width:42%}
+  .vs-slot{max-height:128px;max-width:42%}
   .vs-c{font-size:13px;padding:3px 9px}
   .b-stats{padding:7px 10px;gap:5px}
   .b-acts{grid-template-columns:1fr 1fr;gap:5px}
@@ -203,9 +210,9 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
       <div class="b-stage">
         <div class="vs" id="vsStage">
           <div class="vs-co" id="vsCallout"></div>
-          <img class="vs-f hero" id="vsHero" alt="主角">
+          <div class="vs-slot hero"><img class="vs-f hero" id="vsHero" alt="主角"></div>
           <span class="vs-c" id="vsTag">VS</span>
-          <img class="vs-f mob" id="vsMob" alt="魔物">
+          <div class="vs-slot mob"><img class="vs-f mob" id="vsMob" alt="魔物"></div>
         </div>
         <div class="b-stats">
           <div class="bsr"><span class="lbl" id="bMonName">HP</span><div class="mht"><i id="bHpFill"></i></div><span id="bHpText">100/100</span></div>
@@ -255,7 +262,8 @@ thief:{id:"thief",n:"量子夜使",dm:"近物・量子",c:"#7c3aed",a:"#d8b4fe",
 const SKINS=[["classic","經典楓葉橘",0,"#ff9d1c","#7c2d12","#ffef5a","#b91c1c","CRIT!",["#ff9d1c","#ff4d2e"]],["prism","牛頓稜鏡",600,"#38bdf8","#1e3a8a","#f472b6","#581c87","PRISM!",["#ef4444","#facc15","#22c55e","#38bdf8","#a855f7"],1],["plasma","法拉第電漿",1200,"#67e8f9","#0c4a6e","#e0f2fe","#0284c7","ZAP!",["#67e8f9","#0284c7"]],["laser","雙狹縫雷射",2000,"#fb7185","#881337","#fef08a","#be123c","LASER!",["#fb7185","#be123c"]],["quantum","薛丁格霓虹",3200,"#d8b4fe","#4c1d95","#5eead4","#5b21b6","SUPER!",["#c084fc","#2dd4bf"]],["blackhole","事件視界黑金",5000,"#fcd34d","#18181b","#fffbeb","#d97706","BLACKHOLE!",["#18181b","#f59e0b","#fef3c7"]]];
 const PETS=[["slime","彈簧史萊姆",0,"🟢","楓幣+5%",0,.05,0],["apple","浮空蘋果",800,"🍎","EXP+6%",.06,0,0],["cat","薛丁格的貓",1500,"🐱","爆傷+18% EXP+5%",.05,0,.18],["demon","麥氏小妖",2400,"😈","楓幣+15%",0,.15,.05],["owl","普朗克貓頭鷹",3600,"🦉","EXP+14%",.14,.05,.08],["dragon","黑洞幼龍",6000,"🐉","全+15% 爆+25%",.15,.15,.25]];
 const BIOMES=[["弓箭手村・草原","#1d7fe0","#9be2ff","#67b788","#3b9659","#6fd04a","#7d5a3c","#ffffcda0",0],["天空之城・雲塔","#4782ec","#dbeafe","#b8d0f8","#8eb0ef","#e2e8f0","#64748b","#ffffffcc",0],["冰原雪域・零度","#1b3a60","#7dd3fc","#bae6fd","#7cb9e8","#f0f9ff","#476c8a","#ffffffdd",1],["熔岩祭壇・電漿","#3b0a1a","#9a3412","#6c1d24","#451319","#ea580c","#291518","#fdba74cc",1],["時間神殿・星界","#17143a","#4c1d95","#3b2369","#26164a","#a78bfa","#1e1b4b","#e9d5ffdd",1],["終焉要塞・聯招","#0f172a","#334155","#1e293b","#0f172a","#f59e0b","#1e1b2e","#fbbf24dd",1]];
-const MONS=[["slime","綠水靈","#22c55e","#052e16","#bbf7d0"],["mushroom","橘菇菇","#f97316","#431407","#fed7aa"],["ghost","電場靈","#38bdf8","#0c4a6e","#e0f2fe"],["golem","磁力魔像","#94a3b8","#facc15","#cbd5e1"],["eye","量子獨眼","#a855f7","#fef08a","#e9d5ff"],["boss","炎魔大王","#dc2626","#fef08a","#fbbf24"]];
+const MONS=[["slime","綠水靈","#a3e635","#3f2218","#ecfccb"],["mushroom","菇菇寶貝","#f97316","#431407","#fed7aa"],["ghost","石靈","#7dd3fc","#164e63","#e0f2fe"],["golem","雪吉拉","#f8fafc","#3f2218","#fed7aa"],["eye","皮卡啾","#f472b6","#3f2218","#e9d5ff"],["boss","皮卡啾王","#ec4899","#fde047","#fbbf24"]];
+const AVATARS=["蝴蝶結眼鏡女孩","紅貝雷雙馬尾","金髮學院少年","黃色雨衣帽少年","粉髮雙辮女孩","藍貝雷水手服","黑貝雷銀髮少年","灰髮吊帶褲少年"];
 const expNeed=l=>Math.round(70+l*22+Math.pow(l,1.55)*14);
 const starInf=s=>({c:Math.round(120+s*95+Math.pow(s,1.75)*35),r:Math.max(.2,Math.round((s<5?.95-s*.04:s<10?.72-(s-5)*.05:s<15?.48-(s-10)*.04:.3-(s-15)*.025)*100)/100)});
 const isBoss=q=>!!(q&&q.no&&/^(計算|證明|非選|申論|論述|論計|計算證明|計算問答|綜合|教學|命題)/.test(q.no));
@@ -272,7 +280,7 @@ const twD=(o=0)=>new Date(Date.now()+8*36e5+o*864e5).toISOString().slice(0,10),T
 const MAX_MP=100,ULT_MP=40,STEP_MP=8,POT_COST=50;
 let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,vs="zs",mS={done:{},open:{},ans:{}},aM=null,uT="star",qT="daily",tmr=null,autoOn=0,autoWait=0,inB=0,pFx=null,lastHintKey="",coTmr=null;
 let drillPool=[],drillCur=null,drillPicked=-1,drillStreak=0;
-const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
+const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,avatar:null,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
 let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0};
 const svM=()=>{try{localStorage.setItem(MK,JSON.stringify(mS));}catch(e){}},svR=()=>{try{localStorage.setItem(RK,JSON.stringify(r));}catch(e){}};
 const rsD=()=>{if(!r.daily||r.daily.date!=TD)r.daily={date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0};};
@@ -371,7 +379,7 @@ function cRew(md){const q=Q[cur],bs=isBoss(q),bn=!!r.bounties[cur],dn=!!mS.done[
 const mkD=(cr,ul)=>{const cp=cpOf(r),p=petO(),n=Math.min(5,2+Math.floor(r.starForce/5)+(ul?1:0)),a=[];for(let i=0;i<n;i++)a.push(Math.round(cp*4.2*(cr?1.85+p[7]:1)*(ul?1.35:.72)*(.88+Math.random()*.24)));return a;};
 function rHud(){
   const {t}=getJT(r.job,r.level),nd=expNeed(r.level),pc=Math.min(100,Math.round(r.exp/nd*100));
-  if(window.RpgRenderer){const hp=$("hudPortrait");if(hp&&hp.getAttribute("src")!==RpgRenderer.getHeroSrc(r.job))hp.src=RpgRenderer.getHeroSrc(r.job);}
+  if(window.RpgRenderer){const hp=$("hudPortrait"),src=RpgRenderer.getAvatarSrc(r);if(hp&&hp.getAttribute("src")!==src)hp.src=src;}
   $("hudLv").textContent=`Lv.${r.level}`;$("hudJob").textContent=t[1];$("hudStar").textContent=`★${r.starForce}`;$("hudCp").textContent=`CP ${cpOf(r).toLocaleString()}`;$("hudMeso").textContent=`🪙 ${r.mesos.toLocaleString()}`;
   const mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
   $("hudMpFill").style.width=Math.round(mp/MAX_MP*100)+"%";$("hudMpText").textContent=mp;
@@ -417,7 +425,7 @@ function rBat(){
   if(window.RpgRenderer){
     const sIdx=Math.max(0,Object.keys(SETS).indexOf(vs)),bk=RpgRenderer.getBiomeKey(vs,sIdx);
     $("vsStage").style.backgroundImage=`url('${RpgRenderer.getBiomeSrc(bk)}')`;
-    $("vsHero").src=RpgRenderer.getHeroSrc(r.job);
+    $("vsHero").src=RpgRenderer.getAvatarSrc(r);
     $("vsMob").src=RpgRenderer.getMonsterSrc(mf.m[0]);
     $("vsStage").classList.toggle("ko",fg.res==="solo"||fg.res==="assist");
     $("vsTag").textContent=fg.res?(fg.res==="escape"?"逃脫":"VICTORY"):(mf.boss?"BOSS":"VS");
@@ -460,8 +468,20 @@ function rMod(){
     if(!ks.length){bd.innerHTML='<div class="ic"><h4>目前無懸賞怪！</h4><p>戰鬥時選「列入懸賞」，日後復仇可得 2× 獎勵。</p></div>';return;}
     ks.forEach(i=>{const q=Q[i],rw=document.createElement("div");rw.className="brw";rw.innerHTML=`<div><b>🎯 ${esc(SETS[q.set])}・${esc(q.no)}｜${esc(q.title)}</b></div><button class="ma p">⚔️復仇</button>`;rw.querySelector("button").onclick=()=>{closeM();openB(i);};bd.appendChild(rw);});
   }else if(aM=="upgrade"){
-    mt.textContent="⚒️ 物理商城・星力・造型・跟寵・轉職";const ts=document.createElement("div");ts.className="sts";[["star","⭐星力"],["skin","💥字型"],["pet","🐾跟寵"],["job","🧙轉職"]].forEach(([id,lb])=>{const b=document.createElement("button");b.className="sb"+(uT==id?" on":"");b.textContent=lb;b.onclick=()=>{uT=id;rMod();};ts.appendChild(b);});bd.appendChild(ts);
-    if(uT=="star"){
+    mt.textContent="⚒️ 物理商城・星力・換裝・字型・跟寵・轉職";const ts=document.createElement("div");ts.className="sts";[["star","⭐星力"],["avatar","👗換裝"],["skin","💥字型"],["pet","🐾跟寵"],["job","🧙轉職"]].forEach(([id,lb])=>{const b=document.createElement("button");b.className="sb"+(uT==id?" on":"");b.textContent=lb;b.onclick=()=>{uT=id;rMod();};ts.appendChild(b);});bd.appendChild(ts);
+    if(uT=="avatar"){
+      const hint=document.createElement("div");hint.className="ic";hint.innerHTML=`<h4><span>👗 楓之谷學院衣櫥（全 8 款免費切換）</span><button class="ma ${r.avatar===null?"p":""}" id="avAuto">${r.avatar===null?"✓ 依職業自動":"恢復依職業自動"}</button></h4><p>點擊任一造型即可立即更換地圖主角、左上頭像與對戰立繪！</p>`;
+      hint.querySelector("#avAuto").onclick=()=>{r.avatar=null;svR();rHud();rMod();toast("✨ 已切換為依職業自動外觀");};
+      bd.appendChild(hint);
+      const ag=document.createElement("div");ag.className="av-grid";
+      AVATARS.forEach((nm,idx)=>{
+        const eq=r.avatar===idx,cd=document.createElement("div");cd.className="av-card"+(eq?" eq":"");
+        cd.innerHTML=`<img src="./assets/avatar_${idx}.webp" alt="${esc(nm)}"><b>${esc(nm)}</b><span class="ma ${eq?"":"p"}">${eq?"✓ 穿戴中":"換裝"}</span>`;
+        cd.onclick=()=>{r.avatar=idx;svR();SFX.coin();rHud();rMod();toast(`👗 已換上【${nm}】！`);};
+        ag.appendChild(cd);
+      });
+      bd.appendChild(ag);
+    }else if(uT=="star"){
       const st=r.starForce,inf=starInf(st),gd=r.starPity>=3,p=document.createElement("div");p.className="sp";p.innerHTML=`<div style="display:flex;justify-content:space-between"><b>武器星力 ★${st}/20</b><span style="color:#fde047">🪙 ${r.mesos.toLocaleString()}</span></div><div class="sr">${"★".repeat(st)+"☆".repeat(20-st)}</div><div style="font-size:12px;color:#cbd5e1">CP ${cpOf(r).toLocaleString()}｜連擊 ${Math.min(5,2+Math.floor(st/5))} 段｜🛡️不爆裝・3格必成</div><div style="font-size:11.5px;color:#fde68a">保底 ${Math.min(3,r.starPity)}/3 ${gd?"⚡下次必成!":""}</div><div class="pk"><i style="width:${Math.min(100,r.starPity/3*100)}%"></i></div>${st>=20?"<b style='color:#4ade80'>✨ 滿星 ★20！</b>":`<button class="bu" id="sb" ${r.mesos<inf.c?"disabled style='opacity:.5'":""}>⭐ 強化至 ★${st+1}（${inf.c}幣｜${gd?"100%":Math.round(inf.r*100)+"%"}）</button>`}`;bd.appendChild(p);const sb=p.querySelector("#sb");if(sb)sb.onclick=()=>{if(r.mesos<inf.c||r.starForce>=20)return;r.mesos-=inf.c;if(gd||Math.random()<inf.r){r.starForce++;r.starPity=0;SFX.ok();toast(`✨ 強化成功 ★${r.starForce}！`);}else{r.starPity++;SFX.fail();toast(`💫 未穩定（無損！保底${r.starPity}/3）`);}svR();rHud();rMod();};
       const mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP))),pc=document.createElement("div");pc.className="ic";pc.innerHTML=`<h4><span>🧪 魔力藥水</span><span>💧 ${mp}/${MAX_MP} MP</span></h4><p>立即補滿魔力（100 MP），施放大招必備補給！</p><div><button class="ma p" id="buyPot" ${mp>=MAX_MP||r.mesos<POT_COST?"disabled":""}>${mp>=MAX_MP?"✓ 魔力已滿":`購買飲用（🪙 ${POT_COST} 幣）`}</button></div>`;bd.appendChild(pc);pc.querySelector("#buyPot").onclick=usePotion;
     }else if(uT=="skin"){
