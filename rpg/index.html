@@ -61,6 +61,29 @@ button,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{d
 .sk-slot.ready{background:radial-gradient(circle at 30% 25%,#38bdf8,#1d4ed8 72%,#1e3a8a);border-color:#bae6fd;box-shadow:0 4px 14px #0284c788}
 .sk-slot.nomp{background:#1e293bd9;border-color:#475569;color:#94a3b8;filter:grayscale(.45)}
 .sk-slot.cd{background:#0f172aeb;border-color:#475569;color:#94a3b8}
+.sk-slot[data-job="common"].ready{background:radial-gradient(circle at 30% 25%,#38bdf8,#1d4ed8 72%,#1e3a8a);border-color:#bae6fd;box-shadow:0 4px 14px #0284c788}
+.sk-slot[data-job="warrior"].ready{background:radial-gradient(circle at 30% 25%,#fb923c,#dc2626 70%,#7f1d1d);border-color:#fde047;box-shadow:0 4px 15px #dc262699}
+.sk-slot[data-job="mage"].ready{background:radial-gradient(circle at 30% 25%,#60a5fa,#4338ca 70%,#1e1b4b);border-color:#a5f3fc;box-shadow:0 4px 15px #38bdf899}
+.sk-slot[data-job="archer"].ready{background:radial-gradient(circle at 30% 25%,#2dd4bf,#0f766e 70%,#134e4a);border-color:#99f6e4;box-shadow:0 4px 15px #14b8a699}
+.sk-slot[data-job="thief"].ready{background:radial-gradient(circle at 30% 25%,#c084fc,#7c3aed 70%,#3b0764);border-color:#e9d5ff;box-shadow:0 4px 15px #9333ea99}
+.buff-bar{display:flex;gap:4px;flex-wrap:wrap;max-width:min(300px,62vw)}
+.bf-pill{background:#0b1328e0;border:1px solid #38bdf8bb;border-radius:99px;padding:2px 8px;color:#e0f2fe;font:700 10px var(--fm);box-shadow:0 2px 8px #0006;white-space:nowrap}
+.sk-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 2px;font-size:13px;font-weight:800;color:var(--ink);border-bottom:1.5px solid var(--ln);margin-top:4px}
+.sk-sec-hd small{font:700 11px var(--mn);color:var(--mu)}
+.sk-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font:900 16px var(--fm);color:#fff;border:1.5px solid #fff8;box-shadow:0 2px 8px #0003}
+.sk-icon[data-job="common"]{background:radial-gradient(circle at 30% 25%,#38bdf8,#1d4ed8 72%,#1e3a8a)}
+.sk-icon[data-job="warrior"]{background:radial-gradient(circle at 30% 25%,#fb923c,#dc2626 70%,#7f1d1d)}
+.sk-icon[data-job="mage"]{background:radial-gradient(circle at 30% 25%,#60a5fa,#4338ca 70%,#1e1b4b)}
+.sk-icon[data-job="archer"]{background:radial-gradient(circle at 30% 25%,#2dd4bf,#0f766e 70%,#134e4a)}
+.sk-icon[data-job="thief"]{background:radial-gradient(circle at 30% 25%,#c084fc,#7c3aed 70%,#3b0764)}
+.sk-tag{font:700 10px var(--fm);padding:1px 6px;border-radius:99px;background:var(--acs);color:var(--ac);border:1px solid var(--ln)}
+.sk-tag.keep{background:var(--gds);color:var(--gd);border-color:var(--gdb)}
+.sk-tag.lock{background:var(--sf);color:var(--mu);border-color:var(--ln)}
+.sk-empty-box{padding:11px 12px;border-radius:10px;border:1.5px dashed var(--gdb);background:var(--gds);font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.b-buffs{display:flex;gap:5px;flex-wrap:wrap}
+.b-buff{background:#0f172a;border:1px solid #38bdf899;border-radius:99px;padding:2px 8px;color:#bae6fd;font:700 10px var(--fm)}
+.vs.skill-flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 68% 55%,#fff9,#fde04755 40%,transparent 75%);pointer-events:none;z-index:3;animation:skFlash .45s ease-out forwards}
+@keyframes skFlash{0%{opacity:1}100%{opacity:0}}
 .sk-slot .sk-ch{font:900 18px var(--fm);line-height:1}
 .sk-slot .sk-mp{font:700 9px var(--mn);color:#bae6fd;margin-top:1px;line-height:1}
 .sk-slot.nomp .sk-mp{color:#f87171}
@@ -214,6 +237,7 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
       </div>
     </div>
     <div class="lb"><span id="mapPill">📍 載入中</span><span id="clearPill">0/0</span><span id="streakPill">🔥0天 🛡️1</span></div>
+    <div class="buff-bar" id="buffBar" hidden></div>
     <button class="jt" id="jobBanner" type="button" hidden>🌟 可一轉轉職！點我選學門</button>
   </div>
   <div class="tr">
@@ -249,8 +273,9 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
         </div>
         <div class="b-stats">
           <div class="bsr"><span class="lbl" id="bMonName">HP</span><div class="mht"><i id="bHpFill"></i></div><span id="bHpText">100/100</span></div>
-          <div class="bsr"><span class="lbl mp">💧 魔力</span><div class="mht mp"><i id="bMpFill"></i><span class="notch" title="施放大招門檻 40 MP"></span></div><span id="bMpText">100/100</span></div>
-          <div class="b-meta"><span id="bHeroMeta">初心者 Lv.1</span><span>大招需 40 MP・展開步驟 +8 MP</span></div>
+          <div class="bsr"><span class="lbl mp">💧 魔力</span><div class="mht mp"><i id="bMpFill"></i><span class="notch" id="bMpNotch" title="施放大招門檻"></span></div><span id="bMpText">100/100</span></div>
+          <div class="b-buffs" id="bBuffRow" hidden></div>
+          <div class="b-meta"><span id="bHeroMeta">初心者 Lv.1</span><span id="bUltMeta">大招需 40 MP・展開步驟 +8 MP</span></div>
           <div class="b-acts">
             <button class="b-ult" id="bStageUlt" type="button">⚡ 大招 (-40 MP)</button>
             <button class="b-pot" id="bStagePot" type="button">🧪 魔力藥水 (50幣)</button>
@@ -280,8 +305,6 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
 </div>
 <div class="mbg" id="modalBackdrop" hidden><div class="mc"><div class="mh"><h3 id="modalTitle">選單</h3><button class="mcl" id="modalClose" type="button">✕ 關閉</button></div><div class="mb" id="modalBody"></div></div></div>
 <div class="ts" id="toastStack"></div>
-<script src="./mentor.js"></script>
-<script src="./renderer.js"></script>
 <script>
 (()=>{
 const $=i=>document.getElementById(i),esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -298,16 +321,46 @@ const BIOMES=[["弓箭手村・草原","#1d7fe0","#9be2ff","#67b788","#3b9659","
 const MONS=[["slime","綠水靈","#a3e635","#3f2218","#ecfccb"],["mushroom","菇菇寶貝","#f97316","#431407","#fed7aa"],["ghost","石靈","#7dd3fc","#164e63","#e0f2fe"],["golem","雪吉拉","#f8fafc","#3f2218","#fed7aa"],["eye","皮卡啾","#f472b6","#3f2218","#e9d5ff"],["boss","皮卡啾王","#ec4899","#fde047","#fbbf24"]];
 const AVATARS=["蝴蝶結眼鏡女孩","紅貝雷雙馬尾","金髮學院少年","黃色雨衣帽少年","粉髮雙辮女孩","藍貝雷水手服","黑貝雷銀髮少年","灰髮吊帶褲少年"];
 const SKILLS=[
-  {id:"dash",n:"慣性衝刺",ch:"衝",req:1,cost:0,mp:8,cd:2.6,pow:1.15,d:"沿面朝方向猛衝，短暫穿過怪物。戰鬥中命中附加先手衝刺傷害（開戰 -15% HP）。"},
-  {id:"hooke",n:"虎克彈跳",ch:"彈",req:1,cost:0,mp:8,cd:3.2,pow:1.25,d:"把地面當彈簧，跳得更高。下次戰鬥化為重力下砸破防（開戰 -18% HP）。"},
-  {id:"sine",n:"正弦斬",ch:"斬",req:2,cost:80,mp:12,cd:2.4,pow:1.45,d:"放出正弦波光刃遠距離打擊開戰，命中附加波動破防傷害（開戰 -20% HP）。"},
-  {id:"entropy",n:"熵減術",ch:"熵",req:3,cost:150,mp:16,cd:7.0,pow:0.55,d:"整理能量散發翠綠光環，下次通關額外獲得 +12% EXP。"},
-  {id:"coulomb",n:"庫侖斥力",ch:"斥",req:4,cost:220,mp:14,cd:4.5,pow:1.60,d:"釋放電場震波推開周圍怪物，下次戰鬥免費展開第 1 步（不影響爆擊倍率）。"},
-  {id:"lorentz",n:"勞倫茲爆",ch:"磁",req:6,cost:350,mp:20,cd:8.0,pow:2.00,d:"召喚旋轉磁通量光環重擊，下次獨立爆擊通關額外 +20% 楓幣。"}
+  {id:"dash",job:"common",n:"慣性衝刺",ch:"衝",req:1,cost:0,mp:8,cd:2.6,pow:1.15,color:"#38bdf8",
+    d:lv=>`沿面朝方向猛衝留下殘影，撞擊怪物開戰並破防 -${14+(lv-1)*2}% HP。`},
+  {id:"hooke",job:"common",n:"虎克彈跳",ch:"彈",req:1,cost:0,mp:8,cd:3.2,pow:1.25,color:"#4ade80",
+    d:lv=>`將地面當彈簧高躍並震波彈起，下次戰鬥重力下砸破防 -${16+(lv-1)*2}% HP。`},
+
+  {id:"w_impulse",job:"warrior",n:"衝量裂地斬",ch:"裂",req:3,cost:100,mp:12,cd:3.0,pow:1.55,color:"#f97316",
+    d:lv=>`揮出 185px 赤金裂地巨刃，命中立即開戰並破防 -${22+(lv-1)*3}% HP。`},
+  {id:"w_torque",job:"warrior",n:"角動量旋風",ch:"旋",req:4,cost:200,mp:15,cd:4.8,pow:1.75,color:"#ef4444",
+    d:lv=>`捲起烈焰旋風震暈 210px 內怪物；下次戰鬥破防 -${18+(lv-1)*2}% HP，展開每步 +8% 傷害且 +4 MP。`},
+  {id:"w_gravity",job:"warrior",n:"萬有重力壓",ch:"重",req:6,cost:340,mp:20,cd:7.5,pow:2.20,color:"#f59e0b",
+    d:lv=>`召喚巨劍天降砸向 240px 內目標；下次戰鬥破防 -${30+(lv-1)*4}% HP 且大招減耗 10 MP。`},
+
+  {id:"m_coulomb",job:"mage",n:"庫侖斥力場",ch:"斥",req:3,cost:100,mp:12,cd:4.0,pow:1.45,color:"#38bdf8",
+    d:lv=>`釋放擴張電場震退並暈眩 250px 內怪物；免費展開第 1 步（保爆擊）、楓幣 +${10+(lv-1)*2}%（撤退 +${20+(lv-1)*5}幣）。`},
+  {id:"m_faraday",job:"mage",n:"法拉第落雷",ch:"雷",req:4,cost:210,mp:16,cd:5.2,pow:1.80,color:"#60a5fa",
+    d:lv=>`對前方 320px 最多 3 隻怪物降下天雷並暈眩；開戰破防 -${16+(lv-1)*3}% HP、展開每步額外 +${4+(lv-1)} MP。`},
+  {id:"m_lorentz",job:"mage",n:"勞倫茲磁暴",ch:"磁",req:6,cost:350,mp:20,cd:8.0,pow:2.15,color:"#818cf8",
+    d:lv=>`展開雙軸磁通渦流暈眩 260px 內怪物；楓幣 +${20+(lv-1)*4}%（爆擊額外 +10%）且大招減耗 8 MP。`},
+
+  {id:"a_sine",job:"archer",n:"正弦光波矢",ch:"波",req:3,cost:100,mp:11,cd:2.4,pow:1.50,color:"#2dd4bf",
+    d:lv=>`射出超遠程正弦光波矢（~520px）；命中開戰破防 -${18+(lv-1)*3}% HP，下次通關 EXP +${8+(lv-1)*2}%。`},
+  {id:"a_slit",job:"archer",n:"雙狹縫箭雨",ch:"雨",req:4,cost:210,mp:15,cd:4.6,pow:1.75,color:"#14b8a6",
+    d:lv=>`齊射 5 道干涉光矢扇形貫穿（~540px）；命中開戰破防 -${22+(lv-1)*3}% HP，下次通關 EXP +${14+(lv-1)*3}%。`},
+  {id:"a_laser",job:"archer",n:"同調雷射炮",ch:"光",req:6,cost:350,mp:20,cd:7.2,pow:2.10,color:"#5eead4",
+    d:lv=>`激發 650px 瞬發同調雷射束貫穿全排目標；命中開戰破防 -${26+(lv-1)*3.5}% HP，EXP +${20+(lv-1)*4}%。`},
+
+  {id:"t_tunnel",job:"thief",n:"量子穿隧步",ch:"隧",req:3,cost:100,mp:11,cd:2.8,pow:1.45,color:"#a855f7",
+    d:lv=>`穿隧瞬移 210px 並留下 4 道霓虹殘影；免費展開第 1 步（保爆擊）且破防 -${14+(lv-1)*2}% HP。`},
+  {id:"t_super",job:"thief",n:"疊加態暗影",ch:"疊",req:4,cost:210,mp:15,cd:5.0,pow:1.75,color:"#c084fc",
+    d:lv=>`分身雙側暗影斬暈眩 220px 內怪物；免費展開 ${lv>=4?2:1} 步（保爆擊），獨立爆擊獎勵 +${12+(lv-1)*3}%。`},
+  {id:"t_collapse",job:"thief",n:"波包坍縮殺",ch:"坍",req:6,cost:350,mp:20,cd:7.8,pow:2.25,color:"#e879f9",
+    d:lv=>`瞬移至 380px 內目標身後發動星芒虛空斬；開戰破防 -${25+(lv-1)*3.75}% HP，獨立爆擊獎勵 +${25+(lv-1)*5}%。`}
 ];
+const LEGACY_SKILL_MAP={sine:"a_sine",entropy:"a_slit",coulomb:"m_coulomb",lorentz:"m_lorentz"};
 const skillById=id=>SKILLS.find(s=>s.id===id)||null;
+const skillDesc=(s,lv)=>typeof s.d==="function"?s.d(Math.max(1,lv||1)):String(s.d||"");
+const canUseSkill=(s,job=r.job)=>!!s&&(s.job==="common"||s.job===job);
 const skillStats=(s,lv)=>{const l=Math.max(1,lv||1);return{lv:l,pow:Math.round((s.pow+(l-1)*0.15)*100)/100,cd:Math.max(1.2,Math.round((s.cd-(l-1)*0.15)*10)/10)};};
 const skillUpReq=(s,lv)=>({req:s.req+lv*2,cost:100+lv*80});
+const jobSkillProgress=jobId=>{const js=SKILLS.filter(s=>s.job===jobId);return{list:js,learned:js.filter(s=>(r.skills&&r.skills[s.id]>0)).length,total:js.length};};
 const expNeed=l=>Math.round(70+l*22+Math.pow(l,1.55)*14);
 const starInf=s=>({c:Math.round(120+s*95+Math.pow(s,1.75)*35),r:Math.max(.2,Math.round((s<5?.95-s*.04:s<10?.72-(s-5)*.05:s<15?.48-(s-10)*.04:.3-(s-15)*.025)*100)/100)});
 const isBoss=q=>!!(q&&q.no&&/^(計算|證明|非選|申論|論述|論計|計算證明|計算問答|綜合|教學|命題)/.test(q.no));
@@ -317,16 +370,60 @@ const getJT=(id,l)=>{const j=JOBS[id]||JOBS.novice;let t=j.t[0];for(const x of j
 const cpOf=r=>Math.round((100+r.level*65)*(1+r.starForce*.18+Math.pow(r.starForce,1.35)*.04)*(r.job=="novice"?1:1.25)+Object.keys(r.claimedSchools||{}).length*180+(PETS.find(p=>p[0]==r.pet)?.[2]||0)/15+30);
 let ac=null,sfx=0;
 const tn=(f,d,tp="triangle",v=.07,dl=0,to=0)=>{if(!sfx)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume().catch(()=>{});const n=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(Math.max(40,to),n+d);g.gain.setValueAtTime(1e-4,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(1e-4,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.02);};
-const SFX={atk:()=>{tn(320,.08,"sawtooth",.05,0,140);tn(640,.06,"triangle",.04,.03,280);},jmp:()=>tn(290,.11,"sine",.05,0,560),ult:()=>{tn(220,.13,"sawtooth",.055,0,520);tn(440,.14,"square",.04,.07,880);tn(880,.17,"triangle",.07,.15,220);},crit:()=>{tn(523,.08,"square",.05,0);tn(784,.09,"square",.05,.05);tn(1046,.16,"triangle",.08,.11);},kill:()=>{tn(660,.08,"sine",.06,0);tn(988,.09,"sine",.06,.06);tn(1318,.15,"triangle",.07,.13);},coin:()=>{tn(1174,.06,"sine",.05,0);tn(1568,.12,"sine",.05,.05);},esc:()=>tn(420,.16,"triangle",.05,0,140),lv:()=>[523,659,784,1046,1318].forEach((n,i)=>tn(n,.18,"triangle",.08,i*.09)),ok:()=>[587,880,1174,1760].forEach((n,i)=>tn(n,.13,"sine",.065,i*.07)),fail:()=>tn(260,.2,"sawtooth",.05,0,140),chest:()=>[523,659,784,1046,1568].forEach((n,i)=>tn(n,.15,"triangle",.07,i*.07))};
+const SFX={
+  atk:()=>{tn(320,.08,"sawtooth",.05,0,140);tn(640,.06,"triangle",.04,.03,280);},
+  jmp:()=>tn(290,.11,"sine",.05,0,560),
+  slash:()=>{tn(520,.07,"sawtooth",.06,0,110);tn(260,.14,"square",.045,.02,80);tn(880,.06,"triangle",.04,.04,220);},
+  spring:()=>{tn(180,.09,"sine",.06,0,460);tn(320,.14,"triangle",.05,.04,780);},
+  gravity:()=>{tn(240,.22,"sawtooth",.07,0,55);tn(120,.26,"square",.05,.04,42);tn(580,.1,"triangle",.05,.02,90);},
+  thunder:()=>{tn(960,.05,"square",.06,0,180);tn(420,.14,"sawtooth",.06,.03,75);tn(1480,.06,"triangle",.04,.06,240);},
+  laser:()=>{tn(1320,.16,"sine",.055,0,440);tn(880,.18,"sawtooth",.045,.01,260);tn(1760,.12,"triangle",.035,.03,660);},
+  blink:()=>{tn(740,.07,"sine",.05,0,1480);tn(380,.11,"triangle",.045,.03,920);},
+  ult:()=>{tn(220,.13,"sawtooth",.055,0,520);tn(440,.14,"square",.04,.07,880);tn(880,.17,"triangle",.07,.15,220);},
+  crit:()=>{tn(523,.08,"square",.05,0);tn(784,.09,"square",.05,.05);tn(1046,.16,"triangle",.08,.11);},
+  kill:()=>{tn(660,.08,"sine",.06,0);tn(988,.09,"sine",.06,.06);tn(1318,.15,"triangle",.07,.13);},
+  coin:()=>{tn(1174,.06,"sine",.05,0);tn(1568,.12,"sine",.05,.05);},
+  esc:()=>tn(420,.16,"triangle",.05,0,140),
+  lv:()=>[523,659,784,1046,1318].forEach((n,i)=>tn(n,.18,"triangle",.08,i*.09)),
+  ok:()=>[587,880,1174,1760].forEach((n,i)=>tn(n,.13,"sine",.065,i*.07)),
+  fail:()=>tn(260,.2,"sawtooth",.05,0,140),
+  chest:()=>[523,659,784,1046,1568].forEach((n,i)=>tn(n,.15,"triangle",.07,i*.07))
+};
 
 const MK="physDaily.v1",RK="physDaily.rpg.v1",TK="physDaily.rpg.theme",START=Date.UTC(2026,9,24);
 const twD=(o=0)=>new Date(Date.now()+8*36e5+o*864e5).toISOString().slice(0,10),TD=twD(0);
 const MAX_MP=100,ULT_MP=40,STEP_MP=8,POT_COST=50;
 let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,vs="zs",mS={done:{},open:{},ans:{}},aM=null,uT="star",qT="daily",tmr=null,autoOn=0,autoWait=0,inB=0,pFx=null,lastHintKey="",coTmr=null;
-let selSlot=0,skillReadyAt={},skillBuff={shred:0,shredName:"",expMul:1,freeStep:0,mesoMul:1},dashT=0,dashDir=1,projs=[],mpRegenTick=0,lastSlotSig="";
+let selSlot=0,skTab="cur",skillReadyAt={},dashT=0,dashDir=1,projs=[],vfx=[],ghosts=[],pendingB=null,mpRegenTick=0,lastSlotSig="";
+const defSkillBuff=()=>({shred:0,shredName:"",freeStep:0,expMul:1,mesoMul:1,soloMesoBonus:0,critBonus:0,stepMpBonus:0,stepHpBonus:0,ultDiscount:0,escapeMesoBonus:0,auraColor:"",tags:[]});
+let skillBuff=defSkillBuff();
 let drillPool=[],drillCur=null,drillPicked=-1,drillStreak=0;
-const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,avatar:null,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],skills:{dash:1},skillSlots:["dash",null,null,null],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
-let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0,expMul:1,mesoMul:1};
+const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,avatar:null,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],skills:{dash:1},skillSlots:["dash",null,null,null],jobSkillSlots:{},equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
+let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0,shred:0,shredName:"",freeStep:0,expMul:1,mesoMul:1,soloMesoBonus:0,critBonus:0,stepMpBonus:0,stepHpBonus:0,ultDiscount:0,escapeMesoBonus:0,tags:[]};
+const ultCost=()=>Math.max(20,ULT_MP-(fg.ultDiscount||0));
+const pushVfx=o=>vfx.push({dir:hr.dr||1,t:24,dur:24,...o});
+const pushGhost=(x,y,dr,color,dur=16)=>ghosts.push({x,y,dr:dr||1,color:color||"#c084fc",t:dur,dur});
+function getBuffTags(sb){
+  const list=[];
+  if(!sb)return list;
+  if(sb.shred>0)list.push(`⚔️ 破防-${Math.round(sb.shred*100)}%`);
+  if(sb.freeStep>0)list.push(`⚡ 免費展開×${sb.freeStep}`);
+  if(sb.expMul>1)list.push(`🏹 EXP+${Math.round((sb.expMul-1)*100)}%`);
+  if(sb.mesoMul>1)list.push(`🪙 楓幣+${Math.round((sb.mesoMul-1)*100)}%`);
+  if(sb.soloMesoBonus>0)list.push(`💎 爆擊楓幣+${Math.round(sb.soloMesoBonus*100)}%`);
+  if(sb.critBonus>0)list.push(`🌙 爆擊+${Math.round(sb.critBonus*100)}%`);
+  if(sb.stepMpBonus>0)list.push(`💧 每步+${sb.stepMpBonus}MP`);
+  if(sb.stepHpBonus>0)list.push(`🌀 每步+${Math.round(sb.stepHpBonus*100)}%傷`);
+  if(sb.ultDiscount>0)list.push(`🔥 大招-${sb.ultDiscount}MP`);
+  if(sb.escapeMesoBonus>0)list.push(`🏃 撤退+${sb.escapeMesoBonus}幣`);
+  return list;
+}
+function renderBuffBar(){
+  const el=$("buffBar");if(!el)return;
+  const tags=getBuffTags(skillBuff);
+  el.hidden=!tags.length;
+  el.innerHTML=tags.map(t=>`<span class="bf-pill">${esc(t)}</span>`).join("");
+}
 const svM=()=>{try{localStorage.setItem(MK,JSON.stringify(mS));}catch(e){}},svR=()=>{try{localStorage.setItem(RK,JSON.stringify(r));}catch(e){}};
 const rsD=()=>{if(!r.daily||r.daily.date!=TD)r.daily={date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0};};
 const logM=(t,m)=>{const b=$("chatLog"),d=document.createElement("div");d.innerHTML=`<b>[${esc(t)}]</b> ${esc(m)}`;b.appendChild(d);while(b.children.length>3)b.removeChild(b.firstChild);};
@@ -376,23 +473,79 @@ function updAtkHint(){
   $("atkHint").classList.toggle("ready",!!ready);
   $("btnAtk").classList.toggle("ready",!!ready);
 }
-const doAtk=()=>{if(inB||aM)return;hr.aT=1;SFX.atk();const tg=nearT();if(tg)return inter(tg);const m=mobs.find(x=>x.al);if(m){hr.tg={tp:"m",o:m};logM("導航",`前往【${m.q.no}】${m.mf.dn}`);}else openM("map");};
-const doJmp=()=>{if(hr.g){hr.vy=-10.6;hr.g=0;SFX.jmp();}};
+const doAtk=()=>{if(inB||aM||pendingB)return;hr.aT=1;SFX.atk();const tg=nearT();if(tg)return inter(tg);const m=mobs.find(x=>x.al);if(m){hr.tg={tp:"m",o:m};logM("導航",`前往【${m.q.no}】${m.mf.dn}`);}else openM("map");};
+const doJmp=()=>{if(pendingB)return;if(hr.g){hr.vy=-10.6;hr.g=0;SFX.jmp();}};
 function ensureSkills(){
   if(!r.skills||typeof r.skills!="object"||Array.isArray(r.skills))r.skills={dash:1};
+  if(!r.jobSkillSlots||typeof r.jobSkillSlots!="object"||Array.isArray(r.jobSkillSlots))r.jobSkillSlots={};
   if(!Array.isArray(r.skillSlots)||r.skillSlots.length!==4)r.skillSlots=["dash",null,null,null];
+  // Migrate legacy skill IDs without losing learned levels
+  Object.keys(LEGACY_SKILL_MAP).forEach(oldId=>{
+    const newId=LEGACY_SKILL_MAP[oldId];
+    if(Object.prototype.hasOwnProperty.call(r.skills,oldId)){
+      const oldLv=Math.max(0,Number(r.skills[oldId])||0);
+      if(oldLv>0)r.skills[newId]=Math.max(Number(r.skills[newId])||0,oldLv);
+      delete r.skills[oldId];
+    }
+    for(let i=0;i<4;i++){if(r.skillSlots[i]===oldId)r.skillSlots[i]=newId;}
+    Object.keys(r.jobSkillSlots).forEach(jk=>{
+      if(Array.isArray(r.jobSkillSlots[jk])){
+        r.jobSkillSlots[jk]=r.jobSkillSlots[jk].map(x=>x===oldId?newId:x);
+      }
+    });
+  });
+  // Sanitize active wheel for current job (NEVER delete from r.skills!)
+  for(let i=0;i<4;i++){
+    const sid=r.skillSlots[i];
+    if(!sid)continue;
+    const s=skillById(sid);
+    if(!s||!r.skills[sid]||!canUseSkill(s,r.job))r.skillSlots[i]=null;
+  }
+  r.jobSkillSlots[r.job]=[...r.skillSlots];
+}
+function switchJob(newJob){
+  ensureSkills();
+  const prevJob=r.job;
+  r.jobSkillSlots[prevJob]=[...r.skillSlots];
+  r.job=newJob;
+  const saved=r.jobSkillSlots[newJob];
+  if(Array.isArray(saved)&&saved.length===4){
+    r.skillSlots=saved.map(sid=>{
+      const s=sid?skillById(sid):null;
+      return s&&r.skills[sid]&&canUseSkill(s,newJob)?sid:null;
+    });
+  }else{
+    // Preserve common skills and auto-fill already-learned skills of the new job
+    const next=r.skillSlots.map(sid=>{
+      const s=sid?skillById(sid):null;
+      return s&&s.job==="common"&&r.skills[sid]?sid:null;
+    });
+    SKILLS.filter(s=>s.job===newJob&&r.skills[s.id]>0).forEach(s=>{
+      if(next.includes(s.id))return;
+      const ei=next.indexOf(null);
+      if(ei!==-1)next[ei]=s.id;
+    });
+    r.skillSlots=next;
+  }
+  r.jobSkillSlots[newJob]=[...r.skillSlots];
+  skillBuff=defSkillBuff();
+  renderBuffBar();
+  svR();hr.lT=2;SFX.lv();
+  const jProg=jobSkillProgress(newJob);
+  toast(`🌟 轉職【${getJT(newJob,r.level).t[1]}】！`+(jProg.learned>0?`（已還原保留 ${jProg.learned} 招職業技能）`:"（已保留他職技能紀錄）"),3600);
+  rHud();rMod();
 }
 function hasLearnReady(){
   ensureSkills();
-  return SKILLS.some(s=>!r.skills[s.id]&&r.level>=s.req&&r.mesos>=s.cost);
+  return SKILLS.some(s=>canUseSkill(s,r.job)&&!r.skills[s.id]&&r.level>=s.req&&r.mesos>=s.cost);
 }
 function renderSkillSlots(force){
   ensureSkills();
   const now=Date.now(),mp=Math.max(0,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP));
-  let sig=mp+"|";
+  let sig=r.job+"|"+mp+"|";
   const states=r.skillSlots.map((id,i)=>{
     if(!id||!r.skills[id]){sig+="e,";return{id:null};}
-    const s=skillById(id);if(!s){sig+="e,";return{id:null};}
+    const s=skillById(id);if(!s||!canUseSkill(s,r.job)){sig+="e,";return{id:null};}
     const rem=Math.max(0,(skillReadyAt[id]||0)-now);
     const cdTxt=rem>0?(rem/1000).toFixed(1):"";
     const noMp=mp<s.mp;
@@ -405,11 +558,13 @@ function renderSkillSlots(force){
     const b=$("skSlot"+i);if(!b)return;
     b.className="sk sk-q q"+(i+1)+" sk-slot";
     if(!st.id){
+      b.removeAttribute("data-job");
       b.classList.add("empty");
       b.title=`技能格 ${i+1}（點擊裝備技能）`;
       b.innerHTML=`+<small>技能</small>`;
       return;
     }
+    b.setAttribute("data-job",st.s.job);
     if(st.rem>0)b.classList.add("cd");
     else if(st.noMp)b.classList.add("nomp");
     else b.classList.add("ready");
@@ -418,53 +573,215 @@ function renderSkillSlots(force){
   });
 }
 function castSkillSlot(idx){
-  if(inB||aM||!Q.length)return;
+  if(inB||aM||pendingB||!Q.length)return;
   ensureSkills();
   const id=r.skillSlots[idx];
   if(!id||!r.skills[id]){selSlot=idx;openM("skill");return;}
-  const s=skillById(id);if(!s)return;
+  const s=skillById(id);if(!s||!canUseSkill(s,r.job)){selSlot=idx;openM("skill");return;}
   const now=Date.now(),rem=(skillReadyAt[id]||0)-now;
   if(rem>0){toast(`⏳ ${s.n} 冷卻中（${(rem/1000).toFixed(1)}s）`);return;}
   const mp=Math.max(0,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP));
   if(mp<s.mp){toast(`💧 MP 不足！${s.n} 需 ${s.mp} MP（目前 ${mp}）`);return;}
-  const st=skillStats(s,r.skills[id]);
+  const lv=Math.max(1,r.skills[id]||1);
+  const st=skillStats(s,lv);
+  const dir=hr.dr||1;
   r.mp=Math.max(0,mp-s.mp);
   skillReadyAt[id]=now+Math.round(st.cd*1000);
-  hr.aT=1;hr.bn=`${s.n}！`;hr.bT=1.2;
-  svR();rHud();renderSkillSlots(true);
+  hr.aT=1;hr.bn=`${s.n}！`;hr.bT=1.25;
+  skillBuff.auraColor=s.color||"#38bdf8";
   const gy=gY();
+  const mobY=m=>gy-m.yo;
+  const frontMobs=(range,yTol=135)=>mobs.filter(m=>m.al&&(m.x-hr.x)*dir>=-24&&Math.abs(m.x-hr.x)<=range&&Math.abs(mobY(m)-hr.y)<=yTol).sort((a,b)=>Math.abs(a.x-hr.x)-Math.abs(b.x-hr.x));
+  const nearMobs=(range,yTol=145)=>mobs.filter(m=>m.al&&Math.abs(m.x-hr.x)<=range&&Math.abs(mobY(m)-hr.y)<=yTol).sort((a,b)=>Math.abs(a.x-hr.x)-Math.abs(b.x-hr.x));
+
   if(id==="dash"){
-    dashT=14;dashDir=hr.dr||1;hr.tg=null;
-    skillBuff.shred=Math.max(skillBuff.shred,0.15);skillBuff.shredName=s.n;
-    spP(hr.x,hr.y-24,"#38bdf8",18,4.2);SFX.atk();
+    const sh=0.14+(lv-1)*0.02;
+    dashT=14;dashDir=dir;hr.tg=null;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    pushVfx({type:"dash_burst",x:hr.x,y:hr.y-40,dir,t:18,dur:18});
+    pushGhost(hr.x,hr.y,dir,"#38bdf8",16);
+    spP(hr.x,hr.y-24,"#38bdf8",20,4.5);SFX.atk();
     logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
   }else if(id==="hooke"){
+    const sh=0.16+(lv-1)*0.02;
     hr.vy=-14.8;hr.g=0;
-    skillBuff.shred=Math.max(skillBuff.shred,0.18);skillBuff.shredName=s.n;
-    spP(hr.x,hr.y-6,"#4ade80",18,3.6);SFX.jmp();
-    toast("🦘 虎克彈跳！下次戰鬥開局重力下砸 -18% HP");
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    pushVfx({type:"spring",x:hr.x,y:hr.y,dir,t:24,dur:24});
+    spP(hr.x,hr.y-6,"#4ade80",22,4.0);SFX.spring();
+    toast(`🦘 虎克彈跳！下次戰鬥重力下砸 -${Math.round(sh*100)}% HP`);
     logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
-  }else if(id==="sine"){
-    projs.push({x:hr.x+hr.dr*28,y:hr.y-28,baseY:hr.y-28,dir:hr.dr||1,vx:(hr.dr||1)*9.5,life:46,ph:0});
-    spP(hr.x+hr.dr*22,hr.y-26,"#60a5fa",10,3.0);SFX.atk();
-    logM("技能",`施放【${s.n}】放出正弦波刃 (-${s.mp} MP)`);
-  }else if(id==="entropy"){
-    skillBuff.expMul=Math.max(skillBuff.expMul,1.12);
-    spP(hr.x,hr.y-28,"#34d399",22,3.4);SFX.ok();
-    toast("🌀 熵減術啟動！下次通關額外 +12% EXP");
-    logM("技能",`施放【${s.n}】下次通關 +12% EXP`);
-  }else if(id==="coulomb"){
-    skillBuff.freeStep=1;
-    spP(hr.x,hr.y-24,"#a78bfa",24,4.8);SFX.ult();
-    mobs.forEach(m=>{if(!m.al)return;const d=m.x-hr.x;if(Math.abs(d)<220&&Math.abs((gy-m.yo)-hr.y)<120){m.x=Math.max(m.mn,Math.min(m.mx,m.x+(d>=0?65:-65)));}});
-    toast("⚡ 庫侖斥力！下次戰鬥免費展開第 1 步（不扣爆擊）");
-    logM("技能",`施放【${s.n}】震退周圍怪物`);
-  }else if(id==="lorentz"){
-    skillBuff.mesoMul=Math.max(skillBuff.mesoMul,1.20);
-    spP(hr.x,hr.y-28,"#fbbf24",26,4.8);SFX.crit();
-    toast("🧲 勞倫茲爆！下次獨立爆擊額外 +20% 楓幣");
-    logM("技能",`施放【${s.n}】下次爆擊 +20% 楓幣`);
+  }else if(id==="w_impulse"){
+    const sh=0.22+(lv-1)*0.03;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    hr.sh=5;pushVfx({type:"slash_arc",x:hr.x,y:hr.y-40,dir,t:22,dur:22});
+    spP(hr.x+dir*85,hr.y-36,"#f97316",26,5.2);SFX.slash();
+    const hits=frontMobs(185,130);
+    if(hits.length){
+      hits.forEach(m=>{m.hitFlash=16;m.stunT=36;spP(m.x,mobY(m)-36,"#fde047",18,4.6);});
+      pendingB={qi:hits[0].qi,x:hits[0].x,y:mobY(hits[0]),wait:15};
+      toast(`⚔️ 衝量裂地斬命中！破防 -${Math.round(sh*100)}% HP`);
+    }else{
+      toast(`⚔️ 衝量裂地斬蓄勢！下次開戰破防 -${Math.round(sh*100)}% HP`);
+    }
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="w_torque"){
+    const sh=0.18+(lv-1)*0.02;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    skillBuff.stepHpBonus=Math.max(skillBuff.stepHpBonus,0.08);
+    skillBuff.stepMpBonus=Math.max(skillBuff.stepMpBonus,4);
+    hr.sh=5;pushVfx({type:"whirlwind",x:hr.x,y:hr.y-42,dir,t:30,dur:30});
+    spP(hr.x,hr.y-36,"#ef4444",28,5.4);SFX.slash();
+    nearMobs(210,140).forEach(m=>{
+      m.hitFlash=16;m.stunT=48;
+      const d=m.x-hr.x;m.x=Math.max(m.mn,Math.min(m.mx,m.x+(d>=0?55:-55)));
+    });
+    toast(`🌀 角動量旋風！破防 -${Math.round(sh*100)}% HP・每步 +8% 傷 +4 MP`);
+    logM("技能",`施放【${s.n}】震暈周圍怪物`);
+  }else if(id==="w_gravity"){
+    const sh=0.30+(lv-1)*0.04;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    skillBuff.ultDiscount=Math.max(skillBuff.ultDiscount,10);
+    const hits=frontMobs(240,160);
+    const tx=hits.length?hits[0].x:Math.max(80,Math.min(WW-80,hr.x+dir*120));
+    const ty=hits.length?mobY(hits[0]):gy;
+    hr.sh=11;pushVfx({type:"gravity_sword",x:tx,y:ty,dir,t:34,dur:34});
+    spP(tx,ty-24,"#fbbf24",34,6.0);SFX.gravity();
+    if(hits.length){
+      hits.forEach(m=>{m.hitFlash=18;m.stunT=50;});
+      pendingB={qi:hits[0].qi,x:hits[0].x,y:mobY(hits[0]),wait:19};
+      toast(`🗡️ 萬有重力壓命中！破防 -${Math.round(sh*100)}% HP・大招 -10 MP`);
+    }else{
+      toast(`🗡️ 萬有重力壓蓄勢！下次開戰 -${Math.round(sh*100)}% HP・大招 -10 MP`);
+    }
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="m_coulomb"){
+    const mm=1.10+(lv-1)*0.02,emb=20+(lv-1)*5;
+    skillBuff.freeStep=Math.max(skillBuff.freeStep,1);
+    skillBuff.mesoMul=Math.max(skillBuff.mesoMul,mm);
+    skillBuff.escapeMesoBonus=Math.max(skillBuff.escapeMesoBonus,emb);
+    hr.sh=4;pushVfx({type:"shockwave",x:hr.x,y:hr.y-36,dir,t:28,dur:28});
+    spP(hr.x,hr.y-30,"#38bdf8",30,5.6);SFX.ult();
+    nearMobs(250,150).forEach(m=>{
+      m.hitFlash=14;m.stunT=48;
+      const d=m.x-hr.x;m.x=Math.max(m.mn,Math.min(m.mx,m.x+(d>=0?78:-78)));
+    });
+    toast(`⚡ 庫侖斥力場！免費第 1 步・楓幣 +${Math.round((mm-1)*100)}%・撤退 +${emb}幣`);
+    logM("技能",`施放【${s.n}】震退暈眩周圍怪物`);
+  }else if(id==="m_faraday"){
+    const sh=0.16+(lv-1)*0.03,smb=4+(lv-1);
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    skillBuff.stepMpBonus=Math.max(skillBuff.stepMpBonus,smb);
+    const hits=frontMobs(320,180).slice(0,3);
+    hr.sh=7;SFX.thunder();
+    if(hits.length){
+      hits.forEach((m,hi)=>{
+        m.hitFlash=16;m.stunT=45;
+        pushVfx({type:"lightning_bolt",x:m.x,y:mobY(m),seed:m.x*0.37+hi*11,t:24,dur:24});
+        spP(m.x,mobY(m)-22,"#bae6fd",20,5.0);
+      });
+      pendingB={qi:hits[0].qi,x:hits[0].x,y:mobY(hits[0]),wait:17};
+      toast(`🌩️ 法拉第落雷連擊 ${hits.length} 體！破防 -${Math.round(sh*100)}%・每步 +${smb} MP`);
+    }else{
+      const tx=Math.max(80,Math.min(WW-80,hr.x+dir*130));
+      pushVfx({type:"lightning_bolt",x:tx,y:gy,seed:tx*0.41,t:24,dur:24});
+      spP(tx,gy-22,"#bae6fd",22,5.0);
+      toast(`🌩️ 法拉第落雷蓄勢！破防 -${Math.round(sh*100)}%・每步 +${smb} MP`);
+    }
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="m_lorentz"){
+    const mm=1.20+(lv-1)*0.04;
+    skillBuff.mesoMul=Math.max(skillBuff.mesoMul,mm);
+    skillBuff.soloMesoBonus=Math.max(skillBuff.soloMesoBonus,0.10);
+    skillBuff.ultDiscount=Math.max(skillBuff.ultDiscount,8);
+    hr.sh=6;pushVfx({type:"flux_vortex",x:hr.x,y:hr.y-44,dir,t:34,dur:34});
+    spP(hr.x,hr.y-36,"#facc15",32,5.8);SFX.crit();
+    nearMobs(260,160).forEach(m=>{m.hitFlash=16;m.stunT=54;});
+    toast(`🧲 勞倫茲磁暴！楓幣 +${Math.round((mm-1)*100)}%（爆擊再+10%）・大招 -8 MP`);
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="a_sine"){
+    const em=1.08+(lv-1)*0.02,sh=0.18+(lv-1)*0.03;
+    skillBuff.expMul=Math.max(skillBuff.expMul,em);
+    projs.push({type:"sine_arrow",x:hr.x+dir*30,y:hr.y-42,baseY:hr.y-42,dir,vx:dir*10.5,vy:0,life:50,ph:0,shred:sh,shredName:s.n,color:"#2dd4bf"});
+    spP(hr.x+dir*24,hr.y-42,"#5eead4",14,3.8);SFX.atk();
+    toast(`🏹 正弦光波矢！EXP +${Math.round((em-1)*100)}%`);
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="a_slit"){
+    const em=1.14+(lv-1)*0.03,sh=0.22+(lv-1)*0.03;
+    skillBuff.expMul=Math.max(skillBuff.expMul,em);
+    const cols=["#5eead4","#fde047","#38bdf8","#f472b6","#a78bfa"];
+    [-2.4,-1.2,0,1.2,2.4].forEach((vy,ki)=>{
+      projs.push({type:"slit_arrow",x:hr.x+dir*26,y:hr.y-44,baseY:hr.y-44,dir,vx:dir*12,vy,life:46,ph:ki,shred:sh,shredName:s.n,color:cols[ki]});
+    });
+    spP(hr.x+dir*22,hr.y-44,"#99f6e4",20,4.6);SFX.atk();
+    toast(`🌈 雙狹縫箭雨齊射！EXP +${Math.round((em-1)*100)}%`);
+    logM("技能",`施放【${s.n}】齊射 5 道干涉光矢`);
+  }else if(id==="a_laser"){
+    const sh=0.26+(lv-1)*0.035,em=1.20+(lv-1)*0.04;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    skillBuff.expMul=Math.max(skillBuff.expMul,em);
+    hr.sh=8;pushVfx({type:"laser_beam",x:hr.x+dir*24,y:hr.y-46,dir,len:650,t:26,dur:26});
+    spP(hr.x+dir*32,hr.y-46,"#99f6e4",28,5.4);SFX.laser();
+    const hits=mobs.filter(m=>m.al&&(m.x-hr.x)*dir>=0&&Math.abs(m.x-hr.x)<=650&&Math.abs((mobY(m)-40)-(hr.y-46))<=95).sort((a,b)=>Math.abs(a.x-hr.x)-Math.abs(b.x-hr.x));
+    if(hits.length){
+      hits.forEach(m=>{m.hitFlash=18;m.stunT=40;spP(m.x,mobY(m)-40,"#5eead4",18,4.8);});
+      pendingB={qi:hits[0].qi,x:hits[0].x,y:mobY(hits[0]),wait:17};
+      toast(`✨ 同調雷射炮貫穿 ${hits.length} 體！破防 -${Math.round(sh*100)}%・EXP +${Math.round((em-1)*100)}%`);
+    }else{
+      toast(`✨ 同調雷射炮蓄勢！下次開戰 -${Math.round(sh*100)}%・EXP +${Math.round((em-1)*100)}%`);
+    }
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="t_tunnel"){
+    const sh=0.14+(lv-1)*0.02,ox=hr.x,oy=hr.y;
+    const nx=Math.max(50,Math.min(WW-50,ox+dir*210));
+    for(let k=0;k<4;k++){
+      const gx=ox+(nx-ox)*(k/4);
+      pushGhost(gx,oy,dir,k%2?"#5eead4":"#c084fc",18+k*3);
+    }
+    hr.x=nx;hr.tg=null;
+    skillBuff.freeStep=Math.max(skillBuff.freeStep,1);
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    spP(ox,oy-36,"#c084fc",16,4.2);spP(nx,oy-36,"#5eead4",20,4.5);SFX.blink();
+    toast(`🌙 量子穿隧步！免費第 1 步（保爆擊）・破防 -${Math.round(sh*100)}%`);
+    logM("技能",`施放【${s.n}】穿隧瞬移 210px`);
+  }else if(id==="t_super"){
+    const fs=lv>=4?2:1,cb=0.12+(lv-1)*0.03;
+    skillBuff.freeStep=Math.max(skillBuff.freeStep,fs);
+    skillBuff.critBonus=Math.max(skillBuff.critBonus,cb);
+    pushGhost(hr.x-64,hr.y,1,"#c084fc",26);
+    pushGhost(hr.x+64,hr.y,-1,"#5eead4",26);
+    pushVfx({type:"shadow_cross",x:hr.x,y:hr.y-42,dir,t:28,dur:28});
+    spP(hr.x,hr.y-40,"#d8b4fe",28,5.2);SFX.blink();
+    nearMobs(220,145).forEach(m=>{m.hitFlash=16;m.stunT=48;});
+    toast(`👥 疊加態暗影！免費展開 ${fs} 步（保爆擊）・爆擊獎勵 +${Math.round(cb*100)}%`);
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="t_collapse"){
+    const sh=0.25+(lv-1)*0.0375,cb=0.25+(lv-1)*0.05,ox=hr.x,oy=hr.y;
+    if(sh>skillBuff.shred){skillBuff.shred=sh;skillBuff.shredName=s.n;}
+    skillBuff.critBonus=Math.max(skillBuff.critBonus,cb);
+    let target=frontMobs(380,180)[0]||nearMobs(380,180)[0]||null;
+    hr.sh=9;hr.tg=null;
+    if(target){
+      const side=target.x>=ox?46:-46;
+      const nx=Math.max(50,Math.min(WW-50,target.x+side));
+      pushGhost(ox,oy,dir,"#a855f7",24);
+      pushGhost((ox+nx)/2,oy,dir,"#5eead4",20);
+      hr.x=nx;hr.y=Math.min(gy,mobY(target));hr.dr=target.x>=nx?1:-1;
+      target.hitFlash=20;target.stunT=55;
+      pushVfx({type:"collapse_slash",x:target.x,y:mobY(target)-42,ox,oy,dir:hr.dr,t:32,dur:32});
+      spP(target.x,mobY(target)-42,"#e879f9",34,6.2);SFX.blink();setTimeout(SFX.slash,70);
+      pendingB={qi:target.qi,x:target.x,y:mobY(target),wait:18};
+      toast(`💜 波包坍縮殺！破防 -${Math.round(sh*100)}%・獨立爆擊 +${Math.round(cb*100)}%`);
+    }else{
+      const nx=Math.max(50,Math.min(WW-50,ox+dir*180));
+      pushGhost(ox,oy,dir,"#a855f7",24);
+      hr.x=nx;
+      pushVfx({type:"collapse_slash",x:nx,y:oy-42,ox,oy,dir,t:32,dur:32});
+      spP(nx,oy-42,"#e879f9",26,5.4);SFX.blink();
+      toast(`💜 波包坍縮殺蓄勢！破防 -${Math.round(sh*100)}%・獨立爆擊 +${Math.round(cb*100)}%`);
+    }
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
   }
+  svR();renderBuffBar();rHud();renderSkillSlots(true);
 }
 const joy=$("joy"),kn=$("knob");
 const sJ=(x,y)=>{const rc=joy.getBoundingClientRect(),dx=x-rc.left-rc.width/2,dy=y-rc.top-rc.height/2,cl=Math.min(32,Math.hypot(dx,dy)),ag=Math.atan2(dy,dx);kn.style.left=(rc.width/2-kn.offsetWidth/2+Math.cos(ag)*cl)+"px";kn.style.top=(rc.height/2-kn.offsetHeight/2+Math.sin(ag)*cl)+"px";jDir=Math.abs(dx)>10?(dx>0?1:-1):0;if(jDir)hr.tg=null;if(dy<-24&&hr.g)doJmp();};
@@ -472,31 +789,51 @@ const eJ=()=>{jId=null;jDir=0;kn.style.left=kn.style.top="";};
 joy.addEventListener("pointerdown",e=>{jId=e.pointerId;joy.setPointerCapture(e.pointerId);sJ(e.clientX,e.clientY);});
 joy.addEventListener("pointermove",e=>{if(e.pointerId==jId)sJ(e.clientX,e.clientY);});
 joy.addEventListener("pointerup",eJ);joy.addEventListener("pointercancel",eJ);
-cv.addEventListener("pointerdown",e=>{if(inB||aM||!Q.length)return;const rc=cv.getBoundingClientRect(),wx=e.clientX-rc.left+cam,wy=e.clientY-rc.top,gy=gY();for(const m of mobs)if(m.al&&Math.abs(wx-m.x)<56&&Math.abs(wy-(gy-m.yo-54))<72){hr.tg={tp:"m",o:m};return SFX.atk();}for(const n of NP)if(Math.abs(wx-n[1])<64&&Math.abs(wy-(gy-n[2]-64))<88){hr.tg={tp:"n",o:n};return;}hr.tg={tp:"w",x:Math.max(55,Math.min(WW-55,wx))};});
-addEventListener("keydown",e=>{if(e.key=="Escape"){if(aM)closeM();else if(inB)fleeB();return;}if(inB||aM)return;if(e.key=="ArrowLeft"||e.key=="a"||e.key=="A"){ky.l=1;hr.tg=null;}if(e.key=="ArrowRight"||e.key=="d"||e.key=="D"){ky.r=1;hr.tg=null;}if(e.key=="ArrowUp"||e.key=="w"||e.key=="W"||e.key==" "){e.preventDefault();doJmp();}if(/^(j|f|Enter)$/i.test(e.key))doAtk();if(/^[1-4]$/.test(e.key))castSkillSlot(Number(e.key)-1);});
+cv.addEventListener("pointerdown",e=>{if(inB||aM||pendingB||!Q.length)return;const rc=cv.getBoundingClientRect(),wx=e.clientX-rc.left+cam,wy=e.clientY-rc.top,gy=gY();for(const m of mobs)if(m.al&&Math.abs(wx-m.x)<56&&Math.abs(wy-(gy-m.yo-54))<72){hr.tg={tp:"m",o:m};return SFX.atk();}for(const n of NP)if(Math.abs(wx-n[1])<64&&Math.abs(wy-(gy-n[2]-64))<88){hr.tg={tp:"n",o:n};return;}hr.tg={tp:"w",x:Math.max(55,Math.min(WW-55,wx))};});
+addEventListener("keydown",e=>{if(e.key=="Escape"){if(aM)closeM();else if(inB)fleeB();return;}if(inB||aM||pendingB)return;if(e.key=="ArrowLeft"||e.key=="a"||e.key=="A"){ky.l=1;hr.tg=null;}if(e.key=="ArrowRight"||e.key=="d"||e.key=="D"){ky.r=1;hr.tg=null;}if(e.key=="ArrowUp"||e.key=="w"||e.key=="W"||e.key==" "){e.preventDefault();doJmp();}if(/^(j|f|Enter)$/i.test(e.key))doAtk();if(/^[1-4]$/.test(e.key))castSkillSlot(Number(e.key)-1);});
 addEventListener("keyup",e=>{if(/ArrowLeft|[aA]/.test(e.key))ky.l=0;if(/ArrowRight|[dD]/.test(e.key))ky.r=0;});
 
 function upd(){
   const gy=gY();hr.aT=Math.max(0,hr.aT-.05);hr.lT=Math.max(0,hr.lT-.015);hr.bT=Math.max(0,hr.bT-.016);hr.sh=Math.max(0,hr.sh-.4);if(autoWait>0)autoWait--;
+  for(let i=vfx.length-1;i>=0;i--){vfx[i].t--;if(vfx[i].t<=0)vfx.splice(i,1);}
+  for(let i=ghosts.length-1;i>=0;i--){ghosts[i].t--;if(ghosts[i].t<=0)ghosts.splice(i,1);}
+  mobs.forEach(m=>{if(m.hitFlash>0)m.hitFlash--;if(m.stunT>0)m.stunT--;});
+  if(pendingB&&!inB&&!aM){
+    pendingB.wait--;
+    if(pendingB.wait<=0){const pb=pendingB;pendingB=null;openB(pb.qi,pb.x,pb.y);}
+    return;
+  }
   if(!inB&&!aM&&Q.length){
     let mv=jDir||(ky.r?1:ky.l?-1:0);
     if(!mv&&autoOn&&!autoWait&&!hr.tg){const m=mobs.find(x=>x.al);if(m)hr.tg={tp:"m",o:m};}
     if(hr.tg){const tx=hr.tg.tp=="w"?hr.tg.x:hr.tg.tp=="n"?hr.tg.o[1]:hr.tg.o.x,tyo=hr.tg.tp=="m"?hr.tg.o.yo:hr.tg.tp=="n"?hr.tg.o[2]:0,dx=tx-hr.x;if(Math.abs(dx)>18){mv=dx>0?1:-1;if(hr.tg.tp!="w"&&tyo>gy-hr.y+30&&Math.abs(dx)<120&&hr.g)doJmp();}else{const tg=hr.tg;hr.tg=null;if(tg.tp!="w")inter(tg);}}
-    if(dashT>0){dashT--;hr.vx=dashDir*11.5;hr.dr=dashDir;spP(hr.x,hr.y-20,"#38bdf8",1,1.6);}
+    if(dashT>0){dashT--;hr.vx=dashDir*11.5;hr.dr=dashDir;spP(hr.x,hr.y-20,"#38bdf8",1,1.6);if(dashT%3===0)pushGhost(hr.x,hr.y,dashDir,"#38bdf8",14);}
     else{hr.vx=mv*3.85;if(mv)hr.dr=mv;}
     const py=hr.y;hr.x=Math.max(50,Math.min(WW-50,hr.x+hr.vx));hr.vy+=.52;hr.y+=hr.vy;hr.g=0;
     if(hr.vy>=0)for(const p of PL){const y=gy-p[1];if(hr.x>=p[0]-8&&hr.x<=p[0]+p[2]+8&&py<=y+8&&hr.y>=y){hr.y=y;hr.vy=0;hr.g=1;}}
     if(hr.y>=gy){hr.y=gy;hr.vy=0;hr.g=1;}
-    if(dashT>0){for(const m of mobs){if(m.al&&Math.abs(m.x-hr.x)<42&&Math.abs((gy-m.yo)-hr.y)<52){dashT=0;openB(m.qi,m.x,gy-m.yo);break;}}}
+    if(dashT>0){for(const m of mobs){if(m.al&&Math.abs(m.x-hr.x)<42&&Math.abs((gy-m.yo)-hr.y)<52){dashT=0;m.hitFlash=14;openB(m.qi,m.x,gy-m.yo);break;}}}
     for(let i=projs.length-1;i>=0;i--){
-      const pr=projs[i];pr.x+=pr.vx;pr.ph+=.55;pr.y=pr.baseY+Math.sin(pr.ph)*16;pr.life--;
-      spP(pr.x,pr.y,"#38bdf8",2,1.2);
-      const hit=mobs.find(m=>m.al&&Math.abs(m.x-pr.x)<36&&Math.abs((gy-m.yo-24)-pr.y)<48);
-      if(hit){projs.splice(i,1);skillBuff.shred=Math.max(skillBuff.shred,0.20);skillBuff.shredName="正弦斬";spP(hit.x,gy-hit.yo-24,"#7dd3fc",16,3.8);openB(hit.qi,hit.x,gy-hit.yo);break;}
-      if(pr.life<=0||pr.x<40||pr.x>WW-40)projs.splice(i,1);
+      const pr=projs[i];
+      pr.x+=pr.vx;
+      if(pr.type==="sine_arrow"){pr.ph+=.55;pr.y=pr.baseY+Math.sin(pr.ph)*15;spP(pr.x,pr.y,"#5eead4",1,1.1);}
+      else{pr.y+=(pr.vy||0);if(pr.life%2===0)spP(pr.x,pr.y,pr.color||"#5eead4",1,0.9);}
+      pr.life--;
+      const hit=mobs.find(m=>m.al&&Math.abs(m.x-pr.x)<38&&Math.abs((gy-m.yo-36)-pr.y)<54);
+      if(hit){
+        projs.splice(i,1);
+        if(pr.shred>skillBuff.shred){skillBuff.shred=pr.shred;skillBuff.shredName=pr.shredName||"光波箭";}
+        hit.hitFlash=14;hit.stunT=30;
+        pushVfx({type:"impact_ring",x:hit.x,y:gy-hit.yo-36,color:pr.color||"#5eead4",t:16,dur:16});
+        spP(hit.x,gy-hit.yo-34,pr.color||"#7dd3fc",18,4.0);
+        renderBuffBar();
+        if(!pendingB)pendingB={qi:hit.qi,x:hit.x,y:gy-hit.yo,wait:14};
+        continue;
+      }
+      if(pr.life<=0||pr.x<40||pr.x>WW-40||pr.y<20||pr.y>VH)projs.splice(i,1);
     }
     mpRegenTick++;if(mpRegenTick>=120){mpRegenTick=0;if(r.mp<MAX_MP){r.mp=Math.min(MAX_MP,Math.round(r.mp+1));svR();rHud();}}
-    mobs.forEach(m=>{if(!m.al)return;m.x+=m.dr*m.spd;if(m.x<m.mn)m.dr=1;if(m.x>m.mx)m.dr=-1;});
+    mobs.forEach(m=>{if(!m.al||m.stunT>0)return;m.x+=m.dr*m.spd;if(m.x<m.mn)m.dr=1;if(m.x>m.mx)m.dr=-1;});
     renderSkillSlots(false);
     updAtkHint();
   }
@@ -509,7 +846,7 @@ function draw(){
     RpgRenderer.draw(cx,{
       VW,VH,WW,gy:gY(),cam,T,biomeKey,
       PL,NP,mobs,hr,r,jobInfo:getJT(r.job,r.level),skin:skinO(),
-      amb,pts,cns,dms
+      amb,pts,cns,dms,vfx,projs,ghosts,skillBuff
     });
   }
 }
@@ -520,7 +857,22 @@ function usePotion(){if(r.mp>=MAX_MP)return toast("💧 魔力已滿，無需使
 function addExp(a){const pl=r.level,pt=getJT(r.job,pl).t[1];r.exp+=a;let u=0;while(r.exp>=expNeed(r.level)){r.exp-=expNeed(r.level);r.level++;u++;}if(u){r.mp=MAX_MP;hr.lT=2.2;spP(hr.x,hr.y-30,"#fef08a",30,4.2);SFX.lv();const nt=getJT(r.job,r.level).t[1],mg=`Lv.${r.level}（MP 已回滿！）`+(r.job=="novice"&&pl<3&&r.level>=3?" 已可一轉！":nt!=pt?` 進階【${nt}】`:"");toast("🎉 升級 "+mg,3800);logM("升級",mg);}}
 function chkSch(si){Object.keys(SETS).forEach(k=>{if(r.claimedSchools[k])return;const a=qIds(k);if(a.length&&a.every(i=>mS.done[i])){r.claimedSchools[k]=1;if(!r.equippedTitle)r.equippedTitle=SETS[k]+" 制霸";if(!si){r.mesos+=500;addExp(200);SFX.chest();toast(`🏅 制霸【${SETS[k]}】！+500幣 +200EXP`);logM("制霸",SETS[k]);}}});}
 function tchStr(){rsD();if(r.lastActiveDate==TD)return;if(!r.lastActiveDate)r.streak=1;else if(r.lastActiveDate==twD(-1))r.streak++;else if(r.lastActiveDate==twD(-2)&&r.shields>0){r.shields--;r.streak++;toast(`🛡️ 護盾保住連續 ${r.streak} 天！`);}else r.streak=1;r.lastActiveDate=TD;if(r.streak>r.bestStreak)r.bestStreak=r.streak;}
-function cRew(md){const q=Q[cur],bs=isBoss(q),bn=!!r.bounties[cur],dn=!!mS.done[cur]&&!bn,p=petO();if(md=="escape")return{e:12,m:15,l:"情報"};if(dn)return{e:md=="solo"?28:18,m:md=="solo"?35:20,l:"溫故"};let e=bs?120:80,m=bs?150:95;if(md=="solo"){const k=fg.ht==0?1.45:fg.ht<=2?1.25:1.1;e=Math.round(e*k);m=Math.round(m*k);}else{e=Math.round(e*.85);m=Math.round(m*.85);}if(bn){e*=2;m*=2;}return{e:Math.round(e*(1+p[5])),m:Math.round(m*(1+p[6])),l:bn?"2×懸賞":bs?"Boss":"標準"};}
+function cRew(md){
+  const q=Q[cur],bs=isBoss(q),bn=!!r.bounties[cur],dn=!!mS.done[cur]&&!bn,p=petO();
+  if(md=="escape")return{e:12,m:15+(fg.escapeMesoBonus||0),l:"情報"};
+  let e,m,l;
+  if(dn){e=md=="solo"?28:18;m=md=="solo"?35:20;l="溫故";}
+  else{
+    e=bs?120:80;m=bs?150:95;
+    if(md=="solo"){const k=fg.ht==0?1.45:fg.ht<=2?1.25:1.1;e=Math.round(e*k);m=Math.round(m*k);}
+    else{e=Math.round(e*.85);m=Math.round(m*.85);}
+    if(bn){e*=2;m*=2;}
+    l=bn?"2×懸賞":bs?"Boss":"標準";
+  }
+  const em=(fg.expMul||1)*(md=="solo"?1+(fg.critBonus||0):1);
+  const mm=((fg.mesoMul||1)+(md=="solo"?(fg.soloMesoBonus||0):0))*(md=="solo"?1+(fg.critBonus||0):1);
+  return{e:Math.round(e*(1+p[5])*em),m:Math.round(m*(1+p[6])*mm),l};
+}
 const mkD=(cr,ul)=>{const cp=cpOf(r),p=petO(),n=Math.min(5,2+Math.floor(r.starForce/5)+(ul?1:0)),a=[];for(let i=0;i<n;i++)a.push(Math.round(cp*4.2*(cr?1.85+p[7]:1)*(ul?1.35:.72)*(.88+Math.random()*.24)));return a;};
 function rHud(){
   const {t}=getJT(r.job,r.level),nd=expNeed(r.level),pc=Math.min(100,Math.round(r.exp/nd*100));
@@ -535,47 +887,64 @@ function rHud(){
   const qc=clm();$("dotQuest").hidden=!qc;$("dotQuest").textContent=qc;
   const ca=r.job=="novice"&&r.level>=3,cs=r.starForce<20&&r.mesos>=starInf(r.starForce).c;$("dotUpgrade").hidden=!(ca||cs);$("dotUpgrade").textContent=ca?"轉":"!";
   $("dotSkill").hidden=!hasLearnReady();
+  renderBuffBar();
   renderSkillSlots(true);
 }
 function openB(i,wx=hr.x+90,wy=hr.y,mentorBonus=0){
   cur=i;const q=Q[cur];vs=q.set;const mf=monFor(q,cur),mhp=isBoss(q)?150:100,sv=mS.open[cur]||0;
   let st=(r.bounties[cur]||mS.done[cur]||sv>=5)?0:sv;
   let hp=Math.max(15,Math.round(mhp*(1-st*.16)));
-  const notes=[];
-  if(skillBuff.shred>0){hp=Math.max(10,Math.round(hp*(1-skillBuff.shred)));notes.push(`⚔️ ${skillBuff.shredName}先手削血 -${Math.round(skillBuff.shred*100)}%`);skillBuff.shred=0;skillBuff.shredName="";}
-  if(skillBuff.freeStep){if(st<1)st=1;notes.push("⚡ 庫侖斥力免費展開第 1 步");skillBuff.freeStep=0;}
-  const expMul=skillBuff.expMul||1,mesoMul=skillBuff.mesoMul||1;
-  if(expMul>1){notes.push("🌀 熵減術 +12% EXP");skillBuff.expMul=1;}
-  if(mesoMul>1){notes.push("🧲 勞倫茲爆（爆擊 +20% 楓幣）");skillBuff.mesoMul=1;}
-  fg={qIdx:cur,os:st,ht:0,hp,mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf,mentorBonus:mentorBonus?1:0,expMul,mesoMul};
+  const sb=skillBuff;skillBuff=defSkillBuff();renderBuffBar();
+  const tags=getBuffTags(sb);
+  if(sb.shred>0)hp=Math.max(10,Math.round(hp*(1-sb.shred)));
+  if(sb.freeStep>0&&st<sb.freeStep)st=Math.min(4,sb.freeStep);
+  fg={qIdx:cur,os:st,ht:0,hp,mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf,mentorBonus:mentorBonus?1:0,
+    shred:sb.shred||0,shredName:sb.shredName||"",freeStep:sb.freeStep||0,
+    expMul:sb.expMul||1,mesoMul:sb.mesoMul||1,soloMesoBonus:sb.soloMesoBonus||0,
+    critBonus:sb.critBonus||0,stepMpBonus:sb.stepMpBonus||0,stepHpBonus:sb.stepHpBonus||0,
+    ultDiscount:sb.ultDiscount||0,escapeMesoBonus:sb.escapeMesoBonus||0,tags};
   inB=1;$("battleBg").hidden=0;if(tmr)clearInterval(tmr);
   tmr=setInterval(()=>{if(inB&&!fg.res){fg.sec++;$("qTimer").textContent=`⏱️ ${String(Math.floor(fg.sec/60)).padStart(2,"0")}:${String(fg.sec%60).padStart(2,"0")}`;}},1000);
-  $("qTimer").textContent="⏱️ 00:00";rBat();if(notes.length){showCallout(notes[0],"#7dd3fc");toast(notes.join("｜"),3400);}logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）${mentorBonus?"［導師特訓］":""}`);
+  $("qTimer").textContent="⏱️ 00:00";rBat();
+  if(sb.shred>0)pulseVs("hit","lunge","skill-flash");
+  if(tags.length){showCallout(sb.shred>0&&sb.shredName?`⚔️ ${sb.shredName} -${Math.round(sb.shred*100)}% HP`:tags[0],"#7dd3fc");toast(tags.join("｜"),3400);}
+  logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）${mentorBonus?"［導師特訓］":""}`);
 }
-function fleeB(){inB=0;$("battleBg").hidden=1;if(tmr)clearInterval(tmr);if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;autoWait=95;}spawnM();rHud();lastHintKey="";updAtkHint();}
-const pulseVs=(...cs)=>{const v=$("vsStage");if(!v)return;v.classList.remove("hit","lunge");void v.offsetWidth;v.classList.add(...cs);};
+function fleeB(){pendingB=null;inB=0;$("battleBg").hidden=1;if(tmr)clearInterval(tmr);if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;autoWait=95;}spawnM();rHud();lastHintKey="";updAtkHint();}
+const pulseVs=(...cs)=>{const v=$("vsStage");if(!v)return;v.classList.remove("hit","lunge","skill-flash");void v.offsetWidth;v.classList.add(...cs);};
 function showCallout(msg,color="#fde047"){const el=$("vsCallout");if(!el)return;el.textContent=msg;el.style.borderColor=color;el.style.color=color;el.classList.remove("show");void el.offsetWidth;el.classList.add("show");if(coTmr)clearTimeout(coTmr);coTmr=setTimeout(()=>el.classList.remove("show"),1350);}
 function syncBattleBars(){
   const {t}=getJT(r.job,r.level),mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
+  const uc=ultCost(),sMp=STEP_MP+(fg.stepMpBonus||0);
   $("bHpFill").style.width=Math.max(0,Math.round(fg.hp/fg.mhp*100))+"%";$("bHpText").textContent=`${fg.hp}/${fg.mhp}`;
   $("bMpFill").style.width=Math.round(mp/MAX_MP*100)+"%";$("bMpText").textContent=`${mp}/${MAX_MP}`;
+  const notch=$("bMpNotch");if(notch){notch.style.left=uc+"%";notch.title=`施放大招門檻 ${uc} MP`;}
   $("bHeroMeta").textContent=`${t[1]} Lv.${r.level} ★${r.starForce}｜🪙${r.mesos.toLocaleString()}`;
-  const canUlt=!fg.rev&&mp>=ULT_MP;
+  const um=$("bUltMeta");if(um)um.textContent=`大招需 ${uc} MP・展開步驟 +${sMp} MP`;
+  const br=$("bBuffRow");
+  if(br){
+    const bt=fg.tags||[];
+    br.hidden=!bt.length;
+    br.innerHTML=bt.map(x=>`<span class="b-buff">${esc(x)}</span>`).join("");
+  }
+  const canUlt=!fg.rev&&mp>=uc;
   $("bStageUlt").disabled=!canUlt;
-  $("bStageUlt").textContent=fg.rev?"✓ 已揭曉答案":canUlt?`⚡ ${t[2]} (-${ULT_MP} MP)`:`💧 魔力不足 (${mp}/${ULT_MP})`;
+  $("bStageUlt").textContent=fg.rev?"✓ 已揭曉答案":canUlt?`⚡ ${t[2]} (-${uc} MP)`:`💧 魔力不足 (${mp}/${uc})`;
   $("bStagePot").disabled=mp>=MAX_MP||r.mesos<POT_COST;
   $("bStagePot").textContent=mp>=MAX_MP?"🧪 魔力已滿":`🧪 藥水回滿 (${POT_COST}幣)`;
 }
 function castUlt(){
   if(fg.rev)return;
-  if((Number.isFinite(r.mp)?r.mp:0)<ULT_MP){toast(`💧 魔力不足（${r.mp}/${ULT_MP} MP）！展開步驟、找試煉導師練習或喝藥水可回魔。`);showCallout(`💧 需 ${ULT_MP} MP（目前 ${r.mp}）`,"#f87171");return;}
+  const uc=ultCost();
+  if((Number.isFinite(r.mp)?r.mp:0)<uc){toast(`💧 魔力不足（${r.mp}/${uc} MP）！展開步驟、找試煉導師練習或喝藥水可回魔。`);showCallout(`💧 需 ${uc} MP（目前 ${r.mp}）`,"#f87171");return;}
   const {t}=getJT(r.job,r.level);
-  r.mp=Math.max(0,r.mp-ULT_MP);fg.rev=1;fg.hp=1;mS.ans[cur]=true;svM();svR();
-  SFX.ult();logM("大招",`${t[2]}（-${ULT_MP} MP）`);showCallout(`⚡ ${t[2]} -${ULT_MP} MP！`,"#fde047");
+  r.mp=Math.max(0,r.mp-uc);fg.rev=1;fg.hp=1;mS.ans[cur]=true;svM();svR();
+  SFX.ult();logM("大招",`${t[2]}（-${uc} MP）`);showCallout(`⚡ ${t[2]} -${uc} MP！`,"#fde047");
   rBat();rHud();pulseVs("hit","lunge");
 }
 function rBat(){
   const q=Q[cur],{t}=getJT(r.job,r.level),mf=fg.m||monFor(q,cur),mp=Math.max(0,Math.min(MAX_MP,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP)));
+  const uc=ultCost(),sMp=STEP_MP+(fg.stepMpBonus||0),sDmg=0.16+(fg.stepHpBonus||0);
   if(window.RpgRenderer){
     const sIdx=Math.max(0,Object.keys(SETS).indexOf(vs)),bk=RpgRenderer.getBiomeKey(vs,sIdx);
     $("vsStage").style.backgroundImage=`url('${RpgRenderer.getBiomeSrc(bk)}')`;
@@ -590,23 +959,23 @@ function rBat(){
   $("qTitle").textContent=q.title;$("qStem").innerHTML=q.stem;$("qFig").hidden=!q.img;if(q.img)$("qImg").src=q.img;else $("qImg").removeAttribute("src");$("qFig").classList.remove("zm");$("stemWrap").classList.toggle("pl",!q.img);$("stemWrap").open=!q.img;ty($("qStem"));
   $("ultBar").hidden=!!fg.rev;
   if(!fg.rev){
-    const ok=mp>=ULT_MP;
-    $("ultTitle").textContent=ok?`耗費 ${ULT_MP} MP 施放大招秒殺！`:`💧 魔力不足（目前 ${mp}/${MAX_MP}，需 ${ULT_MP} MP）`;
+    const ok=mp>=uc;
+    $("ultTitle").textContent=ok?`耗費 ${uc} MP 施放大招秒殺！`:`💧 魔力不足（目前 ${mp}/${MAX_MP}，需 ${uc} MP）`;
     $("ultBtn").disabled=!ok;
-    $("ultBtn").textContent=ok?`⚡ ${t[2]}（-${ULT_MP} MP）`:`💧 魔力不足（需 ${ULT_MP} MP）`;
-    $("ultHint").textContent=ok?`倍率：${fg.ht==0?"1.45×無傷":fg.ht<=2?"1.25×少提示":"1.1×"}｜目前魔力 ${mp}/${MAX_MP}`:`展開下方步驟每步 +${STEP_MP} MP、找試煉導師練習 +20 MP、或點左側喝藥水（${POT_COST} 幣）`;
+    $("ultBtn").textContent=ok?`⚡ ${t[2]}（-${uc} MP）`:`💧 魔力不足（需 ${uc} MP）`;
+    $("ultHint").textContent=ok?`倍率：${fg.ht==0?"1.45×無傷":fg.ht<=2?"1.25×少提示":"1.1×"}｜目前魔力 ${mp}/${MAX_MP}`:`展開下方步驟每步 +${sMp} MP、找試煉導師練習 +20 MP、或點左側喝藥水（${POT_COST} 幣）`;
   }
   const bx=$("parts"),n=fg.os;bx.innerHTML="";
-  q.parts.forEach((h,i)=>{const sk=t[3][i]||LABELS[i][0],e=document.createElement("div");e.className="pt"+(i<n?" on":"");e.innerHTML=`<div class="nm">${i+1}</div><div class="pb"><div class="pr"><b>${esc(LABELS[i][0])}</b><span class="sc">⚔️${esc(sk)}</span></div><div class="pp">${esc(LABELS[i][1])}</div></div>`;const bd=e.querySelector(".pb");if(i<n){const c=document.createElement("div");c.className="pc";c.innerHTML=h;bd.appendChild(c);}else{const bt=document.createElement("button");bt.className="rv";bt.textContent=i==n?`發動「${sk}」展開第${i+1}步（+${STEP_MP} MP）`:`先完成第${i}步`;bt.disabled=i!=n;bt.onclick=()=>{fg.os=i+1;mS.open[cur]=Math.max(mS.open[cur]||0,i+1);svM();fg.ht++;fg.hp=Math.max(10,Math.round(fg.mhp*(1-(i+1)*.16)));addMp(STEP_MP);SFX.atk();showCallout(`⚔️ ${sk}（+${STEP_MP} MP）`,"#7dd3fc");rBat();rHud();pulseVs("hit","lunge");};bd.appendChild(bt);}bx.appendChild(e);});ty(bx);
-  if(!fg.rev){$("ansText").hidden=1;$("judgeGrid").hidden=1;$("resultBox").hidden=1;$("ansHint").hidden=0;$("showAnsBtn").hidden=0;$("ansHint").textContent=n>=5?"已破防！揭曉答案結算。":`展開 5 步（共 +${(5-n)*STEP_MP} MP），或消耗 ${ULT_MP} MP 施放大招直接對答案。`;$("showAnsBtn").disabled=n<5;}
-  else{$("ansText").hidden=0;$("ansText").innerHTML=q.ans;ty($("ansText"));$("ansHint").hidden=1;$("showAnsBtn").hidden=1;if(fg.res){$("judgeGrid").hidden=1;$("resultBox").hidden=0;$("resultBox").classList.toggle("es",fg.res=="escape");$("resultText").innerHTML=fg.sum;}else{$("resultBox").hidden=1;$("judgeGrid").hidden=0;const a=cRew("solo"),b=cRew("assist"),c=cRew("escape");$("soloPreview").textContent=`+${a.e}EXP +${a.m}幣 +25MP`;$("assistPreview").textContent=`+${b.e}EXP +${b.m}幣 +15MP`;$("escapePreview").textContent=`+${c.e}EXP +5MP・2×懸賞`;}}
+  q.parts.forEach((h,i)=>{const sk=t[3][i]||LABELS[i][0],e=document.createElement("div");e.className="pt"+(i<n?" on":"");e.innerHTML=`<div class="nm">${i+1}</div><div class="pb"><div class="pr"><b>${esc(LABELS[i][0])}</b><span class="sc">⚔️${esc(sk)}</span></div><div class="pp">${esc(LABELS[i][1])}</div></div>`;const bd=e.querySelector(".pb");if(i<n){const c=document.createElement("div");c.className="pc";c.innerHTML=h;bd.appendChild(c);}else{const bt=document.createElement("button");bt.className="rv";bt.textContent=i==n?`發動「${sk}」展開第${i+1}步（+${sMp} MP）`:`先完成第${i}步`;bt.disabled=i!=n;bt.onclick=()=>{fg.os=i+1;mS.open[cur]=Math.max(mS.open[cur]||0,i+1);svM();fg.ht++;fg.hp=Math.max(10,fg.hp-Math.round(fg.mhp*sDmg));addMp(sMp);SFX.atk();showCallout(`⚔️ ${sk}（+${sMp} MP）`,"#7dd3fc");rBat();rHud();pulseVs("hit","lunge");};bd.appendChild(bt);}bx.appendChild(e);});ty(bx);
+  if(!fg.rev){$("ansText").hidden=1;$("judgeGrid").hidden=1;$("resultBox").hidden=1;$("ansHint").hidden=0;$("showAnsBtn").hidden=0;$("ansHint").textContent=n>=5?"已破防！揭曉答案結算。":`展開 5 步（共 +${(5-n)*sMp} MP），或消耗 ${uc} MP 施放大招直接對答案。`;$("showAnsBtn").disabled=n<5;}
+  else{$("ansText").hidden=0;$("ansText").innerHTML=q.ans;ty($("ansText"));$("ansHint").hidden=1;$("showAnsBtn").hidden=1;if(fg.res){$("judgeGrid").hidden=1;$("resultBox").hidden=0;$("resultBox").classList.toggle("es",fg.res=="escape");$("resultText").innerHTML=fg.sum;}else{$("resultBox").hidden=1;$("judgeGrid").hidden=0;const a=cRew("solo"),b=cRew("assist"),c=cRew("escape");$("soloPreview").textContent=`+${a.e}EXP +${a.m}幣 +25MP`;$("assistPreview").textContent=`+${b.e}EXP +${b.m}幣 +15MP`;$("escapePreview").textContent=`+${c.e}EXP +${c.m}幣 +5MP・2×懸賞`;}}
 }
 function resF(md){
   if(fg.res)return;rsD();const {t}=getJT(r.job,r.level),rw=cRew(md),wb=!!r.bounties[cur];fg.res=md;
   if(md=="escape"){r.bounties[cur]={at:TD};r.mesos+=rw.m;addMp(5);addExp(rw.e);fg.os=5;mS.open[cur]=5;mS.ans[cur]=true;svM();svR();SFX.esc();pFx={x:fg.wx,y:fg.wy,sk:"怪物逃進懸賞！",e:1};fg.sum=`<b>🎯 已列入懸賞清單！</b>+${rw.e}EXP +${rw.m}幣 +5MP，日後復仇 2× 獎勵！`;logM("懸賞",Q[cur].no);rBat();return rHud();}
   const sl=md=="solo",mpGain=(sl?25:15)+(fg.mentorBonus?25:0),mbM=fg.mentorBonus?60:0;
-  const eGain=Math.round(rw.e*(fg.expMul||1));
-  const mGain=Math.round((rw.m+mbM)*(sl?(fg.mesoMul||1):1));
+  const eGain=rw.e;
+  const mGain=rw.m+mbM;
   fg.os=5;fg.hp=0;mS.done[cur]=true;mS.open[cur]=5;mS.ans[cur]=true;svM();tchStr();r.mesos+=mGain;r.totalKills++;if(sl){r.totalSoloKills++;r.soloSolved[cur]=1;r.daily.soloCount++;}r.daily.anyKills++;if(cur==TODAY)r.daily.dailySolved=1;if(wb){delete r.bounties[cur];r.daily.bountyKills++;}
   addMp(mpGain);if(sl)SFX.crit();setTimeout(SFX.kill,110);setTimeout(SFX.coin,220);pFx={x:fg.wx,y:fg.wy,sk:sl?`${t[2]}・爆擊！`:`${t[3][3]}・擊殺！`,d:mkD(sl,sl),c:sl?1:0,k:1};
   addExp(eGain);chkSch(0);svR();logM("勝利",`${SETS[Q[cur].set]} ${Q[cur].no} +${eGain}EXP +${mGain}幣 +${mpGain}MP`);fg.sum=`<b>${sl?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯2×懸賞！）":""}${fg.mentorBonus?"（🎓導師特訓 +60幣 +25MP！）":""}</b>+${eGain}EXP +${mGain}幣 +${mpGain}MP，已同步主站！`;showCallout(`🏆 勝利！+${mGain}幣 +${mpGain}MP`,"#4ade80");if(clm()>0)toast("📜 每日任務可領獎！");rBat();rHud();
@@ -618,26 +987,48 @@ function rMod(){
   if(!aM)return;const mt=$("modalTitle"),bd=$("modalBody");bd.innerHTML="";
   if(aM=="skill"){
     ensureSkills();
-    mt.textContent="✨ 技能";
+    const curJob=JOBS[r.job]||JOBS.novice;
+    mt.textContent=`✨ 技能｜${curJob.b} ${curJob.n}`;
     const note=document.createElement("div");note.className="sk-note";
-    note.textContent="右手四格只放技能。先點某一格，再點已學會的技能裝上去。攻擊鍵固定是普攻，跳躍固定在旁邊。";
+    note.textContent="右手四格放置主動技能（共通 2 招＋當前職業專屬 3 招）。花 400 幣轉職時，已學與已升級的他職技能會永久保留紀錄，轉回該職業即可直接使用！";
     bd.appendChild(note);
+
+    const tabs=document.createElement("div");tabs.className="sts";
+    [["cur",`${curJob.b} 當前可用`],["all","📚 全職業總覽"]].forEach(([id,lb])=>{
+      const b=document.createElement("button");b.type="button";b.className="sb"+(skTab===id?" on":"");b.textContent=lb;
+      b.onclick=()=>{skTab=id;rMod();};tabs.appendChild(b);
+    });
+    bd.appendChild(tabs);
+
     const sg=document.createElement("div");sg.className="sk-slots-grid";
     for(let i=0;i<4;i++){
       const sid=r.skillSlots[i],s=sid&&r.skills[sid]?skillById(sid):null;
       const b=document.createElement("button");b.type="button";b.className="sk-sel-btn"+(selSlot===i?" active":"");
-      b.innerHTML=`<b>${i+1}</b><span>${s?esc(s.n):"空"}</span>`;
+      b.innerHTML=`<b>${i+1}</b><span>${s?`${esc(s.ch)}・${esc(s.n)}`:"空"}</span>`;
       b.onclick=()=>{selSlot=i;rMod();};
       sg.appendChild(b);
     }
     bd.appendChild(sg);
-    const list=document.createElement("div");list.className="sk-list";
-    SKILLS.forEach(s=>{
+
+    const mkCard=(s,readOnly)=>{
       const lv=r.skills[s.id]||0,learned=lv>0,st=skillStats(s,lv||1);
-      const isInSel=r.skillSlots[selSlot]===s.id;
+      const isInSel=!readOnly&&r.skillSlots[selSlot]===s.id;
       const card=document.createElement("div");card.className="sk-card"+(learned?" learned":"");
+      const jobObj=s.job==="common"?null:(JOBS[s.job]||null);
+      let badgeHtml="";
+      if(readOnly){
+        badgeHtml=learned
+          ?`<span class="sk-tag keep">💾 已永久保留 Lv.${lv}</span>`
+          :`<span class="sk-tag lock">需轉職【${esc(jobObj?jobObj.n:s.job)}】</span>`;
+      }else if(s.job==="common"){
+        badgeHtml=`<span class="sk-tag">共通</span>`;
+      }else{
+        badgeHtml=`<span class="sk-tag keep">${esc(jobObj?jobObj.b:"")}專屬</span>`;
+      }
       let topBtnTxt="",topDisabled=false,topCls="pri";
-      if(!learned){
+      if(readOnly){
+        topBtnTxt=learned?`保留 Lv.${lv}`:"他職專屬";topDisabled=true;topCls="";
+      }else if(!learned){
         topBtnTxt=s.cost>0?`學習 Lv.${s.req} (${s.cost}幣)`:`學習 Lv.${s.req}`;
         topDisabled=r.level<s.req||r.mesos<s.cost;
       }else if(lv>=5){
@@ -647,43 +1038,82 @@ function rMod(){
         topBtnTxt=`升級 Lv.${up.req} (${up.cost}幣)`;
         topDisabled=r.level<up.req||r.mesos<up.cost;
       }
+      const eqDisabled=readOnly||!learned;
+      const eqTxt=readOnly?"轉職後可用":(isInSel?`✓ 卸下第 ${selSlot+1} 格`:`裝到第 ${selSlot+1} 格`);
       card.innerHTML=`
+        <div class="sk-icon" data-job="${esc(s.job)}">${esc(s.ch)}</div>
         <div class="sk-card-info">
-          <div class="sk-card-head"><strong>${esc(s.n)}</strong><span style="font-size:12px;color:${learned?"var(--ac)":"var(--mu)"};font-weight:700">${learned?`Lv.${lv}`:"未學"}</span></div>
+          <div class="sk-card-head"><strong>${esc(s.n)}</strong><span style="font-size:12px;color:${learned?"var(--ac)":"var(--mu)"};font-weight:700">${learned?`Lv.${lv}`:"未學"}</span>${badgeHtml}</div>
           <div class="sk-card-meta">MP ${s.mp} · 冷卻 ${st.cd}s · 威力 ${st.pow.toFixed(2)}</div>
-          <div class="sk-card-desc">${esc(s.d)}</div>
+          <div class="sk-card-desc">${esc(skillDesc(s,lv||1))}</div>
         </div>
         <div class="sk-card-acts">
           <button type="button" data-act="up" class="${topCls}" ${topDisabled?"disabled":""}>${topBtnTxt}</button>
-          <button type="button" data-act="eq" class="${isInSel?"eq":""}" ${!learned?"disabled":""}>${isInSel?`✓ 卸下第 ${selSlot+1} 格`:`裝到第 ${selSlot+1} 格`}</button>
+          <button type="button" data-act="eq" class="${isInSel?"eq":""}" ${eqDisabled?"disabled":""}>${eqTxt}</button>
         </div>
       `;
-      card.querySelector('[data-act="up"]').onclick=()=>{
-        if(!learned){
-          if(r.level<s.req||r.mesos<s.cost)return;
-          r.mesos-=s.cost;r.skills[s.id]=1;
-          SFX.ok();toast(`✨ 學會【${s.n}】Lv.1！`);logM("技能",`學會【${s.n}】`);
-        }else if(lv<5){
-          const up=skillUpReq(s,lv);
-          if(r.level<up.req||r.mesos<up.cost)return;
-          r.mesos-=up.cost;r.skills[s.id]=lv+1;
-          SFX.ok();toast(`⬆️【${s.n}】升級至 Lv.${lv+1}！`);logM("技能",`${s.n} Lv.${lv+1}`);
-        }
-        svR();rHud();rMod();
-      };
-      card.querySelector('[data-act="eq"]').onclick=()=>{
-        if(!learned)return;
-        if(isInSel){r.skillSlots[selSlot]=null;toast(`已卸下第 ${selSlot+1} 格`);}
-        else{
-          for(let k=0;k<4;k++){if(r.skillSlots[k]===s.id)r.skillSlots[k]=null;}
-          r.skillSlots[selSlot]=s.id;
-          SFX.coin();toast(`✅ 已將【${s.n}】裝到第 ${selSlot+1} 格`);
-        }
-        svR();rHud();rMod();
-      };
-      list.appendChild(card);
-    });
-    bd.appendChild(list);
+      if(!readOnly){
+        card.querySelector('[data-act="up"]').onclick=()=>{
+          if(!learned){
+            if(r.level<s.req||r.mesos<s.cost)return;
+            r.mesos-=s.cost;r.skills[s.id]=1;
+            SFX.ok();toast(`✨ 學會【${s.n}】Lv.1！`);logM("技能",`學會【${s.n}】`);
+          }else if(lv<5){
+            const up=skillUpReq(s,lv);
+            if(r.level<up.req||r.mesos<up.cost)return;
+            r.mesos-=up.cost;r.skills[s.id]=lv+1;
+            SFX.ok();toast(`⬆️【${s.n}】升級至 Lv.${lv+1}！`);logM("技能",`${s.n} Lv.${lv+1}`);
+          }
+          svR();rHud();rMod();
+        };
+        card.querySelector('[data-act="eq"]').onclick=()=>{
+          if(!learned)return;
+          if(isInSel){r.skillSlots[selSlot]=null;toast(`已卸下第 ${selSlot+1} 格`);}
+          else{
+            for(let k=0;k<4;k++){if(r.skillSlots[k]===s.id)r.skillSlots[k]=null;}
+            r.skillSlots[selSlot]=s.id;
+            SFX.coin();toast(`✅ 已將【${s.n}】裝到第 ${selSlot+1} 格`);
+          }
+          r.jobSkillSlots[r.job]=[...r.skillSlots];
+          svR();rHud();rMod();
+        };
+      }
+      return card;
+    };
+
+    const appendSec=(title,meta,items,readOnly)=>{
+      const hd=document.createElement("div");hd.className="sk-sec-hd";
+      hd.innerHTML=`<span>${title}</span><small>${meta}</small>`;
+      bd.appendChild(hd);
+      const list=document.createElement("div");list.className="sk-list";
+      items.forEach(s=>list.appendChild(mkCard(s,readOnly)));
+      bd.appendChild(list);
+    };
+
+    if(skTab==="cur"){
+      const commons=SKILLS.filter(s=>s.job==="common");
+      appendSec("🌐 共通基礎技（全職業可用・2 招）",`${commons.filter(s=>r.skills[s.id]>0).length}/2 已學`,commons,false);
+      if(r.job==="novice"){
+        const hd=document.createElement("div");hd.className="sk-sec-hd";
+        hd.innerHTML=`<span>🌟 職業專屬主動技（3 招）</span><small>Lv.3 一轉解鎖</small>`;
+        bd.appendChild(hd);
+        const box=document.createElement("div");box.className="sk-empty-box";
+        box.innerHTML=`<span>目前為物理初心者，Lv.3 一轉後可依學門解鎖 <b>3 招專屬主動技</b>（力學／電磁／光波／量子）。</span><div style="display:flex;gap:6px;flex-wrap:wrap">${r.level>=3?`<button class="bu" id="skGoJob" type="button">🌟 前往一轉</button>`:""}<button class="ma p" id="skSeeAll" type="button">預覽全部職業</button></div>`;
+        const goJob=box.querySelector("#skGoJob");if(goJob)goJob.onclick=()=>{uT="job";openM("upgrade");};
+        box.querySelector("#skSeeAll").onclick=()=>{skTab="all";rMod();};
+        bd.appendChild(box);
+      }else{
+        const prog=jobSkillProgress(r.job);
+        appendSec(`${curJob.b} ${curJob.n}專屬主動技（3 招）`,`${prog.learned}/${prog.total} 已學`,prog.list,false);
+      }
+    }else{
+      const commons=SKILLS.filter(s=>s.job==="common");
+      appendSec("🌐 共通基礎技（全職業可用・2 招）",`${commons.filter(s=>r.skills[s.id]>0).length}/2 已學`,commons,false);
+      ["warrior","mage","archer","thief"].forEach(jid=>{
+        const j=JOBS[jid],prog=jobSkillProgress(jid),isCur=r.job===jid;
+        appendSec(`${j.b} ${j.n}${isCur?"（目前職業）":""}`,`${prog.learned}/${prog.total} 已學`,prog.list,!isCur);
+      });
+    }
   }else if(aM=="map"){
     mt.textContent=`🗺️ 世界地圖（${Object.keys(SETS).length}校・${Q.length}題）`;const g=document.createElement("div");g.className="g2";
     Object.keys(SETS).forEach((k,i)=>{const a=qIds(k),dn=a.filter(x=>mS.done[x]).length,pc=a.length?Math.round(dn/a.length*100):0,cl=!!r.claimedSchools[k],tt=SETS[k]+" 制霸",eq=r.equippedTitle==tt,c=document.createElement("div");c.className="ic"+(cl?" eq":"");c.innerHTML=`<h4><span>${esc(SETS[k])}</span><span>${dn}/${a.length}</span></h4><p>${esc(bioFor(k,i)[0])}</p><div class="mp"><i style="width:${pc}%"></i></div><div style="display:flex;gap:5px"><button class="ma p" data-g="1">${k==vs?"本地圖":"傳送"}</button>${cl?`<button class="ma" data-t="1">${eq?"🏅配戴中":"戴稱號"}</button>`:""}</div>`;c.querySelector("[data-g]").onclick=()=>{vs=k;spawnM();closeM();toast(`🌀 傳送至【${SETS[k]}】`);};const tb=c.querySelector("[data-t]");if(tb)tb.onclick=()=>{r.equippedTitle=eq?"":tt;svR();rMod();};g.appendChild(c);});bd.appendChild(g);
@@ -713,7 +1143,7 @@ function rMod(){
     }else if(uT=="pet"){
       const g=document.createElement("div");g.className="g2";PETS.forEach(p=>{const ow=r.ownedPets.includes(p[0]),eq=r.pet==p[0],c=document.createElement("div");c.className="ic"+(eq?" eq":"");c.innerHTML=`<h4><span>${p[3]} ${p[1]}</span><span>${ow?(eq?"跟隨":"擁有"):`🪙${p[2]}`}</span></h4><p style="color:var(--ac);font-weight:700">${p[4]}</p><button class="ma ${eq?"":"p"}" ${!ow&&r.mesos<p[2]?"disabled":""}>${eq?"✓跟隨中":ow?"出戰":"領養"}</button>`;c.querySelector("button").onclick=()=>{if(eq)return;if(!ow){if(r.mesos<p[2])return;r.mesos-=p[2];r.ownedPets.push(p[0]);SFX.chest();}r.pet=p[0];svR();rHud();rMod();};g.appendChild(c);});bd.appendChild(g);
     }else{
-      const g=document.createElement("div");g.className="g2";["warrior","mage","archer","thief"].forEach(id=>{const j=JOBS[id],isC=r.job==id,cs=r.job=="novice"?0:400,lk=r.level<3,c=document.createElement("div");c.className="ic"+(isC?" eq":"");c.innerHTML=`<h4><span>${j.b} ${j.n}</span><span>${j.dm}</span></h4><p>${j.t.map(x=>x[1]).join("→")}</p><button class="ma ${isC?"":"p"}" ${lk||isC||r.mesos<cs?"disabled":""}>${isC?"✓目前職業":lk?"需Lv.3":cs?`轉職(${cs}幣)`:"🌟免費一轉"}</button>`;c.querySelector("button").onclick=()=>{if(lk||isC||r.mesos<cs)return;r.mesos-=cs;r.job=id;svR();hr.lT=2;SFX.lv();toast(`🌟 轉職【${getJT(id,r.level).t[1]}】！`);rHud();rMod();};g.appendChild(c);});bd.appendChild(g);
+      const g=document.createElement("div");g.className="g2";["warrior","mage","archer","thief"].forEach(id=>{const j=JOBS[id],isC=r.job==id,cs=r.job=="novice"?0:400,lk=r.level<3,jp=jobSkillProgress(id),c=document.createElement("div");c.className="ic"+(isC?" eq":"");c.innerHTML=`<h4><span>${j.b} ${j.n}</span><span>${j.dm}</span></h4><p>${j.t.map(x=>x[1]).join("→")}</p><p style="color:var(--ac);font-weight:700">主動技：${jp.list.map(x=>x.n).join("・")}${jp.learned>0?`（已保留 ${jp.learned}/${jp.total} 招）`:""}</p><button class="ma ${isC?"":"p"}" ${lk||isC||r.mesos<cs?"disabled":""}>${isC?"✓目前職業":lk?"需Lv.3":cs?`轉職(${cs}幣)`:"🌟免費一轉"}</button>`;c.querySelector("button").onclick=()=>{if(lk||isC||r.mesos<cs)return;r.mesos-=cs;switchJob(id);};g.appendChild(c);});bd.appendChild(g);
     }
   }else if(aM=="quest"){
     rsD();const d=r.daily,hb=Object.keys(r.bounties).length>0;mt.textContent=qT=="practice"?"🎓 試煉導師・練習賺錢與回魔":`📜 每日任務（${TD}）`;
