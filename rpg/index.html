@@ -53,8 +53,42 @@ button,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{d
 .sk-a .hk{position:absolute;top:-4px;right:-4px;font:900 10px var(--mn);font-style:normal;background:#0f172a;color:#fde047;border:1.5px solid #fde047;border-radius:99px;width:20px;height:20px;display:grid;place-items:center;line-height:1}
 @keyframes atkPulse{0%,100%{box-shadow:0 0 0 3px #4ade8044,0 0 18px #f59e0b88}50%{box-shadow:0 0 0 7px #4ade8022,0 0 26px #fde047cc}}
 .sk-j{right:92px;bottom:6px;width:52px;height:52px;background:#0e7490d1;border-color:#67e8f9;font-size:18px}
-.sk-q{width:46px;height:46px;font-size:16px}
-.q1{right:6px;bottom:96px;background:#b45309db;border-color:#fde047}.q2{right:60px;bottom:106px;background:#991b1bdb;border-color:#fda4af}.q3{right:112px;bottom:88px;background:#4f46e5db;border-color:#c4b5fd}.q4{right:148px;bottom:44px;background:#0f766edb;border-color:#5eead4}
+.sk-q{width:48px;height:48px;font-size:14px;overflow:visible}
+.q1{right:6px;bottom:98px}.q2{right:62px;bottom:108px}.q3{right:114px;bottom:88px}.q4{right:148px;bottom:42px}
+.sk-slot{background:#1e293be6;border-color:#64748b;color:#f8fafc}
+.sk-slot.empty{background:#0f172ad1;border-style:dashed;border-color:#94a3b8;color:#cbd5e1;font-size:18px;line-height:1}
+.sk-slot.empty small{font-size:8.5px;margin-top:0;color:#cbd5e1}
+.sk-slot.ready{background:radial-gradient(circle at 30% 25%,#38bdf8,#1d4ed8 72%,#1e3a8a);border-color:#bae6fd;box-shadow:0 4px 14px #0284c788}
+.sk-slot.nomp{background:#1e293bd9;border-color:#475569;color:#94a3b8;filter:grayscale(.45)}
+.sk-slot.cd{background:#0f172aeb;border-color:#475569;color:#94a3b8}
+.sk-slot .sk-ch{font:900 18px var(--fm);line-height:1}
+.sk-slot .sk-mp{font:700 9px var(--mn);color:#bae6fd;margin-top:1px;line-height:1}
+.sk-slot.nomp .sk-mp{color:#f87171}
+.sk-slot .sk-k{position:absolute;top:-4px;right:-4px;font:900 9.5px var(--mn);font-style:normal;background:#0f172a;color:#fde047;border:1.5px solid #fde047;border-radius:99px;width:18px;height:18px;display:grid;place-items:center;line-height:1}
+.sk-slot .sk-cd{position:absolute;inset:0;border-radius:50%;background:#020617b8;color:#fef08a;font:900 13px var(--mn);display:grid;place-items:center;z-index:2}
+.sk-note{font-size:12.5px;color:var(--mu);background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;line-height:1.55}
+.sk-slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.sk-sel-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 6px;border-radius:10px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font-size:12px;font-weight:700;min-height:56px}
+.sk-sel-btn b{font:900 13px var(--mn);color:var(--mu)}
+.sk-sel-btn.active{border:2px solid var(--gdb);background:var(--gds);color:var(--ink)}
+.sk-sel-btn.active b{color:var(--gd)}
+.sk-list{display:flex;flex-direction:column;gap:8px}
+.sk-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:11px;border:1.5px solid var(--ln);background:var(--sf)}
+.sk-card.learned{border-color:var(--ac);background:var(--bg)}
+.sk-card-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.sk-card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:14px}
+.sk-card-meta{font:700 11px var(--mn);color:var(--gd)}
+.sk-card-desc{font-size:12px;color:var(--mu);line-height:1.5}
+.sk-card-acts{display:flex;flex-direction:column;gap:6px;flex:0 0 112px}
+.sk-card-acts button{width:100%;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:800;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink)}
+.sk-card-acts button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.sk-card-acts button.eq{background:var(--gds);border-color:var(--gdb);color:var(--gd)}
+.sk-card-acts button:disabled{opacity:.45;cursor:not-allowed}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf)}
+.set-row p{margin:2px 0 0;font-size:11.5px;color:var(--mu)}
+.set-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;font-size:12px;color:var(--mu)}
+.set-keys div{background:var(--bg);border:1px solid var(--ln);border-radius:7px;padding:6px 9px}
+.set-keys b{color:var(--ink)}
 .hc{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0c1426dc;border:2px solid #fbbf24;border-radius:14px;padding:16px 22px;color:#fff;text-align:center;z-index:25}
 .mbg{position:fixed;inset:0;z-index:60;background:#080e1aad;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:8px}
 .mc{width:100%;max-width:780px;max-height:92dvh;background:var(--bg);color:var(--ink);border:2px solid var(--gdb);border-radius:15px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px #0009}
@@ -157,7 +191,7 @@ textarea.sd{width:100%;min-height:74px;padding:8px;border-radius:8px;border:1px 
 .to{background:#0f172af0;color:#fff;border:1.5px solid #fbbf24;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:700;text-align:center}
 .sws{display:flex;gap:4px}.sws i{width:14px;height:14px;border-radius:3px;display:inline-block}
 mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;margin:.4em 0!important}
-@media(max-width:720px){.chat{display:none}.jg{grid-template-columns:1fr}.joy{width:88px;height:88px}.knob{width:36px;height:36px;left:26px;top:26px}.wh{width:180px;height:180px}.atk-hint{bottom:150px;font-size:10px;padding:4px 9px}.sk-a{width:72px;height:72px;font-size:22px}.sk-j{right:82px;width:46px;height:46px}.sk-q{width:42px;height:42px;font-size:14px}.q1{right:4px;bottom:86px}.q2{right:52px;bottom:96px}.q3{right:98px;bottom:78px}.q4{right:132px;bottom:40px}.ib{width:36px;height:36px;font-size:13px}.ib small{font-size:7.5px}}
+@media(max-width:720px){.chat{display:none}.jg{grid-template-columns:1fr}.joy{width:88px;height:88px}.knob{width:36px;height:36px;left:26px;top:26px}.wh{width:180px;height:180px}.atk-hint{bottom:150px;font-size:10px;padding:4px 9px}.sk-a{width:72px;height:72px;font-size:22px}.sk-j{right:82px;width:46px;height:46px}.sk-q{width:42px;height:42px;font-size:14px}.sk-slot .sk-ch{font-size:15px}.sk-slot .sk-k{width:16px;height:16px;font-size:8.5px}.sk-card-acts{flex:0 0 98px}.q1{right:4px;bottom:86px}.q2{right:52px;bottom:96px}.q3{right:98px;bottom:78px}.q4{right:132px;bottom:40px}.ib{width:36px;height:36px;font-size:13px}.ib small{font-size:7.5px}}
 </style>
 </head>
 <body>
@@ -183,22 +217,21 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
     <button class="jt" id="jobBanner" type="button" hidden>🌟 可一轉轉職！點我選學門</button>
   </div>
   <div class="tr">
+    <button class="ib" id="navSkill" type="button">✨<small>技能</small><span class="dot" id="dotSkill" hidden>!</span></button>
     <button class="ib" id="navMap" type="button">🗺️<small>地圖</small></button>
     <button class="ib" id="navBounty" type="button">🎯<small>懸賞</small><span class="dot" id="dotBounty" hidden>0</span></button>
     <button class="ib" id="navUpgrade" type="button">⚒️<small>強化</small><span class="dot" id="dotUpgrade" hidden>!</span></button>
     <button class="ib" id="navQuest" type="button">📜<small>任務</small><span class="dot" id="dotQuest" hidden>0</span></button>
-    <button class="ib" id="soundBtn" type="button">🔇<small>音效</small></button>
-    <button class="ib" id="navSave" type="button">💾<small>存檔</small></button>
-    <a class="ib" href="../index.html">📓<small>原版</small></a>
+    <button class="ib" id="navSettings" type="button">⚙️<small>設定</small></button>
   </div>
   <div class="bl"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><button class="ab" id="autoBtn" type="button">⚡ 自動戰鬥</button></div>
   <div class="chat" id="chatLog"><div><b>[系統]</b> 靠近怪物或直接點牠即可開戰！</div></div>
   <div class="wh">
     <div class="atk-hint" id="atkHint">🧭 點攻擊自動尋怪（Enter / J）</div>
-    <button class="sk sk-q q1" id="wDaily" type="button" title="挑戰今日試煉">⭐<small>今日</small></button>
-    <button class="sk sk-q q2" id="wBounty" type="button" title="查看懸賞復仇清單">🎯<small>懸賞</small></button>
-    <button class="sk sk-q q3" id="wShop" type="button" title="物理商城／強化／魔力藥水">⚒️<small>商城</small></button>
-    <button class="sk sk-q q4" id="wMap" type="button" title="切換學校地圖">🗺️<small>換圖</small></button>
+    <button class="sk sk-q q1 sk-slot empty" id="skSlot0" type="button" title="技能格 1（數字鍵 1）">+<small>技能</small></button>
+    <button class="sk sk-q q2 sk-slot empty" id="skSlot1" type="button" title="技能格 2（數字鍵 2）">+<small>技能</small></button>
+    <button class="sk sk-q q3 sk-slot empty" id="skSlot2" type="button" title="技能格 3（數字鍵 3）">+<small>技能</small></button>
+    <button class="sk sk-q q4 sk-slot empty" id="skSlot3" type="button" title="技能格 4（數字鍵 4）">+<small>技能</small></button>
     <button class="sk sk-j" id="btnJump" type="button" title="跳躍（W / ↑ / 空白鍵）">↗<small>跳</small></button>
     <button class="sk sk-a" id="btnAtk" type="button" title="攻擊／互動（Enter / J / F）"><span id="atkIcon">⚔️</span><small id="atkTxt">攻擊</small><em class="hk" id="atkKey">J</em></button>
   </div>
@@ -264,6 +297,17 @@ const PETS=[["slime","彈簧史萊姆",0,"🟢","楓幣+5%",0,.05,0],["apple","�
 const BIOMES=[["弓箭手村・草原","#1d7fe0","#9be2ff","#67b788","#3b9659","#6fd04a","#7d5a3c","#ffffcda0",0],["天空之城・雲塔","#4782ec","#dbeafe","#b8d0f8","#8eb0ef","#e2e8f0","#64748b","#ffffffcc",0],["冰原雪域・零度","#1b3a60","#7dd3fc","#bae6fd","#7cb9e8","#f0f9ff","#476c8a","#ffffffdd",1],["熔岩祭壇・電漿","#3b0a1a","#9a3412","#6c1d24","#451319","#ea580c","#291518","#fdba74cc",1],["時間神殿・星界","#17143a","#4c1d95","#3b2369","#26164a","#a78bfa","#1e1b4b","#e9d5ffdd",1],["終焉要塞・聯招","#0f172a","#334155","#1e293b","#0f172a","#f59e0b","#1e1b2e","#fbbf24dd",1]];
 const MONS=[["slime","綠水靈","#a3e635","#3f2218","#ecfccb"],["mushroom","菇菇寶貝","#f97316","#431407","#fed7aa"],["ghost","石靈","#7dd3fc","#164e63","#e0f2fe"],["golem","雪吉拉","#f8fafc","#3f2218","#fed7aa"],["eye","皮卡啾","#f472b6","#3f2218","#e9d5ff"],["boss","皮卡啾王","#ec4899","#fde047","#fbbf24"]];
 const AVATARS=["蝴蝶結眼鏡女孩","紅貝雷雙馬尾","金髮學院少年","黃色雨衣帽少年","粉髮雙辮女孩","藍貝雷水手服","黑貝雷銀髮少年","灰髮吊帶褲少年"];
+const SKILLS=[
+  {id:"dash",n:"慣性衝刺",ch:"衝",req:1,cost:0,mp:8,cd:2.6,pow:1.15,d:"沿面朝方向猛衝，短暫穿過怪物。戰鬥中命中附加先手衝刺傷害（開戰 -15% HP）。"},
+  {id:"hooke",n:"虎克彈跳",ch:"彈",req:1,cost:0,mp:8,cd:3.2,pow:1.25,d:"把地面當彈簧，跳得更高。下次戰鬥化為重力下砸破防（開戰 -18% HP）。"},
+  {id:"sine",n:"正弦斬",ch:"斬",req:2,cost:80,mp:12,cd:2.4,pow:1.45,d:"放出正弦波光刃遠距離打擊開戰，命中附加波動破防傷害（開戰 -20% HP）。"},
+  {id:"entropy",n:"熵減術",ch:"熵",req:3,cost:150,mp:16,cd:7.0,pow:0.55,d:"整理能量散發翠綠光環，下次通關額外獲得 +12% EXP。"},
+  {id:"coulomb",n:"庫侖斥力",ch:"斥",req:4,cost:220,mp:14,cd:4.5,pow:1.60,d:"釋放電場震波推開周圍怪物，下次戰鬥免費展開第 1 步（不影響爆擊倍率）。"},
+  {id:"lorentz",n:"勞倫茲爆",ch:"磁",req:6,cost:350,mp:20,cd:8.0,pow:2.00,d:"召喚旋轉磁通量光環重擊，下次獨立爆擊通關額外 +20% 楓幣。"}
+];
+const skillById=id=>SKILLS.find(s=>s.id===id)||null;
+const skillStats=(s,lv)=>{const l=Math.max(1,lv||1);return{lv:l,pow:Math.round((s.pow+(l-1)*0.15)*100)/100,cd:Math.max(1.2,Math.round((s.cd-(l-1)*0.15)*10)/10)};};
+const skillUpReq=(s,lv)=>({req:s.req+lv*2,cost:100+lv*80});
 const expNeed=l=>Math.round(70+l*22+Math.pow(l,1.55)*14);
 const starInf=s=>({c:Math.round(120+s*95+Math.pow(s,1.75)*35),r:Math.max(.2,Math.round((s<5?.95-s*.04:s<10?.72-(s-5)*.05:s<15?.48-(s-10)*.04:.3-(s-15)*.025)*100)/100)});
 const isBoss=q=>!!(q&&q.no&&/^(計算|證明|非選|申論|論述|論計|計算證明|計算問答|綜合|教學|命題)/.test(q.no));
@@ -279,9 +323,10 @@ const MK="physDaily.v1",RK="physDaily.rpg.v1",TK="physDaily.rpg.theme",START=Dat
 const twD=(o=0)=>new Date(Date.now()+8*36e5+o*864e5).toISOString().slice(0,10),TD=twD(0);
 const MAX_MP=100,ULT_MP=40,STEP_MP=8,POT_COST=50;
 let LABELS=[],Q=[],SETS={},TODAY=0,cur=0,vs="zs",mS={done:{},open:{},ans:{}},aM=null,uT="star",qT="daily",tmr=null,autoOn=0,autoWait=0,inB=0,pFx=null,lastHintKey="",coTmr=null;
+let selSlot=0,skillReadyAt={},skillBuff={shred:0,shredName:"",expMul:1,freeStep:0,mesoMul:1},dashT=0,dashDir=1,projs=[],mpRegenTick=0,lastSlotSig="";
 let drillPool=[],drillCur=null,drillPicked=-1,drillStreak=0;
-const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,avatar:null,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
-let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0};
+const defR=()=>({v:1,migrated:0,level:1,exp:0,mesos:200,mp:MAX_MP,mentorSolved:0,avatar:null,job:"novice",starForce:0,starPity:0,skin:"classic",ownedSkins:["classic"],pet:"slime",ownedPets:["slime"],skills:{dash:1},skillSlots:["dash",null,null,null],equippedTitle:"",claimedSchools:{},bounties:{},soloSolved:{},totalKills:0,totalSoloKills:0,streak:0,bestStreak:0,lastActiveDate:"",shields:1,daily:{date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0}});
+let r=defR(),fg={qIdx:-1,os:0,ht:0,hp:100,mhp:100,rev:0,res:null,sum:"",sec:0,wx:0,wy:0,m:null,mentorBonus:0,expMul:1,mesoMul:1};
 const svM=()=>{try{localStorage.setItem(MK,JSON.stringify(mS));}catch(e){}},svR=()=>{try{localStorage.setItem(RK,JSON.stringify(r));}catch(e){}};
 const rsD=()=>{if(!r.daily||r.daily.date!=TD)r.daily={date:TD,dailySolved:0,soloCount:0,bountyKills:0,anyKills:0,q1:0,q2:0,q3:0,chest:0};};
 const logM=(t,m)=>{const b=$("chatLog"),d=document.createElement("div");d.innerHTML=`<b>[${esc(t)}]</b> ${esc(m)}`;b.appendChild(d);while(b.children.length>3)b.removeChild(b.firstChild);};
@@ -333,6 +378,94 @@ function updAtkHint(){
 }
 const doAtk=()=>{if(inB||aM)return;hr.aT=1;SFX.atk();const tg=nearT();if(tg)return inter(tg);const m=mobs.find(x=>x.al);if(m){hr.tg={tp:"m",o:m};logM("導航",`前往【${m.q.no}】${m.mf.dn}`);}else openM("map");};
 const doJmp=()=>{if(hr.g){hr.vy=-10.6;hr.g=0;SFX.jmp();}};
+function ensureSkills(){
+  if(!r.skills||typeof r.skills!="object"||Array.isArray(r.skills))r.skills={dash:1};
+  if(!Array.isArray(r.skillSlots)||r.skillSlots.length!==4)r.skillSlots=["dash",null,null,null];
+}
+function hasLearnReady(){
+  ensureSkills();
+  return SKILLS.some(s=>!r.skills[s.id]&&r.level>=s.req&&r.mesos>=s.cost);
+}
+function renderSkillSlots(force){
+  ensureSkills();
+  const now=Date.now(),mp=Math.max(0,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP));
+  let sig=mp+"|";
+  const states=r.skillSlots.map((id,i)=>{
+    if(!id||!r.skills[id]){sig+="e,";return{id:null};}
+    const s=skillById(id);if(!s){sig+="e,";return{id:null};}
+    const rem=Math.max(0,(skillReadyAt[id]||0)-now);
+    const cdTxt=rem>0?(rem/1000).toFixed(1):"";
+    const noMp=mp<s.mp;
+    sig+=`${id}:${cdTxt}:${noMp?1:0},`;
+    return{id,s,rem,cdTxt,noMp};
+  });
+  if(!force&&sig===lastSlotSig)return;
+  lastSlotSig=sig;
+  states.forEach((st,i)=>{
+    const b=$("skSlot"+i);if(!b)return;
+    b.className="sk sk-q q"+(i+1)+" sk-slot";
+    if(!st.id){
+      b.classList.add("empty");
+      b.title=`技能格 ${i+1}（點擊裝備技能）`;
+      b.innerHTML=`+<small>技能</small>`;
+      return;
+    }
+    if(st.rem>0)b.classList.add("cd");
+    else if(st.noMp)b.classList.add("nomp");
+    else b.classList.add("ready");
+    b.title=`${st.s.n} Lv.${r.skills[st.id]}（MP ${st.s.mp}｜快捷鍵 ${i+1}）`;
+    b.innerHTML=`<span class="sk-ch">${st.s.ch}</span><small class="sk-mp">${st.s.mp}</small><em class="sk-k">${i+1}</em>${st.rem>0?`<span class="sk-cd">${st.cdTxt}</span>`:""}`;
+  });
+}
+function castSkillSlot(idx){
+  if(inB||aM||!Q.length)return;
+  ensureSkills();
+  const id=r.skillSlots[idx];
+  if(!id||!r.skills[id]){selSlot=idx;openM("skill");return;}
+  const s=skillById(id);if(!s)return;
+  const now=Date.now(),rem=(skillReadyAt[id]||0)-now;
+  if(rem>0){toast(`⏳ ${s.n} 冷卻中（${(rem/1000).toFixed(1)}s）`);return;}
+  const mp=Math.max(0,Math.round(Number.isFinite(r.mp)?r.mp:MAX_MP));
+  if(mp<s.mp){toast(`💧 MP 不足！${s.n} 需 ${s.mp} MP（目前 ${mp}）`);return;}
+  const st=skillStats(s,r.skills[id]);
+  r.mp=Math.max(0,mp-s.mp);
+  skillReadyAt[id]=now+Math.round(st.cd*1000);
+  hr.aT=1;hr.bn=`${s.n}！`;hr.bT=1.2;
+  svR();rHud();renderSkillSlots(true);
+  const gy=gY();
+  if(id==="dash"){
+    dashT=14;dashDir=hr.dr||1;hr.tg=null;
+    skillBuff.shred=Math.max(skillBuff.shred,0.15);skillBuff.shredName=s.n;
+    spP(hr.x,hr.y-24,"#38bdf8",18,4.2);SFX.atk();
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="hooke"){
+    hr.vy=-14.8;hr.g=0;
+    skillBuff.shred=Math.max(skillBuff.shred,0.18);skillBuff.shredName=s.n;
+    spP(hr.x,hr.y-6,"#4ade80",18,3.6);SFX.jmp();
+    toast("🦘 虎克彈跳！下次戰鬥開局重力下砸 -18% HP");
+    logM("技能",`施放【${s.n}】(-${s.mp} MP)`);
+  }else if(id==="sine"){
+    projs.push({x:hr.x+hr.dr*28,y:hr.y-28,baseY:hr.y-28,dir:hr.dr||1,vx:(hr.dr||1)*9.5,life:46,ph:0});
+    spP(hr.x+hr.dr*22,hr.y-26,"#60a5fa",10,3.0);SFX.atk();
+    logM("技能",`施放【${s.n}】放出正弦波刃 (-${s.mp} MP)`);
+  }else if(id==="entropy"){
+    skillBuff.expMul=Math.max(skillBuff.expMul,1.12);
+    spP(hr.x,hr.y-28,"#34d399",22,3.4);SFX.ok();
+    toast("🌀 熵減術啟動！下次通關額外 +12% EXP");
+    logM("技能",`施放【${s.n}】下次通關 +12% EXP`);
+  }else if(id==="coulomb"){
+    skillBuff.freeStep=1;
+    spP(hr.x,hr.y-24,"#a78bfa",24,4.8);SFX.ult();
+    mobs.forEach(m=>{if(!m.al)return;const d=m.x-hr.x;if(Math.abs(d)<220&&Math.abs((gy-m.yo)-hr.y)<120){m.x=Math.max(m.mn,Math.min(m.mx,m.x+(d>=0?65:-65)));}});
+    toast("⚡ 庫侖斥力！下次戰鬥免費展開第 1 步（不扣爆擊）");
+    logM("技能",`施放【${s.n}】震退周圍怪物`);
+  }else if(id==="lorentz"){
+    skillBuff.mesoMul=Math.max(skillBuff.mesoMul,1.20);
+    spP(hr.x,hr.y-28,"#fbbf24",26,4.8);SFX.crit();
+    toast("🧲 勞倫茲爆！下次獨立爆擊額外 +20% 楓幣");
+    logM("技能",`施放【${s.n}】下次爆擊 +20% 楓幣`);
+  }
+}
 const joy=$("joy"),kn=$("knob");
 const sJ=(x,y)=>{const rc=joy.getBoundingClientRect(),dx=x-rc.left-rc.width/2,dy=y-rc.top-rc.height/2,cl=Math.min(32,Math.hypot(dx,dy)),ag=Math.atan2(dy,dx);kn.style.left=(rc.width/2-kn.offsetWidth/2+Math.cos(ag)*cl)+"px";kn.style.top=(rc.height/2-kn.offsetHeight/2+Math.sin(ag)*cl)+"px";jDir=Math.abs(dx)>10?(dx>0?1:-1):0;if(jDir)hr.tg=null;if(dy<-24&&hr.g)doJmp();};
 const eJ=()=>{jId=null;jDir=0;kn.style.left=kn.style.top="";};
@@ -340,7 +473,7 @@ joy.addEventListener("pointerdown",e=>{jId=e.pointerId;joy.setPointerCapture(e.p
 joy.addEventListener("pointermove",e=>{if(e.pointerId==jId)sJ(e.clientX,e.clientY);});
 joy.addEventListener("pointerup",eJ);joy.addEventListener("pointercancel",eJ);
 cv.addEventListener("pointerdown",e=>{if(inB||aM||!Q.length)return;const rc=cv.getBoundingClientRect(),wx=e.clientX-rc.left+cam,wy=e.clientY-rc.top,gy=gY();for(const m of mobs)if(m.al&&Math.abs(wx-m.x)<56&&Math.abs(wy-(gy-m.yo-54))<72){hr.tg={tp:"m",o:m};return SFX.atk();}for(const n of NP)if(Math.abs(wx-n[1])<64&&Math.abs(wy-(gy-n[2]-64))<88){hr.tg={tp:"n",o:n};return;}hr.tg={tp:"w",x:Math.max(55,Math.min(WW-55,wx))};});
-addEventListener("keydown",e=>{if(e.key=="Escape"){if(aM)closeM();else if(inB)fleeB();return;}if(inB||aM)return;if(e.key=="ArrowLeft"||e.key=="a"||e.key=="A"){ky.l=1;hr.tg=null;}if(e.key=="ArrowRight"||e.key=="d"||e.key=="D"){ky.r=1;hr.tg=null;}if(e.key=="ArrowUp"||e.key=="w"||e.key=="W"||e.key==" "){e.preventDefault();doJmp();}if(/^(j|f|Enter)$/i.test(e.key))doAtk();});
+addEventListener("keydown",e=>{if(e.key=="Escape"){if(aM)closeM();else if(inB)fleeB();return;}if(inB||aM)return;if(e.key=="ArrowLeft"||e.key=="a"||e.key=="A"){ky.l=1;hr.tg=null;}if(e.key=="ArrowRight"||e.key=="d"||e.key=="D"){ky.r=1;hr.tg=null;}if(e.key=="ArrowUp"||e.key=="w"||e.key=="W"||e.key==" "){e.preventDefault();doJmp();}if(/^(j|f|Enter)$/i.test(e.key))doAtk();if(/^[1-4]$/.test(e.key))castSkillSlot(Number(e.key)-1);});
 addEventListener("keyup",e=>{if(/ArrowLeft|[aA]/.test(e.key))ky.l=0;if(/ArrowRight|[dD]/.test(e.key))ky.r=0;});
 
 function upd(){
@@ -349,10 +482,22 @@ function upd(){
     let mv=jDir||(ky.r?1:ky.l?-1:0);
     if(!mv&&autoOn&&!autoWait&&!hr.tg){const m=mobs.find(x=>x.al);if(m)hr.tg={tp:"m",o:m};}
     if(hr.tg){const tx=hr.tg.tp=="w"?hr.tg.x:hr.tg.tp=="n"?hr.tg.o[1]:hr.tg.o.x,tyo=hr.tg.tp=="m"?hr.tg.o.yo:hr.tg.tp=="n"?hr.tg.o[2]:0,dx=tx-hr.x;if(Math.abs(dx)>18){mv=dx>0?1:-1;if(hr.tg.tp!="w"&&tyo>gy-hr.y+30&&Math.abs(dx)<120&&hr.g)doJmp();}else{const tg=hr.tg;hr.tg=null;if(tg.tp!="w")inter(tg);}}
-    hr.vx=mv*3.85;if(mv)hr.dr=mv;const py=hr.y;hr.x=Math.max(50,Math.min(WW-50,hr.x+hr.vx));hr.vy+=.52;hr.y+=hr.vy;hr.g=0;
+    if(dashT>0){dashT--;hr.vx=dashDir*11.5;hr.dr=dashDir;spP(hr.x,hr.y-20,"#38bdf8",1,1.6);}
+    else{hr.vx=mv*3.85;if(mv)hr.dr=mv;}
+    const py=hr.y;hr.x=Math.max(50,Math.min(WW-50,hr.x+hr.vx));hr.vy+=.52;hr.y+=hr.vy;hr.g=0;
     if(hr.vy>=0)for(const p of PL){const y=gy-p[1];if(hr.x>=p[0]-8&&hr.x<=p[0]+p[2]+8&&py<=y+8&&hr.y>=y){hr.y=y;hr.vy=0;hr.g=1;}}
     if(hr.y>=gy){hr.y=gy;hr.vy=0;hr.g=1;}
+    if(dashT>0){for(const m of mobs){if(m.al&&Math.abs(m.x-hr.x)<42&&Math.abs((gy-m.yo)-hr.y)<52){dashT=0;openB(m.qi,m.x,gy-m.yo);break;}}}
+    for(let i=projs.length-1;i>=0;i--){
+      const pr=projs[i];pr.x+=pr.vx;pr.ph+=.55;pr.y=pr.baseY+Math.sin(pr.ph)*16;pr.life--;
+      spP(pr.x,pr.y,"#38bdf8",2,1.2);
+      const hit=mobs.find(m=>m.al&&Math.abs(m.x-pr.x)<36&&Math.abs((gy-m.yo-24)-pr.y)<48);
+      if(hit){projs.splice(i,1);skillBuff.shred=Math.max(skillBuff.shred,0.20);skillBuff.shredName="正弦斬";spP(hit.x,gy-hit.yo-24,"#7dd3fc",16,3.8);openB(hit.qi,hit.x,gy-hit.yo);break;}
+      if(pr.life<=0||pr.x<40||pr.x>WW-40)projs.splice(i,1);
+    }
+    mpRegenTick++;if(mpRegenTick>=120){mpRegenTick=0;if(r.mp<MAX_MP){r.mp=Math.min(MAX_MP,Math.round(r.mp+1));svR();rHud();}}
     mobs.forEach(m=>{if(!m.al)return;m.x+=m.dr*m.spd;if(m.x<m.mn)m.dr=1;if(m.x>m.mx)m.dr=-1;});
+    renderSkillSlots(false);
     updAtkHint();
   }
   const tc=Math.max(0,Math.min(WW-VW,hr.x-VW*.42));cam+=(tc-cam)*.11;if(VW>=WW)cam=(WW-VW)/2;
@@ -389,14 +534,23 @@ function rHud(){
   const bc=Object.keys(r.bounties).length;$("dotBounty").hidden=!bc;$("dotBounty").textContent=bc;
   const qc=clm();$("dotQuest").hidden=!qc;$("dotQuest").textContent=qc;
   const ca=r.job=="novice"&&r.level>=3,cs=r.starForce<20&&r.mesos>=starInf(r.starForce).c;$("dotUpgrade").hidden=!(ca||cs);$("dotUpgrade").textContent=ca?"轉":"!";
-  $("soundBtn").innerHTML=(sfx?"🔊":"🔇")+"<small>音效</small>";$("soundBtn").classList.toggle("on",!!sfx);
+  $("dotSkill").hidden=!hasLearnReady();
+  renderSkillSlots(true);
 }
 function openB(i,wx=hr.x+90,wy=hr.y,mentorBonus=0){
-  cur=i;const q=Q[cur];vs=q.set;const mf=monFor(q,cur),mhp=isBoss(q)?150:100,sv=mS.open[cur]||0,st=(r.bounties[cur]||mS.done[cur]||sv>=5)?0:sv;
-  fg={qIdx:cur,os:st,ht:0,hp:Math.max(15,Math.round(mhp*(1-st*.16))),mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf,mentorBonus:mentorBonus?1:0};
+  cur=i;const q=Q[cur];vs=q.set;const mf=monFor(q,cur),mhp=isBoss(q)?150:100,sv=mS.open[cur]||0;
+  let st=(r.bounties[cur]||mS.done[cur]||sv>=5)?0:sv;
+  let hp=Math.max(15,Math.round(mhp*(1-st*.16)));
+  const notes=[];
+  if(skillBuff.shred>0){hp=Math.max(10,Math.round(hp*(1-skillBuff.shred)));notes.push(`⚔️ ${skillBuff.shredName}先手削血 -${Math.round(skillBuff.shred*100)}%`);skillBuff.shred=0;skillBuff.shredName="";}
+  if(skillBuff.freeStep){if(st<1)st=1;notes.push("⚡ 庫侖斥力免費展開第 1 步");skillBuff.freeStep=0;}
+  const expMul=skillBuff.expMul||1,mesoMul=skillBuff.mesoMul||1;
+  if(expMul>1){notes.push("🌀 熵減術 +12% EXP");skillBuff.expMul=1;}
+  if(mesoMul>1){notes.push("🧲 勞倫茲爆（爆擊 +20% 楓幣）");skillBuff.mesoMul=1;}
+  fg={qIdx:cur,os:st,ht:0,hp,mhp,rev:0,res:null,sum:"",sec:0,wx,wy,m:mf,mentorBonus:mentorBonus?1:0,expMul,mesoMul};
   inB=1;$("battleBg").hidden=0;if(tmr)clearInterval(tmr);
   tmr=setInterval(()=>{if(inB&&!fg.res){fg.sec++;$("qTimer").textContent=`⏱️ ${String(Math.floor(fg.sec/60)).padStart(2,"0")}:${String(fg.sec%60).padStart(2,"0")}`;}},1000);
-  $("qTimer").textContent="⏱️ 00:00";rBat();logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）${mentorBonus?"［導師特訓］":""}`);
+  $("qTimer").textContent="⏱️ 00:00";rBat();if(notes.length){showCallout(notes[0],"#7dd3fc");toast(notes.join("｜"),3400);}logM("戰鬥",`遭遇 ${mf.dn}（${q.no}）${mentorBonus?"［導師特訓］":""}`);
 }
 function fleeB(){inB=0;$("battleBg").hidden=1;if(tmr)clearInterval(tmr);if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;autoWait=95;}spawnM();rHud();lastHintKey="";updAtkHint();}
 const pulseVs=(...cs)=>{const v=$("vsStage");if(!v)return;v.classList.remove("hit","lunge");void v.offsetWidth;v.classList.add(...cs);};
@@ -451,16 +605,86 @@ function resF(md){
   if(fg.res)return;rsD();const {t}=getJT(r.job,r.level),rw=cRew(md),wb=!!r.bounties[cur];fg.res=md;
   if(md=="escape"){r.bounties[cur]={at:TD};r.mesos+=rw.m;addMp(5);addExp(rw.e);fg.os=5;mS.open[cur]=5;mS.ans[cur]=true;svM();svR();SFX.esc();pFx={x:fg.wx,y:fg.wy,sk:"怪物逃進懸賞！",e:1};fg.sum=`<b>🎯 已列入懸賞清單！</b>+${rw.e}EXP +${rw.m}幣 +5MP，日後復仇 2× 獎勵！`;logM("懸賞",Q[cur].no);rBat();return rHud();}
   const sl=md=="solo",mpGain=(sl?25:15)+(fg.mentorBonus?25:0),mbM=fg.mentorBonus?60:0;
-  fg.os=5;fg.hp=0;mS.done[cur]=true;mS.open[cur]=5;mS.ans[cur]=true;svM();tchStr();r.mesos+=rw.m+mbM;r.totalKills++;if(sl){r.totalSoloKills++;r.soloSolved[cur]=1;r.daily.soloCount++;}r.daily.anyKills++;if(cur==TODAY)r.daily.dailySolved=1;if(wb){delete r.bounties[cur];r.daily.bountyKills++;}
+  const eGain=Math.round(rw.e*(fg.expMul||1));
+  const mGain=Math.round((rw.m+mbM)*(sl?(fg.mesoMul||1):1));
+  fg.os=5;fg.hp=0;mS.done[cur]=true;mS.open[cur]=5;mS.ans[cur]=true;svM();tchStr();r.mesos+=mGain;r.totalKills++;if(sl){r.totalSoloKills++;r.soloSolved[cur]=1;r.daily.soloCount++;}r.daily.anyKills++;if(cur==TODAY)r.daily.dailySolved=1;if(wb){delete r.bounties[cur];r.daily.bountyKills++;}
   addMp(mpGain);if(sl)SFX.crit();setTimeout(SFX.kill,110);setTimeout(SFX.coin,220);pFx={x:fg.wx,y:fg.wy,sk:sl?`${t[2]}・爆擊！`:`${t[3][3]}・擊殺！`,d:mkD(sl,sl),c:sl?1:0,k:1};
-  addExp(rw.e);chkSch(0);svR();logM("勝利",`${SETS[Q[cur].set]} ${Q[cur].no} +${rw.e}EXP +${rw.m+mbM}幣 +${mpGain}MP`);fg.sum=`<b>${sl?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯2×懸賞！）":""}${fg.mentorBonus?"（🎓導師特訓 +60幣 +25MP！）":""}</b>+${rw.e}EXP +${rw.m+mbM}幣 +${mpGain}MP，已同步主站！`;showCallout(`🏆 勝利！+${rw.m+mbM}幣 +${mpGain}MP`,"#4ade80");if(clm()>0)toast("📜 每日任務可領獎！");rBat();rHud();
+  addExp(eGain);chkSch(0);svR();logM("勝利",`${SETS[Q[cur].set]} ${Q[cur].no} +${eGain}EXP +${mGain}幣 +${mpGain}MP`);fg.sum=`<b>${sl?"🔥 爆擊秒殺！":"⚔️ 討伐成功！"}${wb?"（🎯2×懸賞！）":""}${fg.mentorBonus?"（🎓導師特訓 +60幣 +25MP！）":""}</b>+${eGain}EXP +${mGain}幣 +${mpGain}MP，已同步主站！`;showCallout(`🏆 勝利！+${mGain}幣 +${mpGain}MP`,"#4ade80");if(clm()>0)toast("📜 每日任務可領獎！");rBat();rHud();
 }
 function nxtF(){if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;}const a=qIds(vs),p=a.indexOf(cur);for(let s=1;s<=a.length;s++){const c=a[(p+s)%a.length];if(!mS.done[c])return openB(c);}openB(a[(p+1)%a.length]);}
 
 function openM(t){aM=t;$("modalBackdrop").hidden=0;rMod();}const closeM=()=>{aM=null;$("modalBackdrop").hidden=1;rHud();};
 function rMod(){
   if(!aM)return;const mt=$("modalTitle"),bd=$("modalBody");bd.innerHTML="";
-  if(aM=="map"){
+  if(aM=="skill"){
+    ensureSkills();
+    mt.textContent="✨ 技能";
+    const note=document.createElement("div");note.className="sk-note";
+    note.textContent="右手四格只放技能。先點某一格，再點已學會的技能裝上去。攻擊鍵固定是普攻，跳躍固定在旁邊。";
+    bd.appendChild(note);
+    const sg=document.createElement("div");sg.className="sk-slots-grid";
+    for(let i=0;i<4;i++){
+      const sid=r.skillSlots[i],s=sid&&r.skills[sid]?skillById(sid):null;
+      const b=document.createElement("button");b.type="button";b.className="sk-sel-btn"+(selSlot===i?" active":"");
+      b.innerHTML=`<b>${i+1}</b><span>${s?esc(s.n):"空"}</span>`;
+      b.onclick=()=>{selSlot=i;rMod();};
+      sg.appendChild(b);
+    }
+    bd.appendChild(sg);
+    const list=document.createElement("div");list.className="sk-list";
+    SKILLS.forEach(s=>{
+      const lv=r.skills[s.id]||0,learned=lv>0,st=skillStats(s,lv||1);
+      const isInSel=r.skillSlots[selSlot]===s.id;
+      const card=document.createElement("div");card.className="sk-card"+(learned?" learned":"");
+      let topBtnTxt="",topDisabled=false,topCls="pri";
+      if(!learned){
+        topBtnTxt=s.cost>0?`學習 Lv.${s.req} (${s.cost}幣)`:`學習 Lv.${s.req}`;
+        topDisabled=r.level<s.req||r.mesos<s.cost;
+      }else if(lv>=5){
+        topBtnTxt="已滿級";topDisabled=true;topCls="";
+      }else{
+        const up=skillUpReq(s,lv);
+        topBtnTxt=`升級 Lv.${up.req} (${up.cost}幣)`;
+        topDisabled=r.level<up.req||r.mesos<up.cost;
+      }
+      card.innerHTML=`
+        <div class="sk-card-info">
+          <div class="sk-card-head"><strong>${esc(s.n)}</strong><span style="font-size:12px;color:${learned?"var(--ac)":"var(--mu)"};font-weight:700">${learned?`Lv.${lv}`:"未學"}</span></div>
+          <div class="sk-card-meta">MP ${s.mp} · 冷卻 ${st.cd}s · 威力 ${st.pow.toFixed(2)}</div>
+          <div class="sk-card-desc">${esc(s.d)}</div>
+        </div>
+        <div class="sk-card-acts">
+          <button type="button" data-act="up" class="${topCls}" ${topDisabled?"disabled":""}>${topBtnTxt}</button>
+          <button type="button" data-act="eq" class="${isInSel?"eq":""}" ${!learned?"disabled":""}>${isInSel?`✓ 卸下第 ${selSlot+1} 格`:`裝到第 ${selSlot+1} 格`}</button>
+        </div>
+      `;
+      card.querySelector('[data-act="up"]').onclick=()=>{
+        if(!learned){
+          if(r.level<s.req||r.mesos<s.cost)return;
+          r.mesos-=s.cost;r.skills[s.id]=1;
+          SFX.ok();toast(`✨ 學會【${s.n}】Lv.1！`);logM("技能",`學會【${s.n}】`);
+        }else if(lv<5){
+          const up=skillUpReq(s,lv);
+          if(r.level<up.req||r.mesos<up.cost)return;
+          r.mesos-=up.cost;r.skills[s.id]=lv+1;
+          SFX.ok();toast(`⬆️【${s.n}】升級至 Lv.${lv+1}！`);logM("技能",`${s.n} Lv.${lv+1}`);
+        }
+        svR();rHud();rMod();
+      };
+      card.querySelector('[data-act="eq"]').onclick=()=>{
+        if(!learned)return;
+        if(isInSel){r.skillSlots[selSlot]=null;toast(`已卸下第 ${selSlot+1} 格`);}
+        else{
+          for(let k=0;k<4;k++){if(r.skillSlots[k]===s.id)r.skillSlots[k]=null;}
+          r.skillSlots[selSlot]=s.id;
+          SFX.coin();toast(`✅ 已將【${s.n}】裝到第 ${selSlot+1} 格`);
+        }
+        svR();rHud();rMod();
+      };
+      list.appendChild(card);
+    });
+    bd.appendChild(list);
+  }else if(aM=="map"){
     mt.textContent=`🗺️ 世界地圖（${Object.keys(SETS).length}校・${Q.length}題）`;const g=document.createElement("div");g.className="g2";
     Object.keys(SETS).forEach((k,i)=>{const a=qIds(k),dn=a.filter(x=>mS.done[x]).length,pc=a.length?Math.round(dn/a.length*100):0,cl=!!r.claimedSchools[k],tt=SETS[k]+" 制霸",eq=r.equippedTitle==tt,c=document.createElement("div");c.className="ic"+(cl?" eq":"");c.innerHTML=`<h4><span>${esc(SETS[k])}</span><span>${dn}/${a.length}</span></h4><p>${esc(bioFor(k,i)[0])}</p><div class="mp"><i style="width:${pc}%"></i></div><div style="display:flex;gap:5px"><button class="ma p" data-g="1">${k==vs?"本地圖":"傳送"}</button>${cl?`<button class="ma" data-t="1">${eq?"🏅配戴中":"戴稱號"}</button>`:""}</div>`;c.querySelector("[data-g]").onclick=()=>{vs=k;spawnM();closeM();toast(`🌀 傳送至【${SETS[k]}】`);};const tb=c.querySelector("[data-t]");if(tb)tb.onclick=()=>{r.equippedTitle=eq?"":tt;svR();rMod();};g.appendChild(c);});bd.appendChild(g);
   }else if(aM=="bounty"){
@@ -557,21 +781,43 @@ function rMod(){
       [["q1","今日必練","完成今日試煉",!!d.dailySolved,!!d.q1,120,200],["q2","獨力破敵",`獨立解出2題(${Math.min(2,d.soloCount)}/2)`,d.soloCount>=2,!!d.q2,150,280],["q3",hb?"懸賞復仇":"精進三連",hb?`復仇1隻(${Math.min(1,d.bountyKills)}/1)`:`完成3題(${Math.min(3,d.anyKills)}/3)`,hb?d.bountyKills>=1:d.anyKills>=3,!!d.q3,130,250]].forEach(q=>{const rw=document.createElement("div");rw.className="qr"+(q[3]?" ok":"");rw.innerHTML=`<div><b>${q[1]}</b><div style="font-size:11.5px;color:var(--mu)">${q[2]}｜+${q[5]}EXP +${q[6]}幣</div></div><button class="ma ${q[3]&&!q[4]?"p":""}" ${!q[3]||q[4]?"disabled":""}>${q[4]?"✓已領":q[3]?"🎁領獎":"進行中"}</button>`;rw.querySelector("button").onclick=()=>{if(!q[3]||q[4])return;d[q[0]]=1;r.mesos+=q[6];addExp(q[5]);SFX.coin();svR();rHud();rMod();};bd.appendChild(rw);});
       const ac=d.q1&&d.q2&&d.q3,ch=document.createElement("div");ch.className="ch";ch.innerHTML=`<div><b>🎁 黃金寶箱</b><div style="font-size:11.5px;color:var(--mu)">+250EXP +500幣 +🛡️護盾1</div></div><button class="bu" ${!ac||d.chest?"disabled style='opacity:.5'":""}>${d.chest?"✓已開":ac?"✨開箱!":"未完成"}</button>`;ch.querySelector("button").onclick=()=>{if(!ac||d.chest)return;d.chest=1;r.mesos+=500;if(r.shields<3)r.shields++;addExp(250);SFX.chest();svR();rHud();rMod();toast("🎁 開啟黃金寶箱！");};bd.appendChild(ch);
     }
-  }else if(aM=="save"){
-    mt.textContent="💾 跨裝置存檔碼";const ec=btoa(unescape(encodeURIComponent(JSON.stringify({main:mS,rpg:r})))),c=document.createElement("div");c.className="ic";c.innerHTML=`<h4>1. 匯出存檔碼</h4><textarea class="sd" readonly>${ec}</textarea><button class="ma p" id="cpb">📋 複製</button><h4>2. 匯入存檔碼</h4><textarea class="sd" id="ipc" placeholder="貼上存檔碼..."></textarea><button class="ma p" id="apb">📥 還原</button>`;bd.appendChild(c);
-    c.querySelector("#cpb").onclick=()=>{navigator.clipboard?.writeText(ec).catch(()=>{});toast("📋 已複製！");};
-    c.querySelector("#apb").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(c.querySelector("#ipc").value.trim()))));if(!d.rpg||!d.main)throw 0;["done","open","ans"].forEach(k=>{if(d.main[k])mS[k]=d.main[k];});r={...defR(),...d.rpg};rsD();svM();svR();spawnM();rHud();closeM();toast("✅ 存檔已還原！");}catch(e){toast("⚠️ 格式錯誤");}};
+  }else if(aM=="settings"||aM=="save"){
+    mt.textContent="⚙️ 設定";
+    const isDark=document.documentElement.dataset.theme=="dark";
+    const sRow=document.createElement("div");sRow.className="set-row";
+    sRow.innerHTML=`<div><b>🔊 遊戲復古音效</b><p>預設靜音，開啟後施法／打擊／升級會播放合成音效。</p></div><button class="ma ${sfx?"p":""}" id="setSfxBtn" type="button">${sfx?"🔊 開啟中":"🔇 已靜音"}</button>`;
+    sRow.querySelector("#setSfxBtn").onclick=()=>{sfx=!sfx;if(sfx)SFX.coin();rHud();rMod();};
+    bd.appendChild(sRow);
+
+    const tRow=document.createElement("div");tRow.className="set-row";
+    tRow.innerHTML=`<div><b>🌙 解題題目卡護眼模式</b><p>切換戰鬥視窗的亮色／暗色閱讀底色。</p></div><button class="ma p" id="setThemeBtn" type="button">${isDark?"🌙 暗色模式":"☀️ 亮色模式"}</button>`;
+    tRow.querySelector("#setThemeBtn").onclick=()=>{const nx=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=nx;localStorage.setItem(TK,nx);$("themeBtn").textContent=nx=="dark"?"☀️":"🌙";rMod();};
+    bd.appendChild(tRow);
+
+    const kCard=document.createElement("div");kCard.className="ic";
+    kCard.innerHTML=`<h4>⌨️ 操作與快捷鍵說明</h4><div class="set-keys"><div><b>移動：</b>左下搖桿／A・D・←・→</div><div><b>跳躍：</b>跳鍵／W・↑・Space</div><div><b>普攻／互動：</b>攻鍵／J・F・Enter</div><div><b>右手技能：</b>技能格／數字鍵 1–4</div></div>`;
+    bd.appendChild(kCard);
+
+    const ec=btoa(unescape(encodeURIComponent(JSON.stringify({main:mS,rpg:r})))),c=document.createElement("div");c.className="ic";
+    c.innerHTML=`<h4>💾 跨裝置存檔碼（含主站進度＋RPG＋技能）</h4><textarea class="sd" readonly>${ec}</textarea><button class="ma p" id="cpb" type="button">📋 複製存檔碼</button><h4 style="margin-top:6px">匯入存檔碼</h4><textarea class="sd" id="ipc" placeholder="貼上先前備份的存檔碼..."></textarea><button class="ma p" id="apb" type="button">📥 還原存檔</button>`;
+    bd.appendChild(c);
+    c.querySelector("#cpb").onclick=()=>{navigator.clipboard?.writeText(ec).catch(()=>{});toast("📋 已複製存檔碼！");};
+    c.querySelector("#apb").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(c.querySelector("#ipc").value.trim()))));if(!d.rpg||!d.main)throw 0;["done","open","ans"].forEach(k=>{if(d.main[k])mS[k]=d.main[k];});r={...defR(),...d.rpg};ensureSkills();rsD();svM();svR();spawnM();rHud();closeM();toast("✅ 存檔已還原！");}catch(e){toast("⚠️ 格式錯誤");}};
+
+    const backRow=document.createElement("div");backRow.className="set-row";
+    backRow.innerHTML=`<div><b>📓 筆記本原版</b><p>切換回「教甄物理每日一題」簡約閱讀版（進度完全互通）。</p></div><a class="ma p" href="../index.html" style="text-decoration:none">前往原版 ➔</a>`;
+    bd.appendChild(backRow);
   }
 }
 
 const sT=localStorage.getItem(TK),dk=sT?sT=="dark":matchMedia?.("(prefers-color-scheme:dark)").matches;
 document.documentElement.dataset.theme=dk?"dark":"light";$("themeBtn").textContent=dk?"☀️":"🌙";
 $("themeBtn").onclick=()=>{const nx=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=nx;localStorage.setItem(TK,nx);$("themeBtn").textContent=nx=="dark"?"☀️":"🌙";};
-$("soundBtn").onclick=()=>{sfx=!sfx;if(sfx)SFX.coin();rHud();};
 $("autoBtn").onclick=()=>{autoOn=!autoOn;autoWait=0;$("autoBtn").classList.toggle("on",!!autoOn);$("autoBtn").textContent=autoOn?"⚡ 自動中":"⚡ 自動戰鬥";if(autoOn)toast("⚡ 自動尋怪開戰！");};
 $("btnAtk").onclick=doAtk;$("btnJump").onclick=doJmp;
-$("wDaily").onclick=()=>openB(TODAY);$("wBounty").onclick=()=>openM("bounty");$("wShop").onclick=()=>{uT="star";openM("upgrade");};$("wMap").onclick=()=>openM("map");
-$("navMap").onclick=()=>openM("map");$("navBounty").onclick=()=>openM("bounty");$("navUpgrade").onclick=()=>openM("upgrade");$("navQuest").onclick=()=>{qT="daily";openM("quest");};$("navSave").onclick=()=>openM("save");
+for(let i=0;i<4;i++){const b=$("skSlot"+i);if(b)b.onclick=()=>castSkillSlot(i);}
+$("navSkill").onclick=()=>openM("skill");
+$("navMap").onclick=()=>openM("map");$("navBounty").onclick=()=>openM("bounty");$("navUpgrade").onclick=()=>openM("upgrade");$("navQuest").onclick=()=>{qT="daily";openM("quest");};$("navSettings").onclick=()=>openM("settings");
 $("jobBanner").onclick=()=>{uT="job";openM("upgrade");};$("fleeBtn").onclick=fleeB;$("resBackBtn").onclick=fleeB;$("resNextBtn").onclick=nxtF;$("qImg").onclick=()=>$("qFig").classList.toggle("zm");
 $("ultBtn").onclick=castUlt;$("bStageUlt").onclick=castUlt;$("bStagePot").onclick=usePotion;
 $("showAnsBtn").onclick=()=>{fg.rev=1;mS.ans[cur]=true;svM();rBat();};
@@ -579,6 +825,7 @@ $("judgeSolo").onclick=()=>resF("solo");$("judgeAssist").onclick=()=>resF("assis
 $("modalClose").onclick=closeM;$("modalBackdrop").onclick=e=>{if(e.target==$("modalBackdrop"))closeM();};
 try{const s=JSON.parse(localStorage.getItem(MK)||"null");if(s)["done","open","ans"].forEach(k=>{if(s[k]&&typeof s[k]=="object")mS[k]=s[k];});}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(RK)||"null");if(s)r={...defR(),...s};}catch(e){}
+ensureSkills();
 if(!Number.isFinite(r.mp))r.mp=MAX_MP;r.mp=Math.max(0,Math.min(MAX_MP,Math.round(r.mp)));
 rsD();loop();
 (async()=>{
