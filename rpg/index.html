@@ -241,6 +241,7 @@ mjx-container{max-width:100%}mjx-container[display=true]{overflow-x:auto;overflo
     <button class="jt" id="jobBanner" type="button" hidden>🌟 可一轉轉職！點我選學門</button>
   </div>
   <div class="tr">
+    <button class="ib" id="navJob" type="button"><span id="navJobIc">🧙</span><small>職業</small><span class="dot" id="dotJob" hidden>轉</span></button>
     <button class="ib" id="navSkill" type="button">✨<small>技能</small><span class="dot" id="dotSkill" hidden>!</span></button>
     <button class="ib" id="navMap" type="button">🗺️<small>地圖</small></button>
     <button class="ib" id="navBounty" type="button">🎯<small>懸賞</small><span class="dot" id="dotBounty" hidden>0</span></button>
@@ -451,7 +452,7 @@ function spawnM(){
   mobs=pl.map((qi,k)=>({qi,q:Q[qi],mf:monFor(Q[qi],qi),x:sp[k][0],mn:Math.max(120,sp[k][0]-95),mx:Math.min(WW-140,sp[k][0]+95),yo:sp[k][1],dr:k%2?1:-1,spd:.38+(k%3)*.12,ph:k*1.3,al:1,bnt:!!r.bounties[qi],day:qi==TODAY}));
 }
 function nearT(){let bt=null,bd=115;for(const m of mobs){if(!m.al)continue;const d=Math.hypot(m.x-hr.x,gY()-m.yo-hr.y);if(d<bd){bd=d;bt={tp:"m",o:m};}}if(bt)return bt;for(const n of NP){if(Math.hypot(n[1]-hr.x,gY()-n[2]-hr.y)<96)return{tp:"n",o:n};}return null;}
-function inter(tg){if(!tg)return;if(tg.tp=="m")openB(tg.o.qi,tg.o.x,gY()-tg.o.yo);else{const a=tg.o[6];if(a=="job"){uT="job";openM("upgrade");}else if(a=="shop"){uT="star";openM("upgrade");}else if(a=="quest"){qT="practice";openM("quest");}else openM(a);}}
+function inter(tg){if(!tg)return;if(tg.tp=="m")openB(tg.o.qi,tg.o.x,gY()-tg.o.yo);else{const a=tg.o[6];if(a=="job"){openM("job");}else if(a=="shop"){uT="star";openM("upgrade");}else if(a=="quest"){qT="practice";openM("quest");}else openM(a);}}
 function updAtkHint(){
   if(inB||aM||!Q.length)return;
   const tg=nearT();
@@ -883,9 +884,12 @@ function rHud(){
   $("hudExpFill").style.width=pc+"%";$("hudExpText").textContent=pc+"%";
   const a=qIds(vs);$("mapPill").textContent=`📍 ${SETS[vs]||vs}`;$("clearPill").textContent=`${a.filter(i=>mS.done[i]).length}/${a.length}`;$("streakPill").textContent=`🔥${r.streak}天 🛡️${r.shields}`;
   $("jobBanner").hidden=!(r.job=="novice"&&r.level>=3);
+  const curJ=JOBS[r.job]||JOBS.novice;$("navJobIc").textContent=r.job=="novice"?"🧙":curJ.b;
   const bc=Object.keys(r.bounties).length;$("dotBounty").hidden=!bc;$("dotBounty").textContent=bc;
   const qc=clm();$("dotQuest").hidden=!qc;$("dotQuest").textContent=qc;
-  const ca=r.job=="novice"&&r.level>=3,cs=r.starForce<20&&r.mesos>=starInf(r.starForce).c;$("dotUpgrade").hidden=!(ca||cs);$("dotUpgrade").textContent=ca?"轉":"!";
+  const ca=r.job=="novice"&&r.level>=3,cs=r.starForce<20&&r.mesos>=starInf(r.starForce).c;
+  $("dotJob").hidden=!ca;
+  $("dotUpgrade").hidden=!cs;$("dotUpgrade").textContent="!";
   $("dotSkill").hidden=!hasLearnReady();
   renderBuffBar();
   renderSkillSlots(true);
@@ -982,6 +986,26 @@ function resF(md){
 }
 function nxtF(){if(pFx){fxPop(pFx.x,pFx.y,pFx.sk,pFx.d,pFx.c,pFx.k,pFx.e);pFx=null;}const a=qIds(vs),p=a.indexOf(cur);for(let s=1;s<=a.length;s++){const c=a[(p+s)%a.length];if(!mS.done[c])return openB(c);}openB(a[(p+1)%a.length]);}
 
+function renderJobPanel(bd){
+  const {j,t}=getJT(r.job,r.level);
+  const nextT=j.t.find(x=>r.level<x[0])||null;
+  const nextLine=r.job=="novice"
+    ?(r.level>=3?"🌟 已達 Lv.3！可立即免費一轉選擇四大學門":"下一階：<b>Lv.3 一轉</b>（免費選擇四大學門）")
+    :(nextT?`下一階：<b>Lv.${nextT[0]} ${esc(nextT[1])}</b>（${esc(nextT[2])}）`:"🏆 已達最高五轉！");
+  const curCard=document.createElement("div");curCard.className="ic eq";
+  curCard.innerHTML=`<h4><span>${j.b} 目前職業：${esc(j.n)}・${esc(t[1])}</span><span>Lv.${r.level}</span></h4><p>專長領域：<b>${esc(j.dm)}</b>｜招牌大招：<b>${esc(t[2])}</b></p><p>本階五段連擊：${t[3].map(esc).join(" → ")}</p><p>${nextLine}</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="ma p" id="jobGoSkill" type="button">✨ 前往技能配置</button></div>`;
+  curCard.querySelector("#jobGoSkill").onclick=()=>openM("skill");
+  bd.appendChild(curCard);
+  const g=document.createElement("div");g.className="g2";
+  ["warrior","mage","archer","thief"].forEach(id=>{
+    const jb=JOBS[id],isC=r.job==id,cs=r.job=="novice"?0:400,lk=r.level<3,jp=jobSkillProgress(id),c=document.createElement("div");
+    c.className="ic"+(isC?" eq":"");
+    c.innerHTML=`<h4><span>${jb.b} ${esc(jb.n)}</span><span>${esc(jb.dm)}</span></h4><p>${jb.t.map(x=>`Lv.${x[0]} ${esc(x[1])}`).join(" → ")}</p><p style="color:var(--ac);font-weight:700">主動技：${jp.list.map(x=>esc(x.n)).join("・")}${jp.learned>0?`（已保留 ${jp.learned}/${jp.total} 招）`:""}</p><button class="ma ${isC?"":"p"}" type="button" ${lk||isC||r.mesos<cs?"disabled":""}>${isC?"✓目前職業":lk?"需Lv.3":cs?`轉職(${cs}幣)`:"🌟免費一轉"}</button>`;
+    c.querySelector("button").onclick=()=>{if(lk||isC||r.mesos<cs)return;r.mesos-=cs;switchJob(id);};
+    g.appendChild(c);
+  });
+  bd.appendChild(g);
+}
 function openM(t){aM=t;$("modalBackdrop").hidden=0;rMod();}const closeM=()=>{aM=null;$("modalBackdrop").hidden=1;rHud();};
 function rMod(){
   if(!aM)return;const mt=$("modalTitle"),bd=$("modalBody");bd.innerHTML="";
@@ -1099,7 +1123,7 @@ function rMod(){
         bd.appendChild(hd);
         const box=document.createElement("div");box.className="sk-empty-box";
         box.innerHTML=`<span>目前為物理初心者，Lv.3 一轉後可依學門解鎖 <b>3 招專屬主動技</b>（力學／電磁／光波／量子）。</span><div style="display:flex;gap:6px;flex-wrap:wrap">${r.level>=3?`<button class="bu" id="skGoJob" type="button">🌟 前往一轉</button>`:""}<button class="ma p" id="skSeeAll" type="button">預覽全部職業</button></div>`;
-        const goJob=box.querySelector("#skGoJob");if(goJob)goJob.onclick=()=>{uT="job";openM("upgrade");};
+        const goJob=box.querySelector("#skGoJob");if(goJob)goJob.onclick=()=>openM("job");
         box.querySelector("#skSeeAll").onclick=()=>{skTab="all";rMod();};
         bd.appendChild(box);
       }else{
@@ -1114,6 +1138,10 @@ function rMod(){
         appendSec(`${j.b} ${j.n}${isCur?"（目前職業）":""}`,`${prog.learned}/${prog.total} 已學`,prog.list,!isCur);
       });
     }
+  }else if(aM=="job"){
+    const curJob=JOBS[r.job]||JOBS.novice;
+    mt.textContent=`🧙 職業與轉職｜${curJob.b} ${curJob.n}`;
+    renderJobPanel(bd);
   }else if(aM=="map"){
     mt.textContent=`🗺️ 世界地圖（${Object.keys(SETS).length}校・${Q.length}題）`;const g=document.createElement("div");g.className="g2";
     Object.keys(SETS).forEach((k,i)=>{const a=qIds(k),dn=a.filter(x=>mS.done[x]).length,pc=a.length?Math.round(dn/a.length*100):0,cl=!!r.claimedSchools[k],tt=SETS[k]+" 制霸",eq=r.equippedTitle==tt,c=document.createElement("div");c.className="ic"+(cl?" eq":"");c.innerHTML=`<h4><span>${esc(SETS[k])}</span><span>${dn}/${a.length}</span></h4><p>${esc(bioFor(k,i)[0])}</p><div class="mp"><i style="width:${pc}%"></i></div><div style="display:flex;gap:5px"><button class="ma p" data-g="1">${k==vs?"本地圖":"傳送"}</button>${cl?`<button class="ma" data-t="1">${eq?"🏅配戴中":"戴稱號"}</button>`:""}</div>`;c.querySelector("[data-g]").onclick=()=>{vs=k;spawnM();closeM();toast(`🌀 傳送至【${SETS[k]}】`);};const tb=c.querySelector("[data-t]");if(tb)tb.onclick=()=>{r.equippedTitle=eq?"":tt;svR();rMod();};g.appendChild(c);});bd.appendChild(g);
@@ -1143,7 +1171,7 @@ function rMod(){
     }else if(uT=="pet"){
       const g=document.createElement("div");g.className="g2";PETS.forEach(p=>{const ow=r.ownedPets.includes(p[0]),eq=r.pet==p[0],c=document.createElement("div");c.className="ic"+(eq?" eq":"");c.innerHTML=`<h4><span>${p[3]} ${p[1]}</span><span>${ow?(eq?"跟隨":"擁有"):`🪙${p[2]}`}</span></h4><p style="color:var(--ac);font-weight:700">${p[4]}</p><button class="ma ${eq?"":"p"}" ${!ow&&r.mesos<p[2]?"disabled":""}>${eq?"✓跟隨中":ow?"出戰":"領養"}</button>`;c.querySelector("button").onclick=()=>{if(eq)return;if(!ow){if(r.mesos<p[2])return;r.mesos-=p[2];r.ownedPets.push(p[0]);SFX.chest();}r.pet=p[0];svR();rHud();rMod();};g.appendChild(c);});bd.appendChild(g);
     }else{
-      const g=document.createElement("div");g.className="g2";["warrior","mage","archer","thief"].forEach(id=>{const j=JOBS[id],isC=r.job==id,cs=r.job=="novice"?0:400,lk=r.level<3,jp=jobSkillProgress(id),c=document.createElement("div");c.className="ic"+(isC?" eq":"");c.innerHTML=`<h4><span>${j.b} ${j.n}</span><span>${j.dm}</span></h4><p>${j.t.map(x=>x[1]).join("→")}</p><p style="color:var(--ac);font-weight:700">主動技：${jp.list.map(x=>x.n).join("・")}${jp.learned>0?`（已保留 ${jp.learned}/${jp.total} 招）`:""}</p><button class="ma ${isC?"":"p"}" ${lk||isC||r.mesos<cs?"disabled":""}>${isC?"✓目前職業":lk?"需Lv.3":cs?`轉職(${cs}幣)`:"🌟免費一轉"}</button>`;c.querySelector("button").onclick=()=>{if(lk||isC||r.mesos<cs)return;r.mesos-=cs;switchJob(id);};g.appendChild(c);});bd.appendChild(g);
+      renderJobPanel(bd);
     }
   }else if(aM=="quest"){
     rsD();const d=r.daily,hb=Object.keys(r.bounties).length>0;mt.textContent=qT=="practice"?"🎓 試煉導師・練習賺錢與回魔":`📜 每日任務（${TD}）`;
@@ -1246,9 +1274,10 @@ $("themeBtn").onclick=()=>{const nx=document.documentElement.dataset.theme=="dar
 $("autoBtn").onclick=()=>{autoOn=!autoOn;autoWait=0;$("autoBtn").classList.toggle("on",!!autoOn);$("autoBtn").textContent=autoOn?"⚡ 自動中":"⚡ 自動戰鬥";if(autoOn)toast("⚡ 自動尋怪開戰！");};
 $("btnAtk").onclick=doAtk;$("btnJump").onclick=doJmp;
 for(let i=0;i<4;i++){const b=$("skSlot"+i);if(b)b.onclick=()=>castSkillSlot(i);}
+$("navJob").onclick=()=>openM("job");
 $("navSkill").onclick=()=>openM("skill");
 $("navMap").onclick=()=>openM("map");$("navBounty").onclick=()=>openM("bounty");$("navUpgrade").onclick=()=>openM("upgrade");$("navQuest").onclick=()=>{qT="daily";openM("quest");};$("navSettings").onclick=()=>openM("settings");
-$("jobBanner").onclick=()=>{uT="job";openM("upgrade");};$("fleeBtn").onclick=fleeB;$("resBackBtn").onclick=fleeB;$("resNextBtn").onclick=nxtF;$("qImg").onclick=()=>$("qFig").classList.toggle("zm");
+$("jobBanner").onclick=()=>openM("job");$("fleeBtn").onclick=fleeB;$("resBackBtn").onclick=fleeB;$("resNextBtn").onclick=nxtF;$("qImg").onclick=()=>$("qFig").classList.toggle("zm");
 $("ultBtn").onclick=castUlt;$("bStageUlt").onclick=castUlt;$("bStagePot").onclick=usePotion;
 $("showAnsBtn").onclick=()=>{fg.rev=1;mS.ans[cur]=true;svM();rBat();};
 $("judgeSolo").onclick=()=>resF("solo");$("judgeAssist").onclick=()=>resF("assist");$("judgeEscape").onclick=()=>resF("escape");
